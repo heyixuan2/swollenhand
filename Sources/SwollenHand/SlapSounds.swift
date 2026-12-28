@@ -19,13 +19,14 @@ enum SlapSound: String, CaseIterable, Identifiable {
     }
 }
 
-/// Plays what is heard when a slap is felt: a rising sound when dictation starts, a falling one when it ends.
+/// Plays what is heard when a slap is felt: a rising sound when dictation starts, a falling one
+/// when it ends, and one that falls and flies off when it is sent as well.
 final class SlapSounds: ObservableObject {
-    enum Moment: String, CaseIterable { case start, end }
+    enum Moment: String, CaseIterable { case start, end, send }
     static let longest = 2.0
 
     @Published private(set) var choice: SlapSound
-    /// The user's own sounds, by what they are for. With only one of them, it is heard both times.
+    /// The user's own sounds, by what they are for. One that is missing is replaced by another.
     @Published private(set) var files: [Moment: String] = [:]
     @Published private(set) var problem = ""
     private let defaults: UserDefaults
@@ -92,21 +93,26 @@ final class SlapSounds: ObservableObject {
         }
         files[moment] = original.lastPathComponent
         defaults.set(original.lastPathComponent, forKey: Self.key(moment))
-        choose(.custom)
+        (choice, problem) = (.custom, "")
+        defaults.set(choice.rawValue, forKey: "sound")
+        play(moment)
     }
 
     /// The ending stays, because some formats are only recognised by it.
     private func copy(of name: String, for moment: Moment) -> URL {
-        folder.appending(path: "\(moment == .start ? "sound" : "sound-end").\((name as NSString).pathExtension)")
+        let stem = moment == .start ? "sound" : "sound-\(moment.rawValue)"
+        return folder.appending(path: "\(stem).\((name as NSString).pathExtension)")
     }
 
-    private static func key(_ moment: Moment) -> String { moment == .start ? "soundFile" : "soundFileEnd" }
+    private static func key(_ moment: Moment) -> String {
+        moment == .start ? "soundFile" : "soundFile" + moment.rawValue.capitalized
+    }
 
     private func file(for moment: Moment) -> URL? {
         switch choice {
         case .off: nil
         case .custom:
-            [moment, .start, .end].lazy.compactMap { one in self.files[one].map { self.copy(of: $0, for: one) } }.first
+            [moment, .end, .start].lazy.compactMap { one in self.files[one].map { self.copy(of: $0, for: one) } }.first
         default:
             Bundle.main.url(
                 forResource: "\(choice.rawValue)-\(moment.rawValue)", withExtension: "wav", subdirectory: "Sounds")

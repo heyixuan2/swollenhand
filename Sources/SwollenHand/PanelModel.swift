@@ -15,6 +15,8 @@ final class PanelModel: ObservableObject {
     /// Went to allow it and came back without: macOS may hold on to an older copy of the app.
     @Published var askedPermission = false
     @Published var language = Language.current { didSet { Language.choose(language, defaults) } }
+    /// The slap that ends dictation also sends it.
+    @Published var sends: Bool { didSet { defaults.set(sends, forKey: "sends") } }
     @Published private(set) var lastTry: Double?
     @Published private(set) var tries = 0
 
@@ -31,6 +33,7 @@ final class PanelModel: ObservableObject {
         self.defaults = defaults
         places = Places.load(defaults)
         stats = Stats.load(defaults)
+        sends = defaults.bool(forKey: "sends")
     }
 
     var status: Status {

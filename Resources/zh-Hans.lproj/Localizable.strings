@@ -45,6 +45,10 @@
 "Sound" = "音效";
 "Your own start sound…" = "用自己的开始音…";
 "Your own end sound…" = "用自己的结束音…";
+"Your own send sound…" = "用自己的发送音…";
+"Send when I stop" = "说完自动发送";
+"You slapped again, so nothing was sent. Your words are still there." = "你又拍了一下，所以没发送，字还在输入框里";
+"No new words showed up in the text box, so nothing was sent." = "没等到新的字写进输入框，所以没有发送";
 "Place" = "地方";
 "Calibrate a new place…" = "校准新地方…";
 "Recalibrate" = "重新校准";

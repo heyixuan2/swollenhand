@@ -41,15 +41,19 @@ Put a cup down on a sofa and the Mac shakes harder than when you slap a stone ta
 | **Skydive** | ⌃Space | Not yet |
 | **Anything else** | Record your own | |
 
+## Slap, talk, slap, sent
+
+Turn on **Send when I stop** and the second slap also presses ↩. It waits until your words are in the text box and have settled, so as not to cut you short. If no new words turn up, or you slap again while it waits, it sends nothing. It is off until you turn it on, and new: not yet tried with every app above.
+
 ## You slap, it whispers
 
-Soft felt on wood, there the moment you slap, and an echo that opens behind it. **Up means talk, down means done,** so you never have to look.
+Soft felt on wood, there the moment you slap, and an echo that opens behind it. **Up means talk, down means done,** so you never have to look. A quick run upwards means it is sent.
 
 | <img src="docs/sound-touch.svg" width="150" alt="Waveforms of Light touch: the start and the end"> | <img src="docs/sound-open.svg" width="150" alt="Waveforms of Open air: the start and the end"> | <img src="docs/sound-night.svg" width="150" alt="Waveforms of Night: the start and the end"> | <img src="docs/sound-quick.svg" width="150" alt="Waveforms of Quick two: the start and the end"> | <img src="docs/sound-far.svg" width="150" alt="Waveforms of Far away: the start and the end"> |
 |:---:|:---:|:---:|:---:|:---:|
-| **Light touch**<br>Here and gone<br>[start](Resources/Sounds/touch-start.wav) · [end](Resources/Sounds/touch-end.wav) | **Open air**<br>Room to breathe<br>[start](Resources/Sounds/open-start.wav) · [end](Resources/Sounds/open-end.wav) | **Night**<br>A little wistful<br>[start](Resources/Sounds/night-start.wav) · [end](Resources/Sounds/night-end.wav) | **Quick two**<br>Crisp, then quiet<br>[start](Resources/Sounds/quick-start.wav) · [end](Resources/Sounds/quick-end.wav) | **Far away**<br>Mostly echo<br>[start](Resources/Sounds/far-start.wav) · [end](Resources/Sounds/far-end.wav) |
+| **Light touch**<br>Here and gone<br>[start](Resources/Sounds/touch-start.wav) · [end](Resources/Sounds/touch-end.wav) · [sent](Resources/Sounds/touch-send.wav) | **Open air**<br>Room to breathe<br>[start](Resources/Sounds/open-start.wav) · [end](Resources/Sounds/open-end.wav) · [sent](Resources/Sounds/open-send.wav) | **Night**<br>A little wistful<br>[start](Resources/Sounds/night-start.wav) · [end](Resources/Sounds/night-end.wav) · [sent](Resources/Sounds/night-send.wav) | **Quick two**<br>Crisp, then quiet<br>[start](Resources/Sounds/quick-start.wav) · [end](Resources/Sounds/quick-end.wav) · [sent](Resources/Sounds/quick-send.wav) | **Far away**<br>Mostly echo<br>[start](Resources/Sounds/far-start.wav) · [end](Resources/Sounds/far-end.wav) · [sent](Resources/Sounds/far-send.wav) |
 
-Or bring your own: one file for the start, one for the end, or silence.
+Or bring your own: one file each for the start, the end and the sending, or silence.
 
 It counts calories, too. About 285 slaps burn off one peanut.
 
@@ -98,7 +102,7 @@ Reports: [spank](https://github.com/taigrr/spank), [apple-silicon-accelerometer]
 
 ## Privacy
 
-Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, copies of your own sound files if you choose any, and nothing else. To tell a start from an end, it asks macOS whether the app is recording; it never opens the microphone itself. It makes no network connections.
+Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, copies of your own sound files if you choose any, and nothing else. To tell a start from an end, it asks macOS whether the app is recording; it never opens the microphone itself. With **Send when I stop** on, it reads the text box you dictate into, only to see when your words have arrived; the text is never saved. It makes no network connections.
 
 ## Swollen hand?
 

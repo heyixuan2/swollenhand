@@ -98,7 +98,7 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
         guard !model.paused else { return }
         model.count(force)
         busyUntil = time + 1
-        presser.carryOut(settings.action, force: force)
+        presser.carryOut(settings.action, force: force, sends: model.sends)
     }
 
     func askForPermission() {

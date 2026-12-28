@@ -72,6 +72,9 @@ struct Action: Codable, Equatable, Identifiable {
     /// The app that listens. For Skydive that is not the helper which waits for the shortcut.
     var listener: String? { id == Self.skydive.id ? "com.openai.sky.dive" : app ?? owner }
 
+    /// A system-wide shortcut opens a box of its own, which is not known to send with ↩.
+    var canSend: Bool { owner == nil }
+
     var label: String { shortcut.map { say("%@ (%@)", name, $0.label) } ?? name }
 
     static func load(_ d: UserDefaults = .standard) -> Action {

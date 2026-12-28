@@ -50,6 +50,10 @@ import Testing
             sounds.use(silence, for: .end)
             #expect(SlapSounds(defaults, folder: folder).ownName == "mine.wav / mine.wav")
             #expect(try Data(contentsOf: folder.appending(path: "sound-end.wav")) == Self.silentWav)
+
+            sounds.use(silence, for: .send)
+            #expect(SlapSounds(defaults, folder: folder).files[.send] == "mine.wav")
+            #expect(try Data(contentsOf: folder.appending(path: "sound-send.wav")) == Self.silentWav)
         }
     }
 

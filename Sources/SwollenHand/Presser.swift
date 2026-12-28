@@ -5,14 +5,22 @@ final class Presser: ObservableObject {
     /// Why the last slap opened nothing.
     @Published private(set) var problem: String?
     private let sounds: SlapSounds
+    private let sender = Sender()
+    private var sends = false
     private var felt = ""
 
     init(sounds: SlapSounds) { self.sounds = sounds }
 
-    func carryOut(_ chosen: Action, force g: Double) {
+    /// `sends`: the slap that ends dictation also sends what was said.
+    func carryOut(_ chosen: Action, force g: Double, sends: Bool) {
+        if sender.isWaiting {
+            sender.cancel()
+            return refuse(say("You slapped again, so nothing was sent. Your words are still there."))
+        }
         let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
         let action = chosen.resolved(frontApp: front)
         felt = force(g)
+        self.sends = sends && action.canSend
         guard let shortcut = action.shortcut else { return refuse(say("Felt %@, but no shortcut is set.", felt)) }
         guard AXIsProcessTrusted() else {
             return refuse(say("Felt %@, but the app has no Accessibility access yet.", felt))
@@ -25,8 +33,7 @@ final class Presser: ObservableObject {
         guard let app = action.app else {
             if !ends { sounds.play(.start) }
             for e in shortcut.events { e.post(tap: .cghidEventTap) }
-            pressed(ends)
-            return
+            return pressed(ends, in: NSWorkspace.shared.frontmostApplication)
         }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app) else {
             return refuse(say("Felt %@, but that app is not installed.", felt))
@@ -45,7 +52,7 @@ final class Presser: ObservableObject {
             app.isFinishedLaunching
         {
             for e in shortcut.events { e.postToPid(app.processIdentifier) }
-            pressed(ends)
+            pressed(ends, in: app)
         } else if triesLeft == 0 {
             refuse(say("Felt %@, but the app did not come to the front, so nothing was pressed.", felt))
         } else {
@@ -56,9 +63,17 @@ final class Presser: ObservableObject {
     }
 
     /// The ending is heard only now, or the last words would have it in them.
-    private func pressed(_ ends: Bool) {
+    private func pressed(_ ends: Bool, in app: NSRunningApplication?) {
         problem = nil
-        if ends { sounds.play(.end) }
+        guard sends, let app, let id = app.bundleIdentifier else {
+            if ends { sounds.play(.end) }
+            return
+        }
+        guard ends else { return sender.dictationBegan(in: app) }
+        sounds.play(.send)
+        sender.send(in: app, listener: id) { [weak self] sent in
+            if !sent { self?.refuse(say("No new words showed up in the text box, so nothing was sent.")) }
+        }
     }
 
     private func refuse(_ why: String) {

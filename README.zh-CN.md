@@ -41,15 +41,19 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 | **Skydive** | ⌃空格 | 还没有 |
 | **其他软件** | 自己录一个 | |
 
+## 拍一下，说，再拍一下，发走
+
+打开**「说完自动发送」**，第二下会顺便替你按回车。它会等你的话写进输入框、不再变化才发，免得只发出半句。没等到新的字，或者你在它等的时候又拍了一下，就不发。这个开关默认是关的，刚做好，上面的软件还没有逐个试过。
+
 ## 你拍得重，它回得轻
 
-软毡敲在木头上，一拍就响，后面跟着一层慢慢散开的回声。**往上是开始说，往下是说完了**，不用看屏幕。
+软毡敲在木头上，一拍就响，后面跟着一层慢慢散开的回声。**往上是开始说，往下是说完了**，不用看屏幕。一串快速往上跑的音，就是已经发送。
 
 | <img src="docs/sound-touch.svg" width="150" alt="「轻点」的波形：开始音和结束音"> | <img src="docs/sound-open.svg" width="150" alt="「开阔」的波形：开始音和结束音"> | <img src="docs/sound-night.svg" width="150" alt="「夜色」的波形：开始音和结束音"> | <img src="docs/sound-quick.svg" width="150" alt="「快两声」的波形：开始音和结束音"> | <img src="docs/sound-far.svg" width="150" alt="「远方」的波形：开始音和结束音"> |
 |:---:|:---:|:---:|:---:|:---:|
-| **轻点**<br>一碰就走<br>[开始](Resources/Sounds/touch-start.wav) · [结束](Resources/Sounds/touch-end.wav) | **开阔**<br>留一口气<br>[开始](Resources/Sounds/open-start.wav) · [结束](Resources/Sounds/open-end.wav) | **夜色**<br>有点忧伤<br>[开始](Resources/Sounds/night-start.wav) · [结束](Resources/Sounds/night-end.wav) | **快两声**<br>干净利落<br>[开始](Resources/Sounds/quick-start.wav) · [结束](Resources/Sounds/quick-end.wav) | **远方**<br>几乎全是回声<br>[开始](Resources/Sounds/far-start.wav) · [结束](Resources/Sounds/far-end.wav) |
+| **轻点**<br>一碰就走<br>[开始](Resources/Sounds/touch-start.wav) · [结束](Resources/Sounds/touch-end.wav) · [发送](Resources/Sounds/touch-send.wav) | **开阔**<br>留一口气<br>[开始](Resources/Sounds/open-start.wav) · [结束](Resources/Sounds/open-end.wav) · [发送](Resources/Sounds/open-send.wav) | **夜色**<br>有点忧伤<br>[开始](Resources/Sounds/night-start.wav) · [结束](Resources/Sounds/night-end.wav) · [发送](Resources/Sounds/night-send.wav) | **快两声**<br>干净利落<br>[开始](Resources/Sounds/quick-start.wav) · [结束](Resources/Sounds/quick-end.wav) · [发送](Resources/Sounds/quick-send.wav) | **远方**<br>几乎全是回声<br>[开始](Resources/Sounds/far-start.wav) · [结束](Resources/Sounds/far-end.wav) · [发送](Resources/Sounds/far-send.wav) |
 
-也可以用自己的声音：开始和结束各选一个文件，或者全部关掉。
+也可以用自己的声音：开始、结束、发送各选一个文件，或者全部关掉。
 
 它还会算卡路里：大约拍 285 下，抵一颗花生。
 
@@ -98,7 +102,7 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 
 ## 隐私
 
-桌子的震动能推测出你打了什么字，所以原始震动从不保存。它只记你的设置、每天拍了几下、多少卡路里；如果你选了自己的音效，还会存一份那些文件。为了分清是开始还是结束，它会问系统那个 App 是不是正在录音，自己从不打开麦克风。它不联网。
+桌子的震动能推测出你打了什么字，所以原始震动从不保存。它只记你的设置、每天拍了几下、多少卡路里；如果你选了自己的音效，还会存一份那些文件。为了分清是开始还是结束，它会问系统那个 App 是不是正在录音，自己从不打开麦克风。打开「说完自动发送」后，它会读你正在听写的那个输入框，只为了知道字写完了没有，内容从不保存。它不联网。
 
 ## 手肿了？
 

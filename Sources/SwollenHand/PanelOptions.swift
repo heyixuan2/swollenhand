@@ -13,6 +13,10 @@ struct PanelOptions: View {
             }
             if settings.action.id == Action.custom.id { custom }
             line
+            if settings.action.canSend {
+                sendSwitch
+                line
+            }
             OptionRow(name: say("Sound"), icon: "speaker.wave.2", value: soundName) { soundChoices }
             if !sounds.problem.isEmpty { note(sounds.problem, .warning) }
             line
@@ -20,6 +24,19 @@ struct PanelOptions: View {
         }
         .padding(.vertical, 4)
         .glassTile(radius: 24)
+    }
+
+    private var sendSwitch: some View {
+        Toggle(isOn: $model.sends) {
+            HStack(spacing: 10) {
+                Image(systemName: "paperplane").font(.system(size: 13)).frame(width: 18)
+                Text(say("Send when I stop")).font(.system(size: 13))
+                Spacer(minLength: 0)
+            }
+        }
+        .toggleStyle(RedSwitch())
+        .padding(.horizontal, 14).frame(height: 36)
+        .onChange(of: model.sends) { if model.sends { sounds.play(.send) } }
     }
 
     private var line: some View { Divider().padding(.leading, 42).padding(.trailing, 14) }
@@ -59,6 +76,7 @@ struct PanelOptions: View {
         Divider()
         Button(say("Your own start sound…")) { model.onChooseSound(.start) }
         Button(say("Your own end sound…")) { model.onChooseSound(.end) }
+        Button(say("Your own send sound…")) { model.onChooseSound(.send) }
     }
 
     @ViewBuilder private var places: some View {
