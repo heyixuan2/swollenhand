@@ -3,3 +3,4 @@
 *.app/
 old/
 samples.csv
+__pycache__/

@@ -27,7 +27,7 @@ extension SwollenHandApp {
         settings.onChange = { $0.store() }
         model.onNewLine = { [weak self] in self?.listenAgain() }
         model.onCalibrate = { [weak self] name in
-            self?.hidePanel()
+            self?.hidePanel(next: true)
             self?.calibrate(name: name)
         }
         model.onAskPermission = {
@@ -66,7 +66,8 @@ extension SwollenHandApp {
         DispatchQueue.main.async { self.item.button?.highlight(self.panel != nil) }
     }
 
-    func hidePanel() {
+    /// `next` is a window of our own that takes over, so the front is not given back.
+    func hidePanel(next: Bool = false) {
         guard let old = panel else { return }
         for undo in whilePanelIsOpen { undo() }
         whilePanelIsOpen = []
@@ -77,7 +78,7 @@ extension SwollenHandApp {
         item.button?.highlight(false)
         listenAgain()
         // Gives the front back to the app the user came from, whose own dictation may be wanted next.
-        if NSApp.isActive, window?.isVisible != true { NSApp.hide(nil) }
+        if NSApp.isActive, !next, window?.isVisible != true { NSApp.hide(nil) }
         if firstRun, UserDefaults.standard.bool(forKey: "calibrated") {
             firstRun = false
             askForPermission()
@@ -136,7 +137,7 @@ extension SwollenHandApp {
     }
 
     private func chooseSound() {
-        hidePanel()
+        hidePanel(next: true)
         NSApp.activate(ignoringOtherApps: true)
         let files = NSOpenPanel()
         files.allowedContentTypes = [.audio]

@@ -1,29 +1,59 @@
-<img src="design/icon.png" width="128" alt="红色巴掌印">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-zh-dark.svg"><img src="docs/hero-zh-light.svg" width="100%" alt="Swollen Hand。一只红色的手拍在桌上，字母被震飞，桌面线变成了声波。拍一下桌子，开始跟 AI 说话。"></picture>
 
-# Swollen Hand（手肿了）
+<p align="center">
+  <a href="#怎么用">怎么用</a> &nbsp;·&nbsp;
+  <a href="#你的-mac-感觉得到吗">你的 Mac 感觉得到吗</a> &nbsp;·&nbsp;
+  <a href="#四种吓同事的方法">音效</a> &nbsp;·&nbsp;
+  <a href="#手肿了">手还好吗</a> &nbsp;·&nbsp;
+  <a href="README.md">English</a>
+</p>
 
-**拍一下桌子，开始跟 AI 说话。**
+MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替你按下所选 AI 软件的听写快捷键。**拍一下开始说，再拍一下结束。** 不用找快捷键，不用点窗口，手也不用放在键盘上。
 
-[English](README.md)
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.webp"><img src="docs/panel-light.webp" width="100%" alt="菜单：拖动长条决定多重才算拍，显示今天拍了几下，选择打开哪个软件"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.webp"><img src="docs/guide-light.webp" width="100%" alt="校准：用力打字直到键盘变红，再拍五下桌子"></picture></td>
+</tr>
+<tr>
+<td align="center"><b>只有一个菜单，没有设置迷宫</b><br>多重才算拍，拖一下红条就行</td>
+<td align="center"><b>20 秒认识你的手劲</b><br>先带着怒气打字，再拍 5 下</td>
+</tr>
+</table>
 
-MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替你按下所选 AI 软件的听写快捷键。拍一下开始说，再拍一下结束。
+<sub>画面是真实的 App，拍击是模拟的。</sub>
 
-- **只有一个动作**：拍一下做一件事，做什么你来选。
-- **按你的手劲来**：用力打字 10 秒，再拍 5 下，它会推荐多重才算拍。不满意就自己拖。
-- **有快捷键的软件都能用**：默认是 ChatGPT，也可以选 Claude、Antigravity、Skydive，或者自己录一个。
-- **有音效**：科幻启动、橡皮鸭、大锣、猫惨叫，也可以用自己的文件，或者关掉。
-- **算卡路里**：真的算，但真的不多，大约拍 285 下才抵一颗花生。
+## 每张桌子都不一样
 
-| 拍一下打开 | 快捷键 | 真机试过 |
+在沙发上放个杯子，震动比在石桌上拍一巴掌还大。没有一个数字到处都管用，所以每个地方校准一次，换地方时在菜单里选一下。
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-zh-dark.svg"><img src="docs/force-zh-light.svg" width="100%" alt="四种材质上的力度，单位 g。打字都在 0.13 以下；拍石材是 0.25 到 0.38，拍沙发是 1.6 到 1.9，而在沙发上放杯子就有 0.43 到 0.64。"></picture>
+
+<sub>一个人、一台 MacBook Pro，每种材质拍 5 下。横轴是对数刻度。</sub>
+
+## 拍一下打开什么
+
+| | 替你按的快捷键 | 真机试过 |
 |---|---|---|
-| ChatGPT 听写 | ⇧⌘D | 试过 |
-| Claude 听写 | ⌘D | 还没有 |
-| Antigravity 听写 | ⌃M | 还没有 |
-| Skydive | ⌃空格 | 还没有 |
+| **ChatGPT** 听写 | ⇧⌘D | 试过 |
+| **Claude** 听写 | ⌘D | 还没有 |
+| **Antigravity** 听写 | ⌃M | 还没有 |
+| **Skydive** | ⌃空格 | 还没有 |
+| **其他软件** | 自己录一个 | |
+
+## 四种吓同事的方法
+
+| [<img src="docs/sound-scifi.svg" width="190" alt="科幻启动的波形">](Resources/Sounds/scifi.wav) | [<img src="docs/sound-duck.svg" width="190" alt="橡皮鸭的波形">](Resources/Sounds/duck.wav) | [<img src="docs/sound-gong.svg" width="190" alt="大锣的波形">](Resources/Sounds/gong.wav) | [<img src="docs/sound-cat.svg" width="190" alt="猫惨叫的波形">](Resources/Sounds/cat.wav) |
+|:---:|:---:|:---:|:---:|
+| **科幻启动**<br>现在你是舰长 | **橡皮鸭**<br>有声版小黄鸭调试法 | **大锣**<br>散会 | **猫惨叫**<br>它本来在睡觉 |
+
+点一下可以下载。也可以用自己的声音，或者关掉。
+
+它还会算卡路里：大约拍 285 下，抵一颗花生。
 
 ## 怎么用
 
-需要下面表里能用的 Mac、macOS 15 或更新，编译要 Xcode 26 或更新。
+需要一台[感觉得到拍桌子](#你的-mac-感觉得到吗)的 Mac、macOS 15 或更新，编译要 Xcode 26 或更新。
 
 ```bash
 ./build.sh && open "Swollen Hand.app"
@@ -31,11 +61,20 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 
 系统会要「辅助功能」权限，有了它才能替你按快捷键。
 
-窗口在 macOS 26 及以后是 Liquid Glass，在 macOS 15 上是磨砂效果。
+玻璃在 macOS 26 及以后是 Liquid Glass，在 macOS 15 上是磨砂效果。
 
-## 哪些 Mac 能用
+## 你的 Mac 感觉得到吗
 
-要有内置运动传感器的 MacBook。简单说：**MacBook Pro 从 2021 年底那代开始，MacBook Air 从 2022 年开始。** 苹果没有公开说明这个传感器，下面来自我们自己的测试，以及别人在其他项目里的实测反馈。
+**MacBook Pro 从 2021 年底那代开始，MacBook Air 从 2022 年开始。** 靠的是它们内置的运动传感器。想知道自己的行不行，运行这一行：显示 `1` 或更大就行，`0` 就不行。
+
+```bash
+ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
+```
+
+<details>
+<summary><b>完整机型表</b></summary>
+
+苹果没有公开说明这个传感器，下面来自我们自己的测试，以及别人在其他项目里的实测反馈。
 
 | 机型 | 能不能用 |
 |---|---|
@@ -51,42 +90,21 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 
 M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这两款上只让管理员读传感器，而这个 App 不会去要管理员权限。
 
-想知道自己的能不能用，运行这一行。显示 `1` 或更大就有传感器，`0` 就没有。
-
-```bash
-ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
-```
-
 实测来源：[spank](https://github.com/taigrr/spank)、[apple-silicon-accelerometer](https://github.com/olvvier/apple-silicon-accelerometer)、[mactap-app](https://github.com/jaskirat1616/mactap-app)、[keytremor](https://github.com/ds-kimi/keytremor)、[touchmac](https://github.com/SuzalShrestha/touchmac)。
+
+</details>
 
 ## 隐私
 
 桌子的震动能推测出你打了什么字，所以原始震动从不保存。它只记你的设置、每天拍了几下、多少卡路里；如果你选了自己的音效，还会存一份那个文件。它不联网。
 
-## 改代码
-
-用 Swift 写的，界面是 SwiftUI 和 AppKit，没有其他依赖。
-
-```bash
-./check.sh --fix
-```
-
-它会先统一格式，再检查下面这些规则并跑测试。需要 SwiftLint（`brew install swiftlint`）。
-
-| 规则 | 上限 |
-|---|---|
-| 每行 | 120 个字符，缩进 4 个空格（`swift format`） |
-| 每个文件 | 400 行 |
-| 每个函数 | 50 行、5 个参数、复杂度 10 |
-| 警告 | 0 个，有警告就不通过 |
-
-巴掌印只有一张原图。`python3 design/make_assets.py design/hand.png` 会用它生成 App 图标、菜单栏图标和窗口里的图。四种音效由 `python3 design/make_sounds.py` 合成。
-
 ## 手肿了？
+
+<img src="docs/wristband-zh.svg" width="100%" alt="一条住院手环。姓名：你。主诉：手肿了。病因：跟电脑说话。">
 
 名字是玩笑，这一节不是，链接也都是真的。
 
-**你拍太重了。** 桌子没做错什么。点菜单栏的小手 →「调整力度」，把红线往左拖，用指尖敲就行。
+**你拍太重了。** 桌子没做错什么。点菜单栏的小手，把红条往左拖，用指尖敲就行。
 
 **已经疼了的话**
 
@@ -114,6 +132,37 @@ ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
 | 克利夫兰诊所（Cleveland Clinic） | [手、手腕、手肘疼，什么时候该就医（英文）][cleveland] |
 
 以上是对这些页面的概括，不是医疗建议。这些机构和本项目没有任何关系，也没有哪一家建议你拍桌子。
+
+## 改代码
+
+用 Swift 写的，界面是 SwiftUI 和 AppKit，没有其他依赖。
+
+```bash
+./check.sh --fix
+```
+
+它会先统一格式，再检查下面这些规则并跑测试。需要 SwiftLint（`brew install swiftlint`）。
+
+| 规则 | 上限 |
+|---|---|
+| 每行 | 120 个字符，缩进 4 个空格（`swift format`） |
+| 每个文件 | 400 行 |
+| 每个函数 | 50 行、5 个参数、复杂度 10 |
+| 警告 | 0 个，有警告就不通过 |
+
+<details>
+<summary><b>图片和声音是怎么来的</b></summary>
+
+| 命令 | 生成什么 |
+|---|---|
+| `python3 design/make_assets.py design/hand.png` | 用一张原图生成 App 图标、菜单栏图标和窗口里的图 |
+| `python3 design/make_sounds.py` | 四种音效 |
+| `python3 design/make_hero.py` | 这一页会动的标题 |
+| `python3 design/make_pictures.py` | 力度图、音效波形和手环 |
+
+后两个需要 Inter 和 Noto Sans SC 两种开源字体，放在哪里见 `design/lettering.py`。
+
+</details>
 
 [mayo-bruise]: https://www.mayoclinic.org/zh-hans/first-aid/first-aid-bruise/basics/art-20056663
 [mayo-broken]: https://www.mayoclinic.org/zh-hans/diseases-conditions/broken-hand/symptoms-causes/syc-20450240

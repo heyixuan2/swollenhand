@@ -1,41 +1,80 @@
-<img src="design/icon.png" width="128" alt="A red slap mark">
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-en-dark.svg"><img src="docs/hero-en-light.svg" width="100%" alt="Swollen Hand. A red hand slaps the desk, the letters jump, and the desk line turns into a voice. Slap your desk. Talk to your AI."></picture>
 
-# Swollen Hand
+<p align="center">
+  <a href="#run-it">Run it</a> &nbsp;·&nbsp;
+  <a href="#can-your-mac-feel-it">Can your Mac feel it?</a> &nbsp;·&nbsp;
+  <a href="#four-ways-to-scare-your-colleagues">Sounds</a> &nbsp;·&nbsp;
+  <a href="#swollen-hand">Is your hand OK?</a> &nbsp;·&nbsp;
+  <a href="README.zh-CN.md">中文</a>
+</p>
 
-**Slap your desk. Talk to your AI.**
+Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and presses the dictation shortcut of the AI app you chose. **Slap once and start talking. Slap again to stop.** No key to find, no window to click, no hands on the keyboard.
 
-[中文](README.zh-CN.md)
+<table>
+<tr>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.webp"><img src="docs/panel-light.webp" width="100%" alt="The panel: a bar to drag how hard a slap has to be, today's slaps, and what to open"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.webp"><img src="docs/guide-light.webp" width="100%" alt="The guide: type hard until the keyboard is red, then slap the desk five times"></picture></td>
+</tr>
+<tr>
+<td align="center"><b>One panel, no settings maze.</b><br>Drag the red bar to say how hard is hard enough.</td>
+<td align="center"><b>It learns your slap in 20 seconds.</b><br>Type like you are angry, then slap five times.</td>
+</tr>
+</table>
 
-Your MacBook can feel the desk it sits on. Swollen Hand listens for a slap and presses the dictation shortcut of the AI app you chose. Slap once and start talking. Slap again to stop.
+<sub>The real app, fed with made-up slaps. Its own text is in Chinese for now.</sub>
 
-- **One gesture.** One slap does one thing, and you pick which.
-- **Fitted to you.** Type hard for ten seconds, slap five times, and it suggests how hard a slap has to be. Drag the line if you disagree.
-- **Any app with a shortcut.** ChatGPT is the default. Claude, Antigravity and Skydive are ready to pick, or record your own.
-- **Sounds.** A reactor starting up, a rubber duck, a gong or a very upset cat. Or your own file, or silence.
-- **Calories.** It counts them. Slapping does not burn many: about 285 slaps to a peanut.
+## Every desk is different
 
-| Slap opens | Shortcut | Tried for real |
+Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. No single number works everywhere, so you calibrate once for each place and pick the place from the menu.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-en-dark.svg"><img src="docs/force-en-light.svg" width="100%" alt="Chart of forces in g on four surfaces. Typing stays below 0.13 g everywhere. Slaps reach 0.25 to 0.38 g on stone and 1.6 to 1.9 g on a sofa, where putting a cup down already gives 0.43 to 0.64 g."></picture>
+
+<sub>One person, one MacBook Pro, five slaps on each surface. The scale is logarithmic.</sub>
+
+## What a slap opens
+
+| | Shortcut it presses | Tried for real |
 |---|---|---|
-| ChatGPT dictation | ⇧⌘D | Yes |
-| Claude dictation | ⌘D | Not yet |
-| Antigravity dictation | ⌃M | Not yet |
-| Skydive | ⌃Space | Not yet |
+| **ChatGPT** dictation | ⇧⌘D | Yes |
+| **Claude** dictation | ⌘D | Not yet |
+| **Antigravity** dictation | ⌃M | Not yet |
+| **Skydive** | ⌃Space | Not yet |
+| **Anything else** | Record your own | |
+
+## Four ways to scare your colleagues
+
+| [<img src="docs/sound-scifi.svg" width="190" alt="Waveform of the reactor sound">](Resources/Sounds/scifi.wav) | [<img src="docs/sound-duck.svg" width="190" alt="Waveform of the duck sound">](Resources/Sounds/duck.wav) | [<img src="docs/sound-gong.svg" width="190" alt="Waveform of the gong sound">](Resources/Sounds/gong.wav) | [<img src="docs/sound-cat.svg" width="190" alt="Waveform of the cat sound">](Resources/Sounds/cat.wav) |
+|:---:|:---:|:---:|:---:|
+| **Reactor**<br>You are the captain now | **Rubber duck**<br>Debugging, but out loud | **Gong**<br>The meeting is over | **Upset cat**<br>It was asleep |
+
+Click one to get the file. You can also use a sound of your own, or none.
+
+It counts calories, too. About 285 slaps burn off one peanut.
 
 ## Run it
 
-You need a Mac from the list below, macOS 15 or later, and Xcode 26 or later to build it.
+You need a Mac that [can feel a slap](#can-your-mac-feel-it), macOS 15 or later, and Xcode 26 or later to build it.
 
 ```bash
 ./build.sh && open "Swollen Hand.app"
 ```
 
-macOS will ask for Accessibility permission, which is what lets the app press a shortcut for you. The app's own text is in Chinese for now.
+macOS will ask for Accessibility permission. That is what lets the app press a shortcut for you.
 
-The windows are Liquid Glass on macOS 26 and later, and frosted on macOS 15.
+The glass is Liquid Glass on macOS 26 and later, and frosted on macOS 15.
 
-## Which Macs can feel a slap
+## Can your Mac feel it?
 
-It takes a MacBook with a built-in motion sensor. In short: **MacBook Pro from late 2021, MacBook Air from 2022.** Apple does not document this sensor, so the list comes from our own test and from reports by people who tried it in other projects.
+**MacBook Pro from late 2021, MacBook Air from 2022.** It takes the motion sensor built into those. To check yours, run this: `1` or more means yes, `0` means no.
+
+```bash
+ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
+```
+
+<details>
+<summary><b>The full list of Macs</b></summary>
+
+Apple does not document this sensor, so the list comes from our own test and from reports by people who tried it in other projects.
 
 | Mac | Does it work |
 |---|---|
@@ -51,42 +90,21 @@ It takes a MacBook with a built-in motion sensor. In short: **MacBook Pro from l
 
 On an M1 Pro or M1 Max, use macOS 27: one project reports that earlier versions only let an administrator read the sensor there, and this app never asks for that.
 
-To check yours, run this. `1` or more means it has the sensor; `0` means it does not.
-
-```bash
-ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
-```
-
 Reports: [spank](https://github.com/taigrr/spank), [apple-silicon-accelerometer](https://github.com/olvvier/apple-silicon-accelerometer), [mactap-app](https://github.com/jaskirat1616/mactap-app), [keytremor](https://github.com/ds-kimi/keytremor), [touchmac](https://github.com/SuzalShrestha/touchmac).
+
+</details>
 
 ## Privacy
 
 Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, a copy of your own sound file if you choose one, and nothing else. It makes no network connections.
 
-## Working on the code
-
-It is written in Swift, with SwiftUI and AppKit and no other dependencies.
-
-```bash
-./check.sh --fix
-```
-
-That lays out the files, then checks everything below and runs the tests. It needs SwiftLint (`brew install swiftlint`).
-
-| Rule | Limit |
-|---|---|
-| Line | 120 characters, 4 spaces of indent (`swift format`) |
-| File | 400 lines |
-| Function | 50 lines, 5 parameters, complexity 10 |
-| Warnings | None: a warning fails the check |
-
-The slap mark is one picture. `python3 design/make_assets.py design/hand.png` makes the app icon, the menu bar icon and the mark in the windows from it. `python3 design/make_sounds.py` makes the four sounds.
-
 ## Swollen hand?
+
+<img src="docs/wristband-en.svg" width="100%" alt="A hospital wristband. Name: you. Complaint: swollen hand. Cause: talking to computers.">
 
 The name is a joke. This section is not, and neither are the links.
 
-**You are slapping too hard.** The desk does not need to be punished. Click the hand in the menu bar → 调整力度 (adjust force), drag the line to the left, and use your fingertips.
+**You are slapping too hard.** The desk does not need to be punished. Click the hand in the menu bar, drag the red bar to the left, and use your fingertips.
 
 **If it is already sore**
 
@@ -113,6 +131,37 @@ The name is a joke. This section is not, and neither are the links.
 | Kaiser Permanente | [Hand bruises: Care instructions][kaiser] |
 
 This is a summary of those pages, not medical advice. None of these institutions has anything to do with this project, and none of them has recommended slapping a desk.
+
+## Working on the code
+
+Swift, with SwiftUI and AppKit and no other dependencies.
+
+```bash
+./check.sh --fix
+```
+
+That lays out the files, checks everything below and runs the tests. It needs SwiftLint (`brew install swiftlint`).
+
+| Rule | Limit |
+|---|---|
+| Line | 120 characters, 4 spaces of indent (`swift format`) |
+| File | 400 lines |
+| Function | 50 lines, 5 parameters, complexity 10 |
+| Warnings | None: a warning fails the check |
+
+<details>
+<summary><b>Where the pictures and sounds come from</b></summary>
+
+| Command | Makes |
+|---|---|
+| `python3 design/make_assets.py design/hand.png` | The app icon, the menu bar icon and the mark in the windows, from one picture |
+| `python3 design/make_sounds.py` | The four sounds |
+| `python3 design/make_hero.py` | The moving title of this page |
+| `python3 design/make_pictures.py` | The chart, the sound pictures and the wristband |
+
+The last two need two open fonts, Inter and Noto Sans SC; `design/lettering.py` says where to put them.
+
+</details>
 
 [mayo-bruise]: https://www.mayoclinic.org/first-aid/first-aid-bruise/basics/art-20056663
 [mayo-broken]: https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240
