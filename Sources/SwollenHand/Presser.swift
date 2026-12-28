@@ -5,17 +5,19 @@ final class Presser: ObservableObject {
     /// Why the last slap opened nothing.
     @Published private(set) var problem: String?
     private let sounds: SlapSounds
-    private var what = ""
+    private var felt = ""
 
     init(sounds: SlapSounds) { self.sounds = sounds }
 
     func carryOut(_ chosen: Action, force g: Double) {
         let action = chosen.resolved(frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
-        what = "刚才拍了 \(force(g))"
-        guard let shortcut = action.shortcut else { return refuse("没有设置要按什么键") }
-        guard AXIsProcessTrusted() else { return refuse("还没有辅助功能权限") }
+        felt = force(g)
+        guard let shortcut = action.shortcut else { return refuse(say("Felt %@, but no shortcut is set.", felt)) }
+        guard AXIsProcessTrusted() else {
+            return refuse(say("Felt %@, but the app has no Accessibility access yet.", felt))
+        }
         if let owner = action.owner, NSRunningApplication.runningApplications(withBundleIdentifier: owner).isEmpty {
-            return refuse(" \(action.name) 没在运行")
+            return refuse(say("Felt %@, but %@ is not running.", felt, action.name))
         }
         guard let app = action.app else {
             sounds.play()
@@ -24,7 +26,7 @@ final class Presser: ObservableObject {
             return
         }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app) else {
-            return refuse("没有安装这个 App")
+            return refuse(say("Felt %@, but that app is not installed.", felt))
         }
         sounds.play()
         let config = NSWorkspace.OpenConfiguration()
@@ -42,7 +44,7 @@ final class Presser: ObservableObject {
             for e in shortcut.events { e.postToPid(app.processIdentifier) }
             problem = nil
         } else if triesLeft == 0 {
-            refuse(" App 没能切到最前面，没有按键")
+            refuse(say("Felt %@, but the app did not come to the front, so nothing was pressed.", felt))
         } else {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                 self.press(shortcut, for: action, triesLeft: triesLeft - 1)
@@ -52,6 +54,6 @@ final class Presser: ObservableObject {
 
     private func refuse(_ why: String) {
         sounds.playRefusal()
-        problem = "\(what)，但\(why)"
+        problem = why
     }
 }

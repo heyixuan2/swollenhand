@@ -22,10 +22,13 @@ struct PanelView: View {
             }
             PanelOptions(model: model, settings: settings, sounds: sounds)
             HStack(spacing: 10) {
-                button("重新校准…", "hand.tap") { model.onCalibrate(model.place.name) }
-                button("退出", "power", action: model.onQuit)
+                button(Label(say("Recalibrate…"), systemImage: "hand.tap")) { model.onCalibrate(model.place.name) }
+                button(Label(say("Quit"), systemImage: "power"), action: model.onQuit)
+                button(Text(model.language.other.name)) { model.language = model.language.other }
+                    .frame(width: 72)
             }
         }
+        .id(model.language)  // draws everything again in the new one
         .frame(width: Self.width)
         .padding(12)
         .foregroundStyle(Color.ink)
@@ -34,9 +37,9 @@ struct PanelView: View {
         .fixedSize()
     }
 
-    private func button(_ title: String, _ icon: String, action: @escaping () -> Void) -> some View {
+    private func button(_ label: some View, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(title, systemImage: icon).font(.system(size: 13, weight: .medium))
+            label.font(.system(size: 13, weight: .medium))
                 .frame(maxWidth: .infinity).frame(height: 36)
                 .contentShape(Capsule())
         }
@@ -98,19 +101,19 @@ private struct StatusTile: View {
 
     private var title: String {
         switch model.status {
-        case .noPermission: "还没有权限"
-        case .paused: "已暂停"
-        case .tried(let g): "拍了 \(force(g))"
-        case .waiting: "在等你拍"
+        case .noPermission: say("No access")
+        case .paused: say("Paused")
+        case .tried(let g): say("Felt %@", force(g))
+        case .waiting: say("Listening")
         }
     }
 
     private var detail: String {
         switch model.status {
-        case .noPermission: "点这里去允许"
-        case .paused: "点一下继续"
-        case .tried: "试拍"
-        case .waiting: "点一下暂停"
+        case .noPermission: say("Click to allow")
+        case .paused: say("Click to listen")
+        case .tried: say("Test slap")
+        case .waiting: say("Click to pause")
         }
     }
 }
@@ -123,8 +126,8 @@ private struct TodayTile: View {
         let today = stats.day()
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("今天 \(today.slaps) 下").font(.system(size: 13, weight: .semibold))
-                Text("\(today.kcal, specifier: "%.2f") 大卡").font(.system(size: 11)).foregroundStyle(Color.inkMuted)
+                Text(say("%lld today", today.slaps)).font(.system(size: 13, weight: .semibold))
+                Text(say("%.2f kcal", today.kcal)).font(.system(size: 11)).foregroundStyle(Color.inkMuted)
             }
             .monospacedDigit().fixedSize()
             Spacer(minLength: 0)
@@ -133,17 +136,21 @@ private struct TodayTile: View {
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity).frame(height: 76)
         .glassTile(radius: 28)
-        .help("连续 \(stats.streak()) 天，最多一天 \(stats.best) 下，一共 \(stats.total) 下。\n\(stats.peanuts())")
+        .help(record + "\n" + stats.peanuts())
         .accessibilityElement(children: .combine)
+    }
+
+    private var record: String {
+        say("Days in a row: %lld. Best day: %lld. In all: %lld.", stats.streak(), stats.best, stats.total)
     }
 
     private var week: some View {
         let days = stats.week()
-        let most = max(days.map(\.slaps).max() ?? 0, 1)
+        let most = max(days.max() ?? 0, 1)
         return HStack(alignment: .bottom, spacing: 3) {
-            ForEach(Array(days.enumerated()), id: \.offset) { i, day in
+            ForEach(Array(days.enumerated()), id: \.offset) { i, slaps in
                 Capsule().fill(Color.slap.opacity(i == days.count - 1 ? 1 : 0.4))
-                    .frame(width: 5, height: max(34 * Double(day.slaps) / Double(most), 5))
+                    .frame(width: 5, height: max(34 * Double(slaps) / Double(most), 5))
             }
         }
         .frame(height: 34, alignment: .bottom)

@@ -32,12 +32,9 @@ struct Stats: Codable, Equatable {
         Calendar.current.date(byAdding: .day, value: -days, to: date) ?? date
     }
 
-    func week(until date: Date = Date()) -> [(label: String, slaps: Int)] {
-        (0..<7).reversed().map { back in
-            let d = Self.daysBefore(date, back)
-            let names = ["日", "一", "二", "三", "四", "五", "六"]
-            return (names[Calendar.current.component(.weekday, from: d) - 1], day(d).slaps)
-        }
+    /// Slaps on each of the last seven days.
+    func week(until date: Date = Date()) -> [Int] {
+        (0..<7).reversed().map { day(Self.daysBefore(date, $0)).slaps }
     }
 
     /// Days in a row with at least one slap. Today not having started yet does not break it.
@@ -57,7 +54,9 @@ struct Stats: Codable, Equatable {
         let toNext = Self.kcalPerPeanut - kcal.truncatingRemainder(dividingBy: Self.kcalPerPeanut)
         let left = Int((toNext / Self.kcalPerSlap).rounded(.up))
         let eaten = Int(kcal / Self.kcalPerPeanut)
-        return eaten == 0 ? "再拍 \(left) 下，抵一颗花生。" : "今天抵了 \(eaten) 颗花生，再拍 \(left) 下抵下一颗。"
+        return eaten == 0
+            ? say("%lld more to burn off a peanut.", left)
+            : say("Peanuts burned off today: %lld. %lld more for the next one.", eaten, left)
     }
 
     static func load(_ d: UserDefaults = .standard) -> Stats {

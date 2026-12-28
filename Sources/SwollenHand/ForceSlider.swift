@@ -31,7 +31,7 @@ struct ForceSlider: View {
             legend
         }
         .accessibilityElement()
-        .accessibilityLabel("触发力度")
+        .accessibilityLabel(say("Force that counts"))
         .accessibilityValue(force(line))
         .accessibilityAdjustableAction {
             line = Self.value(at: Self.position(line) + ($0 == .increment ? 0.03 : -0.03))
@@ -73,15 +73,15 @@ struct ForceSlider: View {
 
     private var legend: some View {
         HStack {
-            Text("← 轻轻一拍就行")
+            Text(say("← A tap will do"))
             Spacer()
-            Label("你打字最重", systemImage: "keyboard")
+            Label(say("your hardest key"), systemImage: "keyboard")
             HStack(spacing: 4) {
                 SmallHand(size: 14)
-                Text("你拍的")
+                Text(say("your slaps"))
             }
             Spacer()
-            Text("要用力拍 →")
+            Text(say("Hit it →"))
         }
         .font(.caption).foregroundStyle(Color.inkMuted)
     }

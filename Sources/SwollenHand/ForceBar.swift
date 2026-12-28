@@ -31,7 +31,7 @@ struct ForceBar: View {
         .contentShape(Rectangle())
         .gesture(drag)
         .accessibilityElement()
-        .accessibilityLabel("多重才算拍")
+        .accessibilityLabel(say("A slap is at least"))
         .accessibilityValue(force(line))
         .accessibilityAdjustableAction {
             line = ForceSlider.value(at: ForceSlider.position(line) + ($0 == .increment ? 0.03 : -0.03))
@@ -57,12 +57,13 @@ struct ForceBar: View {
         let left = filled < 134 ? filled + 14 : 18
         return ZStack(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("多重才算拍").font(.system(size: 12, weight: .medium))
+                Text(say("A slap is at least")).font(.system(size: 12, weight: .medium))
                 Text(force(line)).font(.system(size: 28, weight: .bold, design: .rounded)).monospacedDigit()
             }
             .frame(height: Self.size.height)
             .padding(.leading, left)
-            Text("用力拍").font(.system(size: 11, weight: .medium))
+            Text(say("Harder")).font(.system(size: 11, weight: .medium))
+                .opacity(filled > Self.size.width - 80 ? 0 : 1)  // the handle has got there
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
                 .padding(.trailing, 18)
         }

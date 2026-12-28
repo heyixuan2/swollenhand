@@ -29,9 +29,11 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
         sensor.onSample = { [weak self] a in self?.feed(a, at: Date().timeIntervalSince(begin)) }
         guard sensor.start() else {
             let alert = NSAlert()
-            alert.messageText = "这台 Mac 感觉不到拍桌子"
-            alert.informativeText =
-                "需要 2021 年及以后的 MacBook Pro（M1 Pro、M1 Max 起），或 2022 年及以后的 MacBook Air（M2 起）。MacBook Neo 和台式 Mac 用不了。"
+            alert.messageText = say("This Mac cannot feel a slap")
+            alert.informativeText = [
+                say("It takes a MacBook Pro from late 2021 on, or a MacBook Air from 2022 on."),
+                say("MacBook Neo and desktop Macs do not have the sensor."),
+            ].joined(separator: "\n")
             alert.runModal()
             return NSApp.terminate(nil)
         }

@@ -2,24 +2,38 @@ import Foundation
 
 /// What a slap does.
 struct Action: Codable, Equatable, Identifiable {
-    var id: String, name: String
+    var id: String
     var shortcut: Shortcut?
     var app: String?  // brought to the front first; nil presses the shortcut wherever you are
     var owner: String?  // for a system-wide shortcut: must be running, or the keys would land in the app in front
 
-    static let follow = Action(id: "follow", name: "当前 App 的听写")
+    static let follow = Action(id: "follow")
     static let chatGPT = Action(
-        id: "chatgpt", name: "ChatGPT 听写", shortcut: .init(key: 2, flags: [.command, .shift], name: "D"),
+        id: "chatgpt", shortcut: .init(key: 2, flags: [.command, .shift], name: "D"),
         app: "com.openai.codex")
     static let claude = Action(
-        id: "claude", name: "Claude 听写", shortcut: .init(key: 2, flags: .command, name: "D"),
+        id: "claude", shortcut: .init(key: 2, flags: .command, name: "D"),
         app: "com.anthropic.claudefordesktop")
     static let antigravity = Action(
-        id: "antigravity", name: "Antigravity 听写", shortcut: .init(key: 46, flags: .control, name: "M"),
+        id: "antigravity", shortcut: .init(key: 46, flags: .control, name: "M"),
         app: "com.google.antigravity")
     static let skydive = Action(
-        id: "skydive", name: "Skydive", shortcut: skydiveShortcut(), owner: "com.openai.sky.dive.agent")
-    static let custom = Action(id: "custom", name: "自定义")
+        id: "skydive", shortcut: skydiveShortcut(), owner: "com.openai.sky.dive.agent")
+    static let custom = Action(id: "custom")
+
+    var name: String {
+        switch id {
+        case Self.follow.id: say("Dictation in the front app")
+        case Self.chatGPT.id: say("%@ dictation", "ChatGPT")
+        case Self.claude.id: say("%@ dictation", "Claude")
+        case Self.claudeNewChatID: say("Claude dictation, new chat")
+        case Self.antigravity.id: say("%@ dictation", "Antigravity")
+        case Self.skydive.id: "Skydive"
+        default: say("Custom")
+        }
+    }
+
+    private static let claudeNewChatID = "claude-new"
 
     /// Claude's own system-wide key for dictating a new chat. It is off until the user sets one there.
     static var claudeNewChat: Action? {
@@ -31,7 +45,7 @@ struct Action: Codable, Equatable, Identifiable {
             let shortcut = Shortcut(accelerator: accelerator)
         else { return nil }
         return Action(
-            id: "claude-new", name: "Claude 新对话听写", shortcut: shortcut, owner: "com.anthropic.claudefordesktop")
+            id: claudeNewChatID, shortcut: shortcut, owner: "com.anthropic.claudefordesktop")
     }
 
     /// ⌃Space unless the user changed it in ChatGPT's settings.
@@ -39,7 +53,7 @@ struct Action: Codable, Equatable, Identifiable {
         struct Saved: Decodable { var keyCode: UInt16, key: String, modifiers: UInt }
         let data = UserDefaults(suiteName: "com.openai.Tinysky")?.data(forKey: "skydive.launcherShortcut")
         guard let s = data.flatMap({ try? JSONDecoder().decode(Saved.self, from: $0) }) else {
-            return .init(key: 49, flags: .control, name: "空格")
+            return .init(key: 49, flags: .control, name: "Space")
         }
         return .init(
             key: s.keyCode, flags: .init(rawValue: s.modifiers), name: Shortcut.names[s.keyCode] ?? s.key.uppercased())
@@ -55,7 +69,7 @@ struct Action: Codable, Equatable, Identifiable {
         return [Self.chatGPT, Self.claude, Self.antigravity].first { $0.app == frontApp } ?? .chatGPT
     }
 
-    var label: String { shortcut.map { "\(name)（\($0.label)）" } ?? name }
+    var label: String { shortcut.map { say("%@ (%@)", name, $0.label) } ?? name }
 
     static func load(_ d: UserDefaults = .standard) -> Action {
         d.data(forKey: "action").flatMap { try? JSONDecoder().decode(Action.self, from: $0) } ?? .chatGPT

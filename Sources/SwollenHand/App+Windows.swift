@@ -14,7 +14,7 @@ extension SwollenHandApp: NSWindowDelegate {
         calibration.begin(suggestedName: name)
         let w = window ?? glassWindow()
         w.contentViewController = NSHostingController(rootView: CalibrationView(model: calibration))
-        w.title = "校准拍桌子"
+        w.title = say("Calibrate")
         if window == nil { w.center() }
         window = w
         NSApp.activate(ignoringOtherApps: true)

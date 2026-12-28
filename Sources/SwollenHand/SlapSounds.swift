@@ -8,12 +8,12 @@ enum SlapSound: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .scifi: "科幻启动"
-        case .duck: "橡皮鸭"
-        case .gong: "大锣"
-        case .cat: "猫惨叫"
-        case .custom: "自定义"
-        case .off: "关闭"
+        case .scifi: say("Reactor")
+        case .duck: say("Rubber duck")
+        case .gong: say("Gong")
+        case .cat: say("Upset cat")
+        case .custom: say("Custom")
+        case .off: say("Off")
         }
     }
 }
@@ -65,7 +65,7 @@ final class SlapSounds: ObservableObject {
     /// Keeps a copy, so that the sound survives the original being moved or deleted.
     func use(_ original: URL) {
         guard NSSound(contentsOf: original, byReference: true) != nil else {
-            problem = "这个文件放不出来，换一个试试"
+            problem = say("That file cannot be played. Try another one.")
             return
         }
         do {
@@ -73,7 +73,7 @@ final class SlapSounds: ObservableObject {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try data.write(to: copy(of: original.lastPathComponent), options: .atomic)
         } catch {
-            problem = "没能保存这个文件"
+            problem = say("That file could not be saved.")
             return
         }
         fileName = original.lastPathComponent

@@ -16,7 +16,7 @@ struct Place: Codable, Equatable {
     /// Low enough to show slaps that are too light, while someone is trying out the line.
     static func trialThreshold(line: Double, typing: Double) -> Double { min(line, typing * 1.2) * 0.9 }
 
-    static let uncalibrated = Place(name: "未校准", typing: 0.12, slaps: [], line: 0.2)
+    static var uncalibrated: Place { Place(name: say("Not calibrated"), typing: 0.12, slaps: [], line: 0.2) }
 }
 
 /// Calibrated places and the one in use, kept in the app's preferences.

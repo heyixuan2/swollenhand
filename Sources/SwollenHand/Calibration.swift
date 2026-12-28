@@ -55,7 +55,7 @@ final class Calibration: ObservableObject {
 
     func finish() {
         let clean = name.trimmingCharacters(in: .whitespaces)
-        onFinish(Place(name: clean.isEmpty ? "我的桌子" : clean, typing: typing, slaps: slaps, line: line))
+        onFinish(Place(name: clean.isEmpty ? say("My desk") : clean, typing: typing, slaps: slaps, line: line))
     }
 
     /// Counts key presses only; which keys they were is never looked at.
@@ -94,7 +94,7 @@ final class Calibration: ObservableObject {
         guard p == 1 else { return }
         if keys < Self.fewestKeys {
             startTyping()
-            hint = "刚才敲得太少了，再来一次，一直敲满 10 秒"
+            hint = say("That was too little typing. Once more, for all 10 seconds.")
         } else {
             startSlapping()
         }
@@ -109,7 +109,7 @@ final class Calibration: ObservableObject {
                 line = recommended
             }
         } else if hint.isEmpty, now - stepBegan > 9 {
-            hint = "没感觉到？离电脑近一点，或者稍微重一点"
+            hint = say("Felt nothing? Move closer to the Mac, or slap a little harder.")
         }
     }
 

@@ -1,0 +1,96 @@
+/* What a slap opens */
+"Dictation in the front app" = "当前 App 的听写";
+"%@ dictation" = "%@ 听写";
+"Claude dictation, new chat" = "Claude 新对话听写";
+"Custom" = "自定义";
+"%@ (%@)" = "%@（%@）";
+"Space" = "空格";
+
+/* Sounds */
+"Reactor" = "科幻启动";
+"Rubber duck" = "橡皮鸭";
+"Gong" = "大锣";
+"Upset cat" = "猫惨叫";
+"Off" = "关闭";
+"That file cannot be played. Try another one." = "这个文件放不出来，换一个试试";
+"That file could not be saved." = "没能保存这个文件";
+
+/* The panel */
+"A slap is at least" = "多重才算拍";
+"Harder" = "用力拍";
+"No access" = "还没有权限";
+"Click to allow" = "点这里去允许";
+"Paused" = "已暂停";
+"Click to listen" = "点一下继续";
+"Felt %@" = "拍了 %@";
+"Test slap" = "试拍";
+"Listening" = "在等你拍";
+"Click to pause" = "点一下暂停";
+"%lld today" = "今天 %lld 下";
+"%.2f kcal" = "%.2f 大卡";
+"Days in a row: %lld. Best day: %lld. In all: %lld." = "连续 %lld 天，最多一天 %lld 下，一共 %lld 下。";
+"%lld more to burn off a peanut." = "再拍 %lld 下，抵一颗花生。";
+"Peanuts burned off today: %lld. %lld more for the next one." = "今天抵了 %lld 颗花生，再拍 %lld 下抵下一颗。";
+"Opens" = "打开";
+"Custom…" = "自定义…";
+"Shortcut" = "快捷键";
+"Press the keys…" = "请按快捷键…";
+"Click to record" = "点这里录";
+"It needs ⌘, ⌃ or ⌥, or it would type a letter." = "要带上 ⌘、⌃ 或 ⌥，不然会变成打字";
+"Nothing happens? Another app is using those keys." = "按了没反应，就是被别的 App 占用了。";
+"Switch to" = "先切到";
+"No app, just press" = "不切换，直接按";
+"Sound" = "音效";
+"Choose a sound file…" = "选一个声音文件…";
+"Place" = "地方";
+"Calibrate a new place…" = "校准新地方…";
+"Recalibrate…" = "重新校准…";
+"Quit" = "退出";
+
+/* Why a slap opened nothing */
+"Felt %@, but no shortcut is set." = "刚才拍了 %@，但没有设置要按什么键";
+"Felt %@, but the app has no Accessibility access yet." = "刚才拍了 %@，但还没有辅助功能权限";
+"Felt %@, but %@ is not running." = "刚才拍了 %@，但 %@ 没在运行";
+"Felt %@, but that app is not installed." = "刚才拍了 %@，但没有安装这个 App";
+"Felt %@, but the app did not come to the front, so nothing was pressed." = "刚才拍了 %@，但 App 没能切到最前面，没有按键";
+"This Mac cannot feel a slap" = "这台 Mac 感觉不到拍桌子";
+"It takes a MacBook Pro from late 2021 on, or a MacBook Air from 2022 on." = "需要 2021 年底及以后的 MacBook Pro，或 2022 年及以后的 MacBook Air。";
+"MacBook Neo and desktop Macs do not have the sensor." = "MacBook Neo 和台式 Mac 没有这个传感器。";
+
+/* Calibration */
+"Calibrate" = "校准拍桌子";
+"My desk" = "我的桌子";
+"Not calibrated" = "未校准";
+"How hard do you slap?" = "先认识一下你的手劲";
+"Every hand and every desk is different. This takes 20 seconds." = "每个人的力气和桌子都不一样，花 20 秒校准一次。";
+"Type hard for 10 seconds, then slap the desk 5 times." = "先用力敲键盘 10 秒，再拍 5 下桌子。";
+"Where is this? Kitchen table?" = "这是哪里？比如：家里的木桌";
+"Start" = "开始";
+"Type hard" = "用力敲键盘";
+"Any keys, for 10 seconds. The first one starts the clock." = "随便敲 10 秒，一开始敲就计时";
+"Keep going, %lld s left" = "继续，还有 %lld 秒";
+"Keys: %lld, hardest: %@. Which keys they are is not recorded." = "已敲 %lld 下，最重 %@ · 不记录你敲了什么";
+"That was too little typing. Once more, for all 10 seconds." = "刚才敲得太少了，再来一次，一直敲满 10 秒";
+"Slap the desk 5 times" = "拍 5 下桌子";
+"One at a time, as hard as feels natural." = "用你平时顺手的力气，一下一下拍，不用使劲。";
+"The desk, not the computer." = "拍桌面，别拍电脑。";
+"%lld of %lld slaps" = "已拍 %lld 下，共 %lld 下";
+"Felt nothing? Move closer to the Mac, or slap a little harder." = "没感觉到？离电脑近一点，或者稍微重一点";
+"How hard is a slap?" = "多重才算拍";
+"Drag the red line, then slap to try it." = "左右拖动红线，再拍一下试试";
+"Recommended: %@. Drag the red line if that feels wrong." = "推荐值 %@。不顺手就拖动红线。";
+"Of your %lld calibration slaps, %lld would count." = "校准时的 %lld 下，会识别到 %lld 下";
+"The line is below your hardest key, so typing may set it off." = "红线比你打字最重的一下还轻，容易误触发";
+"✓ That was %@. It counts." = "✓ 刚才拍了 %@，会触发";
+"✗ That was %@. Too light to count." = "✗ 刚才拍了 %@，太轻，不会触发";
+"That key was %@, past the line. Move it to the right." = "刚才敲字 %@，过了红线，建议往右调";
+"That key was %@. It does not count." = "刚才敲字 %@，不会触发";
+"Slap, or type a little. Nothing opens while you try." = "拍一下，或者敲几个字试试，这里不会真的打开语音";
+"Calibrate again" = "重新校准";
+"Use recommended" = "恢复推荐值";
+"Done" = "完成";
+"Force that counts" = "触发力度";
+"← A tap will do" = "← 轻轻一拍就行";
+"your hardest key" = "你打字最重";
+"your slaps" = "你拍的";
+"Hit it →" = "要用力拍 →";

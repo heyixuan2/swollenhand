@@ -12,6 +12,7 @@ final class PanelModel: ObservableObject {
     @Published private(set) var stats: Stats
     @Published var paused = false
     @Published var trusted = true
+    @Published var language = Language.current { didSet { Language.choose(language, defaults) } }
     @Published private(set) var lastTry: Double?
     @Published private(set) var tries = 0
 

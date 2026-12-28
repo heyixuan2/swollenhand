@@ -2,7 +2,7 @@ import AppKit
 
 /// A keyboard shortcut.
 struct Shortcut: Codable, Equatable {
-    var key: UInt16, flags: UInt64, name: String  // `name` is the key alone, e.g. "D" or "空格"
+    var key: UInt16, flags: UInt64, name: String  // `name` is the key alone, e.g. "D" or "Space"
 
     init(key: UInt16, flags: NSEvent.ModifierFlags, name: String) {
         self.key = key
@@ -14,7 +14,7 @@ struct Shortcut: Codable, Equatable {
     var label: String {
         let m = modifiers
         return (m.contains(.control) ? "⌃" : "") + (m.contains(.option) ? "⌥" : "") + (m.contains(.shift) ? "⇧" : "")
-            + (m.contains(.command) ? "⌘" : "") + name
+            + (m.contains(.command) ? "⌘" : "") + (key == 49 ? say("Space") : name)
     }
 
     /// Key down, then key up. NSEvent and CGEvent use the same modifier bits.
@@ -30,7 +30,7 @@ struct Shortcut: Codable, Equatable {
     }
 
     static let names: [UInt16: String] = [
-        49: "空格", 36: "↩", 48: "⇥", 51: "⌫", 123: "←", 124: "→", 125: "↓", 126: "↑",
+        49: "Space", 36: "↩", 48: "⇥", 51: "⌫", 123: "←", 124: "→", 125: "↓", 126: "↑",
         122: "F1", 120: "F2", 99: "F3", 118: "F4", 96: "F5", 97: "F6", 98: "F7", 100: "F8", 101: "F9", 109: "F10",
         103: "F11", 111: "F12",
     ]
@@ -61,11 +61,10 @@ struct Shortcut: Codable, Equatable {
         var flags: NSEvent.ModifierFlags = []
         var key: (code: UInt16, name: String)?
         for word in accelerator.split(separator: "+").map({ $0.uppercased() }) {
-            let name = word == "SPACE" ? "空格" : word
             if let flag = Self.modifierWords[word] {
                 flags.insert(flag)
-            } else if let code = Self.letters[name] ?? Self.names.first(where: { $0.value == name })?.key {
-                key = (code, name)
+            } else if let code = Self.letters[word] ?? Self.names.first(where: { $0.value.uppercased() == word })?.key {
+                key = (code, Self.names[code] ?? word)
             } else {
                 return nil
             }

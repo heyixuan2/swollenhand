@@ -25,7 +25,7 @@ import Testing
 
     @Test func totalsAndWeek() {
         #expect(stats.total == 288 && stats.best == 285)
-        #expect(stats.week(until: noon).map(\.slaps) == [0, 0, 1, 0, 1, 1, 285])
+        #expect(stats.week(until: noon) == [0, 0, 1, 0, 1, 1, 285])
     }
 
     @Test func aStreakEndsAtTheFirstDayOffButNotBecauseTodayIsYoung() {

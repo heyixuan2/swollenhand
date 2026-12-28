@@ -12,8 +12,8 @@ import Testing
     }
 
     @Test func theCurrentAppGetsItsOwnShortcut() {
-        #expect(Action.follow.resolved(frontApp: "com.anthropic.claudefordesktop").label == "Claude 听写（⌘D）")
-        #expect(Action.follow.resolved(frontApp: "com.google.antigravity").label == "Antigravity 听写（⌃M）")
+        #expect(Action.follow.resolved(frontApp: "com.anthropic.claudefordesktop").label == "Claude dictation (⌘D)")
+        #expect(Action.follow.resolved(frontApp: "com.google.antigravity").label == "Antigravity dictation (⌃M)")
         #expect(Action.follow.resolved(frontApp: "com.apple.finder") == .chatGPT)
         #expect(Action.claude.resolved(frontApp: "com.openai.codex") == .claude)
     }
@@ -30,7 +30,7 @@ import Testing
     @Test func claudesWayOfWritingShortcutsIsUnderstood() {
         let written = Shortcut(accelerator: "Alt+Ctrl+Cmd+A")
         #expect(written?.label == "⌃⌥⌘A" && written?.key == 0)
-        #expect(Shortcut(accelerator: "CommandOrControl+Space")?.label == "⌘空格")
+        #expect(Shortcut(accelerator: "CommandOrControl+Space")?.label == "⌘Space")
         #expect(Shortcut(accelerator: "Cmd+Nope") == nil)
     }
 
@@ -38,6 +38,17 @@ import Testing
         #expect(Shortcut(recorded: try typed(40, [], "k")) == nil)
         #expect(Shortcut(recorded: try typed(40, .option, "k"))?.label == "⌥K")
         #expect(Shortcut(recorded: try typed(96, .function, "\u{F708}"))?.label == "F5")
+    }
+
+    /// Up to 0.3 the name was saved as well, in Chinese.
+    @Test func anActionSavedByAnOlderVersionIsRead() throws {
+        let shortcut = #"{"key":2,"flags":1179648,"name":"D"}"#
+        let old = #"{"id":"chatgpt","name":"ChatGPT 听写","app":"com.openai.codex","shortcut":\#(shortcut)}"#
+        try withScratchDefaults { defaults in
+            defaults.set(Data(old.utf8), forKey: "action")
+            #expect(Action.load(defaults) == .chatGPT)
+            #expect(Action.load(defaults).name == "ChatGPT dictation")
+        }
     }
 
     @Test func aCustomActionIsRecordedAndSurvivesARestart() throws {
@@ -49,7 +60,7 @@ import Testing
         #expect(settings.keyDown(try typed(40, [], "k")) && settings.refused)
         #expect(settings.keyDown(try typed(40, [.command, .option], "k")) && !settings.recording)
         settings.set { $0.app = "com.apple.Notes" }
-        #expect(kept.label == "自定义（⌥⌘K）" && kept.app == "com.apple.Notes")
+        #expect(kept.label == "Custom (⌥⌘K)" && kept.app == "com.apple.Notes")
         try withScratchDefaults { defaults in
             #expect(Action.load(defaults) == .chatGPT)
             kept.store(defaults)

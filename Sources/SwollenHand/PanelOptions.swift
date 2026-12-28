@@ -8,13 +8,13 @@ struct PanelOptions: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            OptionRow(name: "打开", icon: "waveform", value: settings.action.name) { actions }
+            OptionRow(name: say("Opens"), icon: "waveform", value: settings.action.name) { actions }
             if settings.action.id == Action.custom.id { custom }
             line
-            OptionRow(name: "音效", icon: "speaker.wave.2", value: soundName) { soundChoices }
+            OptionRow(name: say("Sound"), icon: "speaker.wave.2", value: soundName) { soundChoices }
             if !sounds.problem.isEmpty { note(sounds.problem, .warning) }
             line
-            OptionRow(name: "地方", icon: "table.furniture", value: model.place.name) { places }
+            OptionRow(name: say("Place"), icon: "table.furniture", value: model.place.name) { places }
         }
         .padding(.vertical, 4)
         .glassTile(radius: 24)
@@ -30,9 +30,9 @@ struct PanelOptions: View {
     }
 
     private var actions: some View {
-        choice("打开", Binding(get: { settings.action.id }, set: { settings.choose($0) })) {
+        choice(say("Opens"), Binding(get: { settings.action.id }, set: { settings.choose($0) })) {
             ForEach(Action.presets) { Text($0.label).tag($0.id) }
-            Text("自定义…").tag(Action.custom.id)
+            Text(say("Custom…")).tag(Action.custom.id)
         }
     }
 
@@ -41,21 +41,21 @@ struct PanelOptions: View {
     }
 
     @ViewBuilder private var soundChoices: some View {
-        choice("音效", Binding(get: { sounds.choice }, set: { sounds.choose($0) })) {
+        choice(say("Sound"), Binding(get: { sounds.choice }, set: { sounds.choose($0) })) {
             ForEach(SlapSound.builtIn) { Text($0.name).tag($0) }
             if let file = sounds.fileName { Text(file).tag(SlapSound.custom) }
             Text(SlapSound.off.name).tag(SlapSound.off)
         }
         Divider()
-        Button("选一个声音文件…") { model.onChooseSound() }
+        Button(say("Choose a sound file…")) { model.onChooseSound() }
     }
 
     @ViewBuilder private var places: some View {
-        choice("地方", Binding(get: { model.place.name }, set: { model.choosePlace($0) })) {
+        choice(say("Place"), Binding(get: { model.place.name }, set: { model.choosePlace($0) })) {
             ForEach(model.places.all, id: \.name) { Text($0.name).tag($0.name) }
         }
         Divider()
-        Button("校准新地方…") { model.onCalibrate("") }
+        Button(say("Calibrate a new place…")) { model.onCalibrate("") }
     }
 
     private func choice<ID: Hashable>(
@@ -66,7 +66,7 @@ struct PanelOptions: View {
 
     @ViewBuilder private var custom: some View {
         HStack(spacing: 10) {
-            Text("快捷键").font(.system(size: 13))
+            Text(say("Shortcut")).font(.system(size: 13))
             Spacer()
             Button(recorderLabel) { (settings.recording, settings.refused) = (true, false) }
                 .buttonStyle(.plain).font(.system(size: 13, weight: .medium))
@@ -76,19 +76,21 @@ struct PanelOptions: View {
         .padding(.leading, 42).padding(.trailing, 14).frame(height: 34)
         if settings.recording {
             note(
-                settings.refused ? "要带上 ⌘、⌃ 或 ⌥，不然会变成打字" : "按了没反应，就是被别的 App 占用了。",
+                settings.refused
+                    ? say("It needs ⌘, ⌃ or ⌥, or it would type a letter.")
+                    : say("Nothing happens? Another app is using those keys."),
                 settings.refused ? .warning : .inkMuted)
         }
-        OptionRow(name: "先切到", icon: nil, value: appName) {
-            choice("先切到", chosenApp) {
-                Text("不切换，直接按").tag("")
+        OptionRow(name: say("Switch to"), icon: nil, value: appName) {
+            choice(say("Switch to"), chosenApp) {
+                Text(say("No app, just press")).tag("")
                 ForEach(settings.apps(), id: \.id) { Text($0.name).tag($0.id) }
             }
         }
     }
 
     private var recorderLabel: String {
-        settings.recording ? "请按快捷键…" : settings.action.shortcut?.label ?? "点这里录"
+        settings.recording ? say("Press the keys…") : settings.action.shortcut?.label ?? say("Click to record")
     }
 
     private var chosenApp: Binding<String> {
@@ -96,7 +98,7 @@ struct PanelOptions: View {
     }
 
     private var appName: String {
-        guard let id = settings.action.app else { return "不切换，直接按" }
+        guard let id = settings.action.app else { return say("No app, just press") }
         return settings.apps().first { $0.id == id }?.name ?? id
     }
 }
