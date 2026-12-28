@@ -1,4 +1,4 @@
-<p align="right"><a href="https://github.com/heyixuan2/swollenhand/tree/zh"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/switch-en-dark.svg"><img src="docs/switch-en-light.svg" width="160" alt="切换到中文"></picture></a></p>
+<p align="right"><a href="https://github.com/heyixuan2/swollenhand/tree/zh#readme"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/switch-en-dark.svg"><img src="docs/switch-en-light.svg" width="160" alt="切换到中文"></picture></a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-en-dark.svg"><img src="docs/hero-en-light.svg" width="100%" alt="Swollen Hand. A red hand slaps the desk, the letters jump, and the desk line turns into a voice. Slap your desk. Talk to your AI."></picture>
 
@@ -69,20 +69,16 @@ Desk vibrations can give away what you type, so raw motion is never saved. The a
 
 Three in America, three in China. None of them agreed to this. **Every card opens a real page.**
 
-<table>
-<tr>
-<td width="33%"><a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><img src="docs/card-en-1.svg" width="100%" alt="HSS, New York. Hand pain"></a></td>
-<td width="33%"><a href="https://nyulangone.org/care-services/hand-center"><img src="docs/card-en-2.svg" width="100%" alt="NYU Langone. Hand Center"></a></td>
-<td width="33%"><a href="https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240"><img src="docs/card-en-3.svg" width="100%" alt="Mayo Clinic. Broken hand"></a></td>
-</tr>
-<tr>
-<td width="33%"><a href="https://www.jst-hosp.com.cn/Html/Departments/Main/Index_187.html"><img src="docs/card-en-4.svg" width="100%" alt="Jishuitan, Beijing. Hand surgery, in Chinese"></a></td>
-<td width="33%"><a href="https://www.6thhosp.com/Content/Depart/76"><img src="docs/card-en-5.svg" width="100%" alt="Shanghai Sixth People's Hospital. Orthopedics, in Chinese"></a></td>
-<td width="33%"><a href="https://www.huashan.org.cn/info/4861/217391.htm"><img src="docs/card-en-6.svg" width="100%" alt="Huashan, Shanghai. Hand surgery, in Chinese"></a></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-hss-en-dark.svg"><img src="docs/hospital-hss-en-light.svg" width="32%" alt="HSS, New York. Hand pain"></picture></a>
+<a href="https://nyulangone.org/care-services/hand-center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-nyu-en-dark.svg"><img src="docs/hospital-nyu-en-light.svg" width="32%" alt="NYU Langone. Hand Center"></picture></a>
+<a href="https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-mayo-en-dark.svg"><img src="docs/hospital-mayo-en-light.svg" width="32%" alt="Mayo Clinic. Broken hand"></picture></a>
+<a href="https://www.jst-hosp.com.cn/Html/Departments/Main/Index_187.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-jishuitan-en-dark.svg"><img src="docs/hospital-jishuitan-en-light.svg" width="32%" alt="Jishuitan, Beijing. Hand surgery, in Chinese"></picture></a>
+<a href="https://www.6thhosp.com/Content/Depart/76"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-shanghai-sixth-en-dark.svg"><img src="docs/hospital-shanghai-sixth-en-light.svg" width="32%" alt="Shanghai Sixth People's Hospital. Orthopedics, in Chinese"></picture></a>
+<a href="https://www.huashan.org.cn/info/4861/217391.htm"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-huashan-en-dark.svg"><img src="docs/hospital-huashan-en-light.svg" width="32%" alt="Huashan, Shanghai. Hand surgery, in Chinese"></picture></a>
+</p>
 
-<img src="docs/bill.svg" width="100%" alt="An itemized statement for a patient called You. One desk, slapped: $0. Ice in a paper cup: $312. “Have you tried typing?”: $1,450. Looking at your hand: $2,900. You owe $4,662. Stamped: desk not covered.">
+<img src="docs/bill-en.svg" width="100%" alt="An itemized statement for a patient called You. One desk, slapped: $0. Ice in a paper cup: $312. “Have you tried typing?”: $1,450. Looking at your hand: $2,900. You owe $4,662. Stamped: desk not covered.">
 
 **Not a joke.** Get medical care now if it might be broken, is numb, or your fingers have trouble moving ([Mayo Clinic][broken]), or if the area near a bruise is cold, pale or weak ([Kaiser][kaiser]). Just sore? Stop slapping and take your rings off ([NewYork-Presbyterian][nyp]). Ice it through a cloth for up to 20 minutes at a time, keep it above your heart, and see a doctor if it still hurts after three days ([Mayo Clinic][bruise]).
 

@@ -1,4 +1,4 @@
-<p align="right"><a href="https://github.com/heyixuan2/swollenhand"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/switch-zh-dark.svg"><img src="docs/switch-zh-light.svg" width="160" alt="Switch to English"></picture></a></p>
+<p align="right"><a href="https://github.com/heyixuan2/swollenhand#readme"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/switch-zh-dark.svg"><img src="docs/switch-zh-light.svg" width="160" alt="Switch to English"></picture></a></p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-zh-dark.svg"><img src="docs/hero-zh-light.svg" width="100%" alt="Swollen Hand。一只红色的手拍在桌上，字母被震飞，桌面线变成了声波。拍一下桌子，开始跟 AI 说话。"></picture>
 
@@ -69,20 +69,16 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 
 美国三家，中国三家，都没同意出现在这里。**每张卡点进去都是真的。**
 
-<table>
-<tr>
-<td width="33%"><a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><img src="docs/card-zh-1.svg" width="100%" alt="HSS 特种外科医院，手痛，英文"></a></td>
-<td width="33%"><a href="https://nyulangone.org/care-services/hand-center"><img src="docs/card-zh-2.svg" width="100%" alt="NYU Langone，手外科中心，英文"></a></td>
-<td width="33%"><a href="https://www.mayoclinic.org/zh-hans/diseases-conditions/broken-hand/symptoms-causes/syc-20450240"><img src="docs/card-zh-3.svg" width="100%" alt="Mayo Clinic，手部骨折，中文"></a></td>
-</tr>
-<tr>
-<td width="33%"><a href="https://www.jst-hosp.com.cn/Html/Departments/Main/Index_187.html"><img src="docs/card-zh-4.svg" width="100%" alt="北京积水潭医院，手外科"></a></td>
-<td width="33%"><a href="https://www.6thhosp.com/Content/Depart/76"><img src="docs/card-zh-5.svg" width="100%" alt="上海市第六人民医院，骨科"></a></td>
-<td width="33%"><a href="https://www.huashan.org.cn/info/4861/217391.htm"><img src="docs/card-zh-6.svg" width="100%" alt="复旦大学附属华山医院，手外科"></a></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-hss-zh-dark.svg"><img src="docs/hospital-hss-zh-light.svg" width="32%" alt="HSS 特种外科医院，手痛，英文"></picture></a>
+<a href="https://nyulangone.org/care-services/hand-center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-nyu-zh-dark.svg"><img src="docs/hospital-nyu-zh-light.svg" width="32%" alt="NYU Langone，手外科中心，英文"></picture></a>
+<a href="https://www.mayoclinic.org/zh-hans/diseases-conditions/broken-hand/symptoms-causes/syc-20450240"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-mayo-zh-dark.svg"><img src="docs/hospital-mayo-zh-light.svg" width="32%" alt="Mayo Clinic，手部骨折，中文"></picture></a>
+<a href="https://www.jst-hosp.com.cn/Html/Departments/Main/Index_187.html"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-jishuitan-zh-dark.svg"><img src="docs/hospital-jishuitan-zh-light.svg" width="32%" alt="北京积水潭医院，手外科"></picture></a>
+<a href="https://www.6thhosp.com/Content/Depart/76"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-shanghai-sixth-zh-dark.svg"><img src="docs/hospital-shanghai-sixth-zh-light.svg" width="32%" alt="上海市第六人民医院，骨科"></picture></a>
+<a href="https://www.huashan.org.cn/info/4861/217391.htm"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-huashan-zh-dark.svg"><img src="docs/hospital-huashan-zh-light.svg" width="32%" alt="复旦大学附属华山医院，手外科"></picture></a>
+</p>
 
-<img src="docs/leave.svg" width="100%" alt="一张请假条。尊敬的老板：本人因跟 AI 说话时用力过猛，右手已肿，特申请休息三天。休息期间，代码由 AI 写，AI 由左手管。申请人：你（左手代签）。老板盖章：已阅，先把需求改完。">
+<img src="docs/leave-zh.svg" width="100%" alt="一张请假条。尊敬的老板：本人因跟 AI 说话时用力过猛，右手已肿，特申请休息三天。休息期间，代码由 AI 写，AI 由左手管。申请人：你（左手代签）。老板盖章：已阅，先把需求改完。">
 
 **这段不是玩笑。** 怀疑骨折、手发麻、手指动不利索（[Mayo Clinic][broken]），或者淤伤附近发凉、发白、没力气（[Kaiser][kaiser]），马上去医院。只是疼：别拍了，摘下戒指（[NewYork-Presbyterian][nyp]），隔着布冰敷，每次不超过 20 分钟，把手抬到高过心脏，三天还疼就去看医生（[Mayo Clinic][bruise]）。
 
