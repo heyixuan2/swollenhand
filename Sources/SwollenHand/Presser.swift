@@ -76,7 +76,10 @@ final class Presser: ObservableObject {
         }
     }
 
-    private func refuse(_ why: String) {
+    /// It has been read, or is no longer true.
+    func forgetProblem() { problem = nil }
+
+    func refuse(_ why: String) {
         sounds.playRefusal()
         problem = why
     }

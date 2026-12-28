@@ -76,6 +76,7 @@ extension SwollenHandApp {
         for undo in whilePanelIsOpen { undo() }
         whilePanelIsOpen = []
         settings.recording = false
+        presser.forgetProblem()
         panel = nil
         old.orderOut(nil)
         old.contentView = nil
@@ -103,7 +104,9 @@ extension SwollenHandApp {
         }
         let permission = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             let trusted = AXIsProcessTrusted()
-            if self?.model.trusted != trusted { self?.model.trusted = trusted }
+            guard let self, model.trusted != trusted else { return }
+            model.trusted = trusted
+            if trusted { presser.forgetProblem() }  // it was most likely about this
         }
         whilePanelIsOpen = [
             { if let clicks { NSEvent.removeMonitor(clicks) } }, { centre.removeObserver(switching) },
