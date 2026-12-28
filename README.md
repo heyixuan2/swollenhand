@@ -1,14 +1,16 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/hero-en-dark.svg"><img src="docs/hero-en-light.svg" width="100%" alt="Swollen Hand. A red hand slaps the desk, the letters jump, and the desk line turns into a voice. Slap your desk. Talk to your AI."></picture>
 
 <p align="center">
+  <a href="#where-to-take-your-hand">Where to take your hand</a> &nbsp;·&nbsp;
+  <a href="#who-you-can-yell-at">Who you can yell at</a> &nbsp;·&nbsp;
   <a href="#run-it">Run it</a> &nbsp;·&nbsp;
   <a href="#can-your-mac-feel-it">Can your Mac feel it?</a> &nbsp;·&nbsp;
-  <a href="#you-slap-it-whispers">Sounds</a> &nbsp;·&nbsp;
-  <a href="#swollen-hand">Is your hand OK?</a> &nbsp;·&nbsp;
   <a href="README.zh-CN.md">中文</a>
 </p>
 
-Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and presses the dictation shortcut of the AI app you chose. **Slap once and start talking. Slap again to stop.** No key to find, no window to click, no hands on the keyboard.
+Your AI app has a shortcut for dictation. You do not remember it. You do remember how to hit a table.
+
+A MacBook can feel the desk it sits on, so Swollen Hand waits for a slap and presses that shortcut for you. **Slap once and talk. Slap again and you are done.** The desk was not consulted.
 
 <table>
 <tr>
@@ -16,62 +18,84 @@ Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and pre
 <td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-en-dark.webp"><img src="docs/guide-en-light.webp" width="100%" alt="The guide: type hard until the keyboard is red, then slap the desk five times"></picture></td>
 </tr>
 <tr>
-<td align="center"><b>One panel, no settings maze.</b><br>Drag the red bar to say how hard is hard enough.</td>
-<td align="center"><b>It learns your slap in 20 seconds.</b><br>Type like you are angry, then slap five times.</td>
+<td align="center"><b>One panel.</b><br>The red bar decides what counts as violence.</td>
+<td align="center"><b>It studies you for 20 seconds.</b><br>Type like the build is broken. Then hit the desk five times.</td>
 </tr>
 </table>
 
-<sub>The real app, fed with made-up slaps. It speaks English and Chinese: it follows your Mac, and one button in the panel switches.</sub>
+<sub>Real app, staged slaps. No desk was asked for its consent.</sub>
 
-## Every desk is different
+## Where to take your hand
 
-Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. No single number works everywhere, so it learns yours in 20 seconds. New desk? Drag the red bar.
+We make the problem. These people treat it. They have never heard of us and did not agree to be here, but **every card opens a real page about hands**.
+
+<table>
+<tr>
+<td width="33%"><a href="https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240"><img src="docs/card-en-1.svg" width="100%" alt="A01, room 1. Mayo Clinic. Broken hand"></a></td>
+<td width="33%"><a href="https://health.clevelandclinic.org/when-to-seek-help-for-your-hand-wrist-or-elbow-pain"><img src="docs/card-en-2.svg" width="100%" alt="A02, room 2. Cleveland Clinic. When to get help"></a></td>
+<td width="33%"><a href="https://www.nhs.uk/symptoms/hand-pain/pain-in-the-back-of-the-hand/"><img src="docs/card-en-3.svg" width="100%" alt="A03, room 3. NHS. Pain in the back of the hand"></a></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><img src="docs/card-en-4.svg" width="100%" alt="A04, room 4. HSS, Hospital for Special Surgery. Hand injuries and conditions"></a></td>
+<td width="33%"><a href="https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.hand-bruises-care-instructions.abq4797"><img src="docs/card-en-5.svg" width="100%" alt="A05, room 5. Kaiser Permanente. Hand bruises: care"></a></td>
+<td width="33%"><a href="https://www.nyp.org/healthlibrary/symptoms/finger-hand-and-wrist-injuries"><img src="docs/card-en-6.svg" width="100%" alt="A06, room 6. NewYork-Presbyterian. Check your symptoms"></a></td>
+</tr>
+</table>
+
+<img src="docs/wristband-en.svg" width="100%" alt="A hospital wristband. Name: you. Complaint: swollen hand. Cause: talking to computers.">
+
+**The jokes stop here for a moment.** Close this page and get medical care now if
+
+- you think it might be broken, it is numb, or you have trouble moving your fingers ([Mayo Clinic][mayo-broken])
+- you heard a snap, or your hand has changed shape or colour ([NHS][nhs])
+
+If it is just sore:
+
+- Stop slapping. Rest it, and take your rings off if it is swelling. ([NHS][nhs])
+- Something cold, wrapped in a cloth, for up to 20 minutes at a time. ([Mayo Clinic][mayo-bruise], [NHS][nhs], [Kaiser Permanente][kaiser])
+- Keep it raised above your heart. ([Mayo Clinic][mayo-bruise], [Kaiser Permanente][kaiser])
+- No heat packs or hot baths for the first two to three days. ([NHS][nhs])
+- Get it checked if it still hurts three days after a minor knock ([Mayo Clinic][mayo-bruise]), or if you have diabetes and your hand hurts ([NHS][nhs]).
+
+Then drag the red bar to the left. Fingertips work too. You were never supposed to win against the desk.
+
+<sub>A summary of those pages, not medical advice. None of these hospitals has anything to do with this project, and none of them has ever recommended slapping a desk.</sub>
+
+## How hard is too hard
+
+Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. The sofa is a liar. No single number works everywhere, so it learns yours in 20 seconds. New desk, new enemy: drag the red bar.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-en-dark.svg"><img src="docs/force-en-light.svg" width="100%" alt="Chart of forces in g on four surfaces. Typing stays below 0.13 g everywhere. Slaps reach 0.25 to 0.38 g on stone and 1.6 to 1.9 g on a sofa, where putting a cup down already gives 0.43 to 0.64 g."></picture>
 
-<sub>One person, one MacBook Pro, five slaps on each surface. The scale is logarithmic.</sub>
+<sub>One person, one MacBook Pro, five slaps on each surface, one very quiet neighbour. The scale is logarithmic.</sub>
 
-## What a slap opens
+## Who you can yell at
 
-| | Shortcut it presses | Tried for real |
+| | Shortcut it presses | Slapped for real |
 |---|---|---|
-| **ChatGPT** dictation | ⇧⌘D | Yes |
-| **Claude** dictation | ⌘D | Not yet |
-| **Antigravity** dictation | ⌃M | Not yet |
+| **ChatGPT** | ⇧⌘D | Yes |
+| **Claude** | ⌘D | Yes |
+| **Antigravity** | ⌃M | Not yet |
 | **Skydive** | ⌃Space | Not yet |
 | **Anything else** | Record your own | |
 
-## Slap, talk, slap, sent
+Turn on **Send when I stop** and the second slap also hits ↩. It waits until your words have landed in the text box. If in doubt it sends nothing, which is more restraint than you have shown the desk. So far tried with Claude only; Skydive is not supported.
 
-Turn on **Send when I stop** and the second slap also presses ↩. It waits until your words are in the text box and have settled, so as not to cut you short. If no new words turn up, or you slap again while it waits, it sends nothing. It is off until you turn it on, and new: not yet tried with every app above.
-
-## You slap, it whispers
-
-Soft felt on wood, there the moment you slap, and an echo that opens behind it. **Up means talk, down means done,** so you never have to look. A quick run upwards means it is sent.
-
-| <img src="docs/sound-touch.svg" width="150" alt="Waveforms of Light touch: the start and the end"> | <img src="docs/sound-open.svg" width="150" alt="Waveforms of Open air: the start and the end"> | <img src="docs/sound-night.svg" width="150" alt="Waveforms of Night: the start and the end"> | <img src="docs/sound-quick.svg" width="150" alt="Waveforms of Quick two: the start and the end"> | <img src="docs/sound-far.svg" width="150" alt="Waveforms of Far away: the start and the end"> |
-|:---:|:---:|:---:|:---:|:---:|
-| **Light touch**<br>Here and gone<br>[start](Resources/Sounds/touch-start.wav) · [end](Resources/Sounds/touch-end.wav) · [sent](Resources/Sounds/touch-send.wav) | **Open air**<br>Room to breathe<br>[start](Resources/Sounds/open-start.wav) · [end](Resources/Sounds/open-end.wav) · [sent](Resources/Sounds/open-send.wav) | **Night**<br>A little wistful<br>[start](Resources/Sounds/night-start.wav) · [end](Resources/Sounds/night-end.wav) · [sent](Resources/Sounds/night-send.wav) | **Quick two**<br>Crisp, then quiet<br>[start](Resources/Sounds/quick-start.wav) · [end](Resources/Sounds/quick-end.wav) · [sent](Resources/Sounds/quick-send.wav) | **Far away**<br>Mostly echo<br>[start](Resources/Sounds/far-start.wav) · [end](Resources/Sounds/far-end.wav) · [sent](Resources/Sounds/far-send.wav) |
-
-Or bring your own: one file each for the start, the end and the sending, or silence.
-
-It counts calories, too. About 285 slaps burn off one peanut.
+It also counts calories. About 285 slaps burn off one peanut. This is not a fitness app.
 
 ## Run it
 
-You need a Mac that [can feel a slap](#can-your-mac-feel-it), macOS 15 or later, and Xcode 26 or later to build it.
+You need a Mac that [can feel a slap](#can-your-mac-feel-it), macOS 15 or later, Xcode 26 or later to build it, and a desk you do not love.
 
 ```bash
 ./build.sh && open "Swollen Hand.app"
 ```
 
-macOS will ask for Accessibility permission. That is what lets the app press a shortcut for you.
-
-The glass is Liquid Glass on macOS 26 and later, and frosted on macOS 15.
+macOS will ask for Accessibility permission. That is what lets the app press a shortcut for you. The glass is Liquid Glass on macOS 26 and later, and frosted on macOS 15.
 
 ## Can your Mac feel it?
 
-**MacBook Pro from late 2021, MacBook Air from 2022.** It takes the motion sensor built into those. To check yours, run this: `1` or more means yes, `0` means no.
+**MacBook Pro from late 2021, MacBook Air from 2022.** Older ones feel nothing. We envy them. To check yours, run this: `1` or more means yes, `0` means it is dead inside.
 
 ```bash
 ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
@@ -102,41 +126,9 @@ Reports: [spank](https://github.com/taigrr/spank), [apple-silicon-accelerometer]
 
 ## Privacy
 
-Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, copies of your own sound files if you choose any, and nothing else. To tell a start from an end, it asks macOS whether the app is recording; it never opens the microphone itself. With **Send when I stop** on, it reads the text box you dictate into, only to see when your words have arrived; the text is never saved. It makes no network connections.
+What happens between you and the desk stays there. No network connections, at all.
 
-## Swollen hand?
-
-<img src="docs/wristband-en.svg" width="100%" alt="A hospital wristband. Name: you. Complaint: swollen hand. Cause: talking to computers.">
-
-The name is a joke. This section is not, and neither are the links.
-
-**You are slapping too hard.** The desk does not need to be punished. Click the hand in the menu bar, drag the red bar to the left, and use your fingertips.
-
-**If it is already sore**
-
-- Stop slapping and rest it. If it is swelling, take your rings off. ([NHS][nhs])
-- Put something cold on it, wrapped in a cloth, for up to 20 minutes at a time. ([Mayo Clinic][mayo-bruise], [NHS][nhs], [Kaiser Permanente][kaiser])
-- Keep it raised above your heart. ([Mayo Clinic][mayo-bruise], [Kaiser Permanente][kaiser])
-- No heat packs or hot baths for the first two to three days. ([NHS][nhs])
-
-**Close this README and get medical care now if**
-
-- you think it might be broken, it is numb, or you have trouble moving your fingers ([Mayo Clinic][mayo-broken])
-- you heard a snap, or your hand has changed shape or colour ([NHS][nhs])
-
-**Get it checked if** it still hurts three days after a minor knock ([Mayo Clinic][mayo-bruise]), or if you have diabetes and your hand hurts ([NHS][nhs]).
-
-**The referral list**
-
-| Who | What to read |
-|---|---|
-| Mayo Clinic | [Bruise: First aid][mayo-bruise] |
-| Mayo Clinic | [Broken hand: Symptoms and causes][mayo-broken] |
-| NHS | [Pain in the back of the hand][nhs] |
-| Cleveland Clinic | [When to get help for hand, wrist or elbow pain][cleveland] |
-| Kaiser Permanente | [Hand bruises: Care instructions][kaiser] |
-
-This is a summary of those pages, not medical advice. None of these institutions has anything to do with this project, and none of them has recommended slapping a desk.
+Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, copies of your own sound files if you choose any, and nothing else. To tell a start from an end, it asks macOS whether the app is recording; it never opens the microphone itself. With **Send when I stop** on, it reads the text box you dictate into, only to see when your words have arrived; the text is never saved.
 
 ## Working on the code
 
@@ -164,7 +156,7 @@ Text is written in English in the code, and `Resources/zh-Hans.lproj` holds the 
 |---|---|
 | `python3 design/make_assets.py design/hand.png` | The app icon, the menu bar icon and the mark in the windows, from one picture |
 | `python3 design/make_hero.py` | The moving title of this page |
-| `python3 design/make_pictures.py` | The chart, the sound pictures and the wristband |
+| `python3 design/make_pictures.py` | The chart, the wristband and the hospital cards |
 
 The last two need two open fonts, Inter and Noto Sans SC; `design/lettering.py` says where to put them.
 
@@ -172,10 +164,9 @@ The last two need two open fonts, Inter and Noto Sans SC; `design/lettering.py` 
 
 ## License
 
-[MIT](LICENSE). Use it, change it, sell it; just keep the copyright notice.
+[MIT](LICENSE). Use it, change it, sell it; just keep the copyright notice. The hand is yours to look after.
 
 [mayo-bruise]: https://www.mayoclinic.org/first-aid/first-aid-bruise/basics/art-20056663
 [mayo-broken]: https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240
 [nhs]: https://www.nhs.uk/symptoms/hand-pain/pain-in-the-back-of-the-hand/
-[cleveland]: https://health.clevelandclinic.org/when-to-seek-help-for-your-hand-wrist-or-elbow-pain
 [kaiser]: https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.hand-bruises-care-instructions.abq4797

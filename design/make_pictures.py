@@ -1,16 +1,15 @@
 """Draws the other pictures of the README: README_FONTS=<folder> python3 design/make_pictures.py
 
-The sound pictures are made from the sounds themselves, and the chart from one person's slaps on four surfaces.
+The chart is made from one person's slaps on four surfaces. The hospital cards show names only, set in our own type:
+Mayo Clinic asks for text links without its logo, and the NHS logo needs permission.
 """
 
-import array
 import base64
 import io
 import math
 import random
-import wave
 
-from lettering import line
+from lettering import letters, line
 from PIL import Image
 
 RED = "#e23122"
@@ -32,6 +31,28 @@ BAND = {
 }
 
 
+# Name, what the page is about, and what is being done to the hand.
+CARDS = {
+    "en": (
+        ("Mayo Clinic", "Broken hand", "cast"),
+        ("Cleveland Clinic", "When to get help", "xray"),
+        ("NHS", "Pain in the back of the hand", "raise"),
+        ("HSS", "Hand injuries and conditions", "ice"),
+        ("Kaiser Permanente", "Hand bruises: care", "plaster"),
+        ("NewYork-Presbyterian", "Check your symptoms", "bed"),
+    ),
+    "zh": (
+        ("北京积水潭医院", "手外科", "ice"),
+        ("上海华山医院", "手外科", "xray"),
+        ("妙佑医疗国际", "手部骨折", "cast"),
+        ("克利夫兰诊所", "什么时候该就医（英文）", "plaster"),
+        ("英国 NHS", "手背疼（英文）", "raise"),
+        ("纽约特种外科医院", "手部损伤（英文）", "bed"),
+    ),
+}
+QUEUE = {"en": ("NEXT", "ROOM"), "zh": ("请就诊", "诊室")}
+
+
 def save(name, width, height, body):
     with open(f"docs/{name}.svg", "w", encoding="utf-8") as file:
         file.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">{body}</svg>\n')
@@ -39,36 +60,6 @@ def save(name, width, height, body):
 
 def text(words, size, weight, x, y, colour, anchor="start"):
     return f'<path d="{line(words, size, weight, x, y, anchor)}" fill="{colour}"/>'
-
-
-def loudness(file, bars):
-    with wave.open(f"Resources/Sounds/{file}.wav") as sound:
-        samples = array.array("h", sound.readframes(sound.getnframes()))
-        size, lasts = len(samples) / bars, sound.getnframes() / sound.getframerate()
-    parts = [samples[int(i * size) : int((i + 1) * size)] for i in range(bars)]
-    return [math.sqrt(sum(v * v for v in part) / len(part)) for part in parts], lasts
-
-
-def sound(name, bars=26, width=300, height=96, loop=4.2):
-    """The start on the left and the end on the right, as bars. The red runs through each as long as it lasts."""
-    half, out = (width - 24) / 2, []
-    for left, moment, begins in ((0, "start", 0.2), (half + 24, "end", 2.1)):
-        loud, lasts = loudness(f"{name}-{moment}", bars)
-        step, top = half / bars, max(loud)
-        drawn = "".join(
-            f'<rect x="{left + i * step + 0.8:.1f}" y="{(height - h) / 2:.1f}" width="{step - 1.8:.1f}" '
-            f'height="{h:.1f}" rx="1.6"/>'
-            for i, v in enumerate(loud)
-            for h in [max((v / top) ** 0.7 * (height - 6), 3)]
-        )
-        times = ";".join(f"{at / loop:.3f}" for at in (begins, begins + lasts, begins + lasts + 0.4, begins + lasts + 0.7))
-        out.append(
-            f'<clipPath id="{moment}"><rect x="{left:.1f}" width="0" height="{height}"><animate attributeName="width" '
-            f'dur="{loop}s" repeatCount="indefinite" values="0;0;{half:.1f};{half:.1f};0;0" keyTimes="0;{times};1"/>'
-            f'</rect></clipPath><g fill="#8b9099" opacity=".55">{drawn}</g>'
-            f'<g fill="{RED}" clip-path="url(#{moment})">{drawn}</g>'
-        )
-    save(f"sound-{name}", width, height, "".join(out))
 
 
 def chart(language, theme):
@@ -141,9 +132,94 @@ def wristband(language):
     save(f"wristband-{language}", 1280, 150, "".join(out))
 
 
-for each in ("touch", "open", "night", "quick", "far"):
-    sound(each)
+def red_hand(tint=None):
+    """The hand of the app, or its shadow in another colour."""
+    hand = Image.open("Resources/Hand.png").convert("RGBA")
+    hand = hand.crop(hand.getbbox())
+    hand.thumbnail((250, 250), Image.LANCZOS)
+    if tint:
+        flat = Image.new("RGBA", hand.size, tint)
+        flat.putalpha(hand.getchannel("A"))
+        hand = flat
+    file = io.BytesIO()
+    hand.quantize(128, method=Image.Quantize.FASTOCTREE).save(file, "PNG", optimize=True)
+    return base64.b64encode(file.getvalue()).decode(), *hand.size
+
+
+# What goes behind and over the hand. The hand is 250 high at most, around 0, 0.
+TREATMENTS = {
+    "ice": (
+        '<circle r="128" fill="#dff1fb"/>',
+        '<g transform="translate(6 30) rotate(-9)"><rect x="-76" y="-46" width="152" height="92" rx="24" fill="#8fd0f2" '
+        'fill-opacity=".82" stroke="#fff" stroke-width="6"/><path d="M0-28V28M-24-14L24 14M-24 14L24-14" stroke="#fff" '
+        'stroke-width="8" stroke-linecap="round"/></g>',
+    ),
+    "xray": (
+        '<rect x="-128" y="-128" width="256" height="256" rx="34" fill="#0f2233"/>'
+        '<path d="M-128-64H128M-128 0H128M-128 64H128" stroke="#1c3b55" stroke-width="3"/>',
+        '<path d="M-49-83L-12 30M0-103L6 28M47-83L24 34M94-37L40 46M-103 8L-20 66" stroke="#fff" stroke-width="9" '
+        'stroke-dasharray="33 6" opacity=".9"/><path d="M-104-104h30M-104-104v30M104-104h-30M104-104v30M-104 104h30M-104 104v-30M104 104h-30M104 104v-30" '
+        'fill="none" stroke="#7fc4ee" stroke-width="7" stroke-linecap="round"/>',
+    ),
+    "raise": (
+        '<circle r="128" fill="#fdeceb"/>',
+        "".join(
+            f'<path d="M{x} 74v-46m-21 21l21-21l21 21" fill="none" stroke="#17181a" stroke-width="11" '
+            'stroke-linecap="round" stroke-linejoin="round"/>'
+            for x in (-152, 152)
+        ),
+    ),
+    "cast": (
+        '<circle r="128" fill="#eceef1"/>',
+        "".join(
+            f'<rect x="-84" y="{y}" width="168" height="34" rx="15" fill="#fff" stroke="#c9cdd3" stroke-width="4" '
+            f'transform="rotate({turn} 0 {y})"/>'
+            for y, turn in ((14, -7), (40, 6), (66, -5), (92, 4))
+        ),
+    ),
+    "plaster": (
+        '<circle r="128" fill="#fff3dc"/>',
+        '<g transform="translate(4 34) rotate(-32)"><rect x="-88" y="-27" width="176" height="54" rx="27" fill="#f0c08d" '
+        'stroke="#fff" stroke-width="5"/><rect x="-28" y="-27" width="56" height="54" fill="#f9dcb8"/>'
+        + "".join(f'<circle cx="{x}" cy="{y}" r="4" fill="#c98f58"/>' for x in (-13, 0, 13) for y in (-11, 0, 11))
+        + "</g>",
+    ),
+    "bed": (
+        '<circle r="128" fill="#e4ebfb"/><rect x="-98" y="-34" width="196" height="92" rx="30" fill="#fff"/>',
+        '<path d="M-118 34q59-26 118 0t118 0V104a26 26 0 0 1-26 26H-92a26 26 0 0 1-26-26Z" fill="#5f8df0"/>'
+        '<path d="M-118 34q59-26 118 0t118 0v24q-59 26-118 0t-118 0Z" fill="#fff"/>',
+    ),
+}
+
+
+def card(language, number):
+    """A ticket from the machine in a waiting room, with a hand that throbs."""
+    name, about, treatment = CARDS[language][number]
+    call, room = QUEUE[language]
+    behind, over = TREATMENTS[treatment]
+    picture, wide, high = red_hand("#a9dcfb" if treatment == "xray" else None)
+    if treatment == "xray":
+        wide, high = wide * 0.88, high * 0.88
+    size = min(44, 44 * 470 / letters(name, 44, 800, tracking=-0.01)[1])
+    out = [
+        '<rect x="3" y="3" width="534" height="474" rx="40" fill="#fff" stroke="#d3d7dc" stroke-width="3"/>',
+        f'<path d="M43 3H497A40 40 0 0 1 537 43V84H3V43A40 40 0 0 1 43 3Z" fill="{RED}"/>',
+        text(f"{call} A0{number + 1}", 30, 800, 34, 55, "#fff"),
+        text(f"{room} {number + 1}", 26, 600, 506, 54, "#ffd9d5", "end"),
+        f'<g transform="translate(270 234)">{behind}<g><animateTransform attributeName="transform" type="scale" '
+        f'values="1;1.09;1;1.06;1;1" keyTimes="0;.12;.26;.38;.52;1" dur="1.6s" begin="{number * -0.23:.2f}s" '
+        f'repeatCount="indefinite"/><image x="{-wide / 2}" y="{-high / 2}" width="{wide}" height="{high}" '
+        f'href="data:image/png;base64,{picture}"/>{over if treatment in ("ice", "plaster", "cast") else ""}</g>'
+        f'{over if treatment not in ("ice", "plaster", "cast") else ""}</g>',
+        text(name, size, 800, 270, 415, "#17181a", "middle"),
+        text(about, 25, 500, 270, 452, "#5d6066", "middle"),
+    ]
+    save(f"card-{language}-{number + 1}", 540, 480, "".join(out))
+
+
 for language in CHART_WORDS:
     wristband(language)
+    for number in range(len(CARDS[language])):
+        card(language, number)
     for theme in THEMES:
         chart(language, theme)
