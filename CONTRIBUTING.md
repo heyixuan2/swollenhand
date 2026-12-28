@@ -62,6 +62,6 @@ Run these from the top folder.
 | `python3 design/make_hero.py` | The moving titles |
 | `python3 design/make_switch.py` | The language switch |
 | `python3 design/make_chart.py` | The chart of forces |
-| `python3 design/make_hospital.py` | The hospital cards, the bill and the sick note |
+| `python3 design/make_hospital.py` | The hospital cards |
 
 The last four need the open fonts Inter and Noto Sans SC; `design/lettering.py` says where to put them.

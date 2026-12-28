@@ -76,11 +76,12 @@ Desk vibrations can give away what you type, so raw motion is never saved. The a
 <a href="https://www.huashan.org.cn/info/4861/217391.htm"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-huashan-en-dark.svg"><img src="docs/hospital-huashan-en-light.svg" width="32%" alt="Huashan, Shanghai. Hand surgery, in Chinese"></picture></a>
 </p>
 
-<img src="docs/bill-en.svg" width="100%" alt="An itemized statement for a patient called You. One desk, slapped: $0. Ice in a paper cup: $312. “Have you tried typing?”: $1,450. Looking at your hand: $2,900. You owe $4,662. Stamped: desk not covered.">
+**Seriously, if it really hurts:**
 
-**Not a joke.** Get medical care now if it might be broken, is numb, or your fingers have trouble moving ([Mayo Clinic][broken]), or if the area near a bruise is cold, pale or weak ([Kaiser][kaiser]). Just sore? Stop slapping and take your rings off ([NewYork-Presbyterian][nyp]). Ice it through a cloth for up to 20 minutes at a time, keep it above your heart, and see a doctor if it still hurts after three days ([Mayo Clinic][bruise]).
+- **Get medical care now** if it might be [broken][broken], is numb, your fingers have trouble moving, or the area near a [bruise][kaiser] is cold, pale or weak.
+- **Just sore?** Stop slapping, [take your rings off][nyp], [ice it][bruise] through a cloth for up to 20 minutes at a time, and keep it above your heart. See a doctor if it still hurts after three days.
 
-## How hard is too hard
+## How hard to slap
 
 Every desk shakes differently: a cup put down on a sofa beats a slap on stone. **So the first time, type hard for 10 seconds and slap 5 times. It draws your trigger line, and only what crosses it counts as a slap.**
 

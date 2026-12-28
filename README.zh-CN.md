@@ -76,11 +76,12 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 <a href="https://www.huashan.org.cn/info/4861/217391.htm"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-huashan-zh-dark.svg"><img src="docs/hospital-huashan-zh-light.svg" width="32%" alt="复旦大学附属华山医院，手外科"></picture></a>
 </p>
 
-<img src="docs/leave-zh.svg" width="100%" alt="一张请假条。尊敬的老板：本人因跟 AI 说话时用力过猛，右手已肿，特申请休息三天。休息期间，代码由 AI 写，AI 由左手管。申请人：你（左手代签）。老板盖章：已阅，先把需求改完。">
+**说正经的，真疼了别硬扛：**
 
-**这段不是玩笑。** 怀疑骨折、手发麻、手指动不利索（[Mayo Clinic][broken]），或者淤伤附近发凉、发白、没力气（[Kaiser][kaiser]），马上去医院。只是疼：别拍了，摘下戒指（[NewYork-Presbyterian][nyp]），隔着布冰敷，每次不超过 20 分钟，把手抬到高过心脏，三天还疼就去看医生（[Mayo Clinic][bruise]）。
+- **马上去医院**：怀疑[骨折][broken]、手发麻、手指动不利索，或者[淤青][kaiser]附近发凉、发白、没力气。
+- **只是有点疼**：先别拍了，[摘下戒指][nyp]，隔着布[冰敷][bruise]，每次最多 20 分钟，把手抬到高过心脏。三天还疼，就去看医生。
 
-## 多重才算动手
+## 敲击力度
 
 每张桌子震起来都不一样：在沙发上放个杯子，比在石桌上拍一巴掌震得还厉害。**所以第一次用，先用力敲 10 秒键盘，再拍 5 下，它会替你画好触发线，过线才算拍。**
 
