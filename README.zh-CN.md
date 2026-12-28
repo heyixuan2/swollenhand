@@ -64,11 +64,11 @@ MacBook 能感觉到桌子在挨打，Swollen Hand 就趁机替你按下那个�
 
 ## 多重才算动手
 
-在沙发上放个杯子，震动比在石桌上拍一巴掌还大。沙发在碰瓷。没有一个数字到处都管用，所以它先花 20 秒认识你的手劲。换了桌子就是换了对手，拖一下红条就行。
+在沙发上放个杯子，震动比在石桌上拍一巴掌还大。沙发在碰瓷。所有桌子共用一条线，**12 次放杯子有 6 次被当成拍桌子**；每张桌子用自己的线，**一次都没有**。校准只要 20 秒。换了桌子就是换了对手，拖一下红条就行。
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-zh-dark.svg"><img src="docs/force-zh-light.svg" width="100%" alt="四种材质上的力度，单位 g。打字都在 0.13 以下；拍石材是 0.25 到 0.38，拍沙发是 1.6 到 1.9，而在沙发上放杯子就有 0.43 到 0.64。"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-zh-dark.svg"><img src="docs/force-zh-light.svg" width="100%" alt="四种材质上的力度，单位 g。打字都在 0.13 以下；拍石材是 0.25 到 0.38，拍沙发是 1.6 到 1.9，而在沙发上放杯子就有 0.43 到 0.64。所有材质共用能认出每一拍的 0.25 g，12 次放杯子会有 6 次被当成拍桌子；每种材质用自己的线，一次都没有。"></picture>
 
-<sub>一个人、一台 MacBook Pro，每种材质拍 5 下，邻居没说什么。横轴是对数刻度。</sub>
+<sub>全是实测：一个人、一台 MacBook Pro，每种材质拍 5 下，放 3 次杯子或手机，邻居没说什么。每条线也是用这几下算出来的。</sub>
 
 ## 能冲谁喊
 

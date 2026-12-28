@@ -63,11 +63,11 @@ Then drag the red bar to the left. Fingertips work too. You were never supposed 
 
 ## How hard is too hard
 
-Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. The sofa is a liar. No single number works everywhere, so it learns yours in 20 seconds. New desk, new enemy: drag the red bar.
+Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. The sofa is a liar. Use one setting everywhere and **6 of these 12 cups count as slaps**. Give each desk its own and **none do**. That takes 20 seconds. New desk, new enemy: drag the red bar.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-en-dark.svg"><img src="docs/force-en-light.svg" width="100%" alt="Chart of forces in g on four surfaces. Typing stays below 0.13 g everywhere. Slaps reach 0.25 to 0.38 g on stone and 1.6 to 1.9 g on a sofa, where putting a cup down already gives 0.43 to 0.64 g."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-en-dark.svg"><img src="docs/force-en-light.svg" width="100%" alt="Chart of forces in g on four surfaces. Typing stays below 0.13 g everywhere. Slaps reach 0.25 to 0.38 g on stone and 1.6 to 1.9 g on a sofa, where putting a cup down already gives 0.43 to 0.64 g. One setting low enough for every slap, 0.25 g, would take 6 of 12 cups for slaps. A setting for each surface takes none."></picture>
 
-<sub>One person, one MacBook Pro, five slaps on each surface, one very quiet neighbour. The scale is logarithmic.</sub>
+<sub>All of it measured: one person, one MacBook Pro, five slaps and three cups or phones on each surface, one very quiet neighbour. The settings come from these same slaps.</sub>
 
 ## Who you can yell at
 

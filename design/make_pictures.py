@@ -6,7 +6,6 @@ Mayo Clinic asks for text links without its logo, and the NHS logo needs permiss
 
 import base64
 import io
-import math
 import random
 
 from lettering import letters, line
@@ -17,14 +16,23 @@ THEMES = {
     "light": {"ink": "#17181a", "soft": "#5d6066", "grid": "#e3e5e8", "paper": "#ffffff"},
     "dark": {"ink": "#f4f5f6", "soft": "#a3a7ae", "grid": "#2c3138", "paper": "#0d1117"},
 }
-# The hardest key while typing, a cup or phone put down three times, and five ordinary slaps, all in g.
+# Measured: the hardest key while typing, a cup or phone put down three times, five ordinary slaps, all in g.
 SURFACES = [
     (("Metal desk", "金属桌"), 0.122, (0.080, 0.131, 0.096), (0.830, 0.891, 0.736, 0.800, 0.772)),
     (("Stone", "石材"), 0.067, (0.153, 0.186, 0.166), (0.254, 0.296, 0.378, 0.313, 0.314)),
     (("Wooden desk", "木桌"), 0.072, (0.305, 0.413, 0.481), (1.353, 0.938, 0.674, 0.834, 0.925)),
     (("Sofa", "沙发"), 0.092, (0.425, 0.636, 0.588), (1.889, 1.863, 1.620, 1.697, 1.697)),
 ]
-CHART_WORDS = {"en": ("typing, hardest key", "putting a cup down", "slapping"), "zh": ("打字最重", "放下杯子", "拍桌子")}
+CHART_WORDS = {
+    "en": (
+        "hardest key",
+        "cup or phone put down",
+        "slap",
+        "that desk's own setting",
+        "One setting for every desk, {:.2f} g: {} of {} cups count as slaps",
+    ),
+    "zh": ("打字最重", "放下杯子或手机", "拍桌子", "这张桌子自己的线", "所有桌子共用一条线（{0:.2f} g）：{2} 次放杯子，{1} 次被当成拍桌子"),
+}
 BAND = {
     "en": (("NAME", "You"), ("COMPLAINT", "Swollen hand"), ("CAUSE", "Talking to computers")),
     "zh": (("姓名", "你"), ("主诉", "手肿了"), ("病因", "跟电脑说话")),
@@ -62,41 +70,63 @@ def text(words, size, weight, x, y, colour, anchor="start"):
     return f'<path d="{line(words, size, weight, x, y, anchor)}" fill="{colour}"/>'
 
 
+def own_setting(typing, slaps):
+    """What the app would set, as in Strength.swift: three quarters of the way from the hardest key to the lightest slap."""
+    return typing + 0.75 * (min(slaps) - typing)
+
+
+def stacked(values, at, size):
+    """Dots that would cover each other are put on top of each other instead."""
+    placed = []
+    for x in sorted(at(g) for g in values):
+        level = 0
+        while any(level == other and x - left < size for left, other in placed):
+            level = -level if level > 0 else 1 - level
+        placed.append((x, level))
+    return [(x, level * size) for x, level in placed]
+
+
 def chart(language, theme):
-    """Force on a scale where every step is a multiple, because that is how a hand and a desk differ."""
-    c, words = THEMES[theme], CHART_WORDS[language]
-    left, right, top, row = 236, 1236, 96, 74
-    low, high = math.log(0.05), math.log(2.4)
+    """Every measurement there is, on an even scale."""
+    c, words, chinese = THEMES[theme], CHART_WORDS[language], language == "zh"
+    left, right, top, row = 236, 1226, 138, 100
+    bottom, out = top + row * len(SURFACES), []
 
     def at(g):
-        return left + (right - left) * (math.log(g) - low) / (high - low)
+        return left + (right - left) * g / 2
 
-    bottom, out = top + row * len(SURFACES), []
-    for g in (0.05, 0.1, 0.2, 0.5, 1, 2):
-        out.append(f'<path d="M{at(g):.1f} {top - 14}V{bottom}" stroke="{c["grid"]}" stroke-width="2"/>')
-        out.append(text(f"{g:g} g", 21, 500, at(g), bottom + 32, c["soft"], "middle"))
+    for g in (0, 0.5, 1, 1.5, 2):
+        out.append(f'<path d="M{at(g):.1f} {top - 6}V{bottom}" stroke="{c["grid"]}" stroke-width="2"/>')
+        out.append(text(f"{g:g} g", 22, 500, at(g), bottom + 34, c["soft"], "middle"))
+    # One setting for all desks has to be low enough for the lightest slap of them all.
+    shared = min(g for _, _, _, slaps in SURFACES for g in slaps)
+    cups = [g for _, _, cups, _ in SURFACES for g in cups]
+    wrong = sum(g >= shared for g in cups)
+    assert not any(g >= own_setting(typing, slaps) for _, typing, own, slaps in SURFACES for g in own)
+    out.append(f'<path d="M{at(shared):.1f} {top - 28}V{bottom}" stroke="{c["ink"]}" stroke-width="3" stroke-dasharray="4 8"/>')
+    out.append(text(words[4].format(shared, wrong, len(cups)), 23, 600, at(shared) + 14, top - 18, c["ink"]))
     for i, (names, typing, cups, slaps) in enumerate(SURFACES):
-        y = top + row * i + row / 2 - 8
-        out.append(text(names[language == "zh"], 27, 700, 36, y + 9, c["ink"]))
-        out.append(f'<rect x="{at(typing) - 8:.1f}" y="{y - 8}" width="16" height="16" rx="3" fill="{c["soft"]}"/>')
+        y = top + row * i + row / 2
+        out.append(text(names[chinese], 27, 700, 36, y + 9, c["ink"]))
+        lifted = 21 if any(abs(at(typing) - at(g)) < 17 for g in cups) else 0
+        out.append(f'<rect x="{at(typing) - 7:.1f}" y="{y - 7 - lifted}" width="14" height="14" rx="3" fill="{c["soft"]}"/>')
         out += [
-            f'<circle cx="{at(g):.1f}" cy="{y}" r="8" fill="{c["paper"]}" stroke="{c["soft"]}" stroke-width="4"/>'
-            for g in cups
+            f'<circle cx="{x:.1f}" cy="{y + dy}" r="7.5" fill="{c["paper"]}" stroke="{c["soft"]}" stroke-width="4"/>'
+            for x, dy in stacked(cups, at, 19)
         ]
-        out += [
-            f'<circle cx="{at(g):.1f}" cy="{y}" r="11" fill="{RED}" stroke="{c["paper"]}" stroke-width="2"/>'
-            for g in slaps
-        ]
+        out += [f'<circle cx="{x:.1f}" cy="{y + dy}" r="10" fill="{RED}"/>' for x, dy in stacked(slaps, at, 21)]
+        out.append(f'<rect x="{at(own_setting(typing, slaps)) - 3:.1f}" y="{y - 34}" width="6" height="68" rx="3" fill="{c["ink"]}"/>')
     x = left
-    for i, word in enumerate(words):
+    for i, word in enumerate(words[:4]):
         mark = (
-            f'<rect x="{x}" y="28" width="16" height="16" rx="3" fill="{c["soft"]}"/>',
-            f'<circle cx="{x + 9}" cy="36" r="8" fill="none" stroke="{c["soft"]}" stroke-width="4"/>',
-            f'<circle cx="{x + 10}" cy="36" r="11" fill="{RED}"/>',
+            f'<rect x="{x}" y="29" width="14" height="14" rx="3" fill="{c["soft"]}"/>',
+            f'<circle cx="{x + 9}" cy="36" r="7.5" fill="none" stroke="{c["soft"]}" stroke-width="4"/>',
+            f'<circle cx="{x + 10}" cy="36" r="10" fill="{RED}"/>',
+            f'<rect x="{x + 6}" y="22" width="6" height="28" rx="3" fill="{c["ink"]}"/>',
         )[i]
-        out += [mark, text(word, 23, 600, x + 32, 44, c["ink"])]
-        x += (300, 310, 0)[i] if language == "en" else (210, 210, 0)[i]
-    save(f"force-{language}-{theme}", 1280, bottom + 52, "".join(out))
+        out += [mark, text(word, 23, 600, x + 30, 44, c["ink"])]
+        x += letters(word, 23, 600, tracking=-0.01)[1] + 72
+    save(f"force-{language}-{theme}", 1280, bottom + 54, "".join(out))
 
 
 def white_hand():
