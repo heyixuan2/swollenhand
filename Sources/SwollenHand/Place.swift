@@ -4,13 +4,16 @@ import Foundation
 struct Place: Codable, Equatable {
     var name: String, typing: Double, slaps: [Double], line: Double
 
-    /// Just under the weakest slap. On four sampled surfaces this caught every normal slap and ignored
-    /// typing and cups being put down, so those need no calibration step of their own.
-    static func recommend(_ slaps: [Double]) -> Double { (slaps.min() ?? 0.25) * 0.8 }
+    /// Between the hardest key and the lightest slap, three quarters of the way to the slap. Half way is
+    /// too low: on stone and wood, putting a cup down would count.
+    static func between(typing: Double, slaps: [Double]) -> Double {
+        guard let lightest = slaps.min() else { return 0.2 }
+        return typing + 0.75 * (lightest - typing)
+    }
 
     init(name: String, typing: Double, slaps: [Double], line: Double? = nil) {
         (self.name, self.typing, self.slaps) = (name, typing, slaps)
-        self.line = line ?? Self.recommend(slaps)
+        self.line = line ?? Self.between(typing: typing, slaps: slaps)
     }
 
     /// Low enough to show slaps that are too light, while someone is trying out the line.

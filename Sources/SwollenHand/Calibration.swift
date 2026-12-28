@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Type hard, slap the desk, get a recommended force, then fine-tune it with a slider.
+/// Type hard, slap the desk, then confirm the force in between.
 final class Calibration: ObservableObject {
-    enum Step { case intro, typing, slapping, adjust }
+    enum Step { case intro, typing, slapping, confirm }
     enum Try: Equatable {
         case key(Double)
         case slap(Double)
@@ -17,20 +17,24 @@ final class Calibration: ObservableObject {
     @Published var slaps: [Double] = []
     @Published var typing = 0.0
     @Published var line = 0.2 {
-        didSet { if step == .adjust { meter.threshold = Place.trialThreshold(line: line, typing: typing) } }
+        didSet { if step == .confirm { meter.threshold = Place.trialThreshold(line: line, typing: typing) } }
     }
     @Published var lastTry: Try?
 
     var onFinish: (Place) -> Void = { _ in }
     var ownInput: () -> Bool = { isOwnInput(secondsSinceInput: secondsSinceInput()) }
-    var recommended: Double { Place.recommend(slaps) }
-    var caught: Int { slaps.filter { $0 >= line }.count }
+
+    /// How hard the last slap on the last page was; nil shows the lightest of the five.
+    var slapTried: Double? { if case .slap(let g)? = lastTry { g } else { nil } }
+    var slapShown: Double { slapTried ?? slaps.min() ?? line }
+    var keyShown: Double { if case .key(let g)? = lastTry { g } else { typing } }
 
     private var meter = SlapMeter()
     private var now = 0.0
     private var stepBegan = 0.0
     private var firstKey: Double?
     private var lastKey = -Double.infinity
+    private var triedAt = 0.0
     /// The last 0.1 s: a key shakes the Mac just before it registers.
     private var recent: [(time: Double, jolt: Double)] = []
 
@@ -60,7 +64,7 @@ final class Calibration: ObservableObject {
 
     /// Counts key presses only; which keys they were is never looked at.
     func keyPressed() {
-        if step == .adjust {
+        if step == .confirm {
             lastKey = now
             show(key: recent.map(\.jolt).max() ?? 0)
         }
@@ -70,7 +74,7 @@ final class Calibration: ObservableObject {
     }
 
     private func show(key force: Double) {
-        lastTry = .key(force)
+        (lastTry, triedAt) = (.key(force), now)
         typing = max(typing, force)
     }
 
@@ -82,7 +86,7 @@ final class Calibration: ObservableObject {
         case .intro: break
         case .typing: feedTyping(r.jolt)
         case .slapping: feedSlapping(r.slap)
-        case .adjust: feedAdjust(r.jolt, r.slap)
+        case .confirm: feedConfirm(r.jolt, r.slap)
         }
     }
 
@@ -105,19 +109,21 @@ final class Calibration: ObservableObject {
             slaps.append(slap)
             (hint, stepBegan) = ("", now - 1)
             if slaps.count == Self.slapsNeeded {
-                step = .adjust
-                line = recommended
+                step = .confirm
+                line = Place.between(typing: typing, slaps: slaps)
             }
         } else if hint.isEmpty, now - stepBegan > 9 {
             hint = say("Felt nothing? Move closer to the Mac, or slap a little harder.")
         }
     }
 
-    private func feedAdjust(_ jolt: Double, _ slap: Double?) {
+    private func feedConfirm(_ jolt: Double, _ slap: Double?) {
         if now - lastKey < 0.12 {
             if case .key(let shown)? = lastTry, jolt > shown { show(key: jolt) }
         } else if let slap, !ownInput() {
-            lastTry = .slap(slap)
+            (lastTry, triedAt) = (.slap(slap), now)
+        } else if lastTry != nil, now - triedAt > 2.5 {
+            lastTry = nil
         }
     }
 }

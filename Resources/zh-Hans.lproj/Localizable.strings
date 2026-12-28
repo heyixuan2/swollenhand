@@ -44,7 +44,7 @@
 "Choose a sound file…" = "选一个声音文件…";
 "Place" = "地方";
 "Calibrate a new place…" = "校准新地方…";
-"Recalibrate…" = "重新校准…";
+"Recalibrate" = "重新校准";
 "Quit" = "退出";
 
 /* Why a slap opened nothing */
@@ -76,21 +76,11 @@
 "The desk, not the computer." = "拍桌面，别拍电脑。";
 "%lld of %lld slaps" = "已拍 %lld 下，共 %lld 下";
 "Felt nothing? Move closer to the Mac, or slap a little harder." = "没感觉到？离电脑近一点，或者稍微重一点";
-"How hard is a slap?" = "多重才算拍";
-"Drag the red line, then slap to try it." = "左右拖动红线，再拍一下试试";
-"Recommended: %@. Drag the red line if that feels wrong." = "推荐值 %@。不顺手就拖动红线。";
-"Of your %lld calibration slaps, %lld would count." = "校准时的 %lld 下，会识别到 %lld 下";
-"The line is below your hardest key, so typing may set it off." = "红线比你打字最重的一下还轻，容易误触发";
-"✓ That was %@. It counts." = "✓ 刚才拍了 %@，会触发";
-"✗ That was %@. Too light to count." = "✗ 刚才拍了 %@，太轻，不会触发";
-"That key was %@, past the line. Move it to the right." = "刚才敲字 %@，过了红线，建议往右调";
-"That key was %@. It does not count." = "刚才敲字 %@，不会触发";
-"Slap, or type a little. Nothing opens while you try." = "拍一下，或者敲几个字试试，这里不会真的打开语音";
-"Calibrate again" = "重新校准";
-"Use recommended" = "恢复推荐值";
+"Hardest key" = "打字最重";
+"This key" = "刚敲的这下";
+"Lightest slap" = "最轻一拍";
+"This slap counts" = "这一拍算数";
+"This slap is too light" = "这一拍太轻";
+"Your typing is as hard as that. Drag the red to the right." = "你打字也有这么重，容易误触发，往右拖一点";
+"Start over" = "重新校准";
 "Done" = "完成";
-"Force that counts" = "触发力度";
-"← A tap will do" = "← 轻轻一拍就行";
-"your hardest key" = "你打字最重";
-"your slaps" = "你拍的";
-"Hit it →" = "要用力拍 →";

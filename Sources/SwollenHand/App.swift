@@ -78,14 +78,14 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
         if !e.isARepeat { calibration.keyPressed() }
         switch calibration.step {
         case .typing: return nil
-        case .adjust: return worksTheWindow || e.keyCode == 53 ? e : nil
+        case .confirm: return worksTheWindow || e.keyCode == 53 ? e : nil
         default: return e
         }
     }
 
     private func feed(_ a: (Double, Double, Double), at time: Double) {
         let guide = window?.isVisible == true
-        if onlyTrying(windowOpen: guide, inFront: NSApp.isActive, calibrating: calibration.step != .adjust) {
+        if onlyTrying(windowOpen: guide, inFront: NSApp.isActive, calibrating: calibration.step != .confirm) {
             return calibration.feed(a, at: time)
         }
         guard let force = meter.feed(a, at: time).slap, time >= busyUntil, !sounds.isPlaying,

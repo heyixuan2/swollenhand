@@ -8,7 +8,9 @@ struct PanelOptions: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            OptionRow(name: say("Opens"), icon: "waveform", value: settings.action.name) { actions }
+            OptionRow(name: say("Opens"), icon: "waveform", logo: settings.action.logo, value: settings.action.name) {
+                actions
+            }
             if settings.action.id == Action.custom.id { custom }
             line
             OptionRow(name: say("Sound"), icon: "speaker.wave.2", value: soundName) { soundChoices }
@@ -31,9 +33,17 @@ struct PanelOptions: View {
 
     private var actions: some View {
         choice(say("Opens"), Binding(get: { settings.action.id }, set: { settings.choose($0) })) {
-            ForEach(Action.presets) { Text($0.label).tag($0.id) }
-            Text(say("Custom…")).tag(Action.custom.id)
+            ForEach(Action.presets) { item($0.label, $0.logo).tag($0.id) }
+            item(say("Custom…"), Action.custom.logo).tag(Action.custom.id)
         }
+    }
+
+    private func item(_ name: String, _ logo: Image) -> some View {
+        Label {
+            Text(name)
+        } icon: {
+            logo
+        }.labelStyle(.titleAndIcon)
     }
 
     private var soundName: String {
@@ -84,7 +94,9 @@ struct PanelOptions: View {
         OptionRow(name: say("Switch to"), icon: nil, value: appName) {
             choice(say("Switch to"), chosenApp) {
                 Text(say("No app, just press")).tag("")
-                ForEach(settings.apps(), id: \.id) { Text($0.name).tag($0.id) }
+                ForEach(settings.apps(), id: \.id) {
+                    item($0.name, AppLogo.image(of: $0.id) ?? Image(systemName: "app.dashed")).tag($0.id)
+                }
             }
         }
     }
@@ -105,7 +117,9 @@ struct PanelOptions: View {
 
 /// One line of the panel: a name on the left, and what is chosen on the right, which opens the choices.
 private struct OptionRow<Choices: View>: View {
-    var name: String, icon: String?, value: String
+    var name: String, icon: String?
+    var logo: Image?
+    var value: String
     @ViewBuilder var choices: () -> Choices
 
     var body: some View {
@@ -115,6 +129,7 @@ private struct OptionRow<Choices: View>: View {
             Spacer(minLength: 16)
             Menu(content: choices) {
                 HStack(spacing: 5) {
+                    logo
                     Text(value).font(.system(size: 13, weight: .medium)).lineLimit(1).truncationMode(.middle)
                     Image(systemName: "chevron.up.chevron.down").font(.system(size: 9, weight: .semibold))
                 }

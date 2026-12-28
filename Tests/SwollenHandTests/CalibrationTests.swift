@@ -35,10 +35,10 @@ import Testing
         }
     }
 
-    @Test func typingThenFiveSlapsRecommendsAForce() {
+    @Test func typingThenFiveSlapsSetsAForceInBetween() {
         let c = calibrated()
-        #expect(c.step == .adjust && c.slaps.count == 5 && c.caught == 5)
-        #expect(abs(c.line - 0.56) < 0.03)
+        #expect(c.step == .confirm && c.slaps.count == 5 && c.slaps.allSatisfy { $0 >= c.line })
+        #expect(abs(c.line - 0.54) < 0.03)
         #expect(abs(c.typing - 0.07) < 0.01)
     }
 
@@ -55,7 +55,7 @@ import Testing
         #expect(calibrated(ownInput: true).slaps.isEmpty)
     }
 
-    @Test func theSliderPageShowsTypingAndSlaps() {
+    @Test func theLastPageShowsTypingAndSlaps() {
         let c = calibrated()
         play(0, on: c, from: 100)
         play(0.05, on: c, from: 103, keyAfter: 0.02)
@@ -69,7 +69,9 @@ import Testing
             Issue.record("the slap was not shown as one")
             return
         }
-        #expect(abs(g - 0.8) < 0.05)
+        #expect(abs(g - 0.8) < 0.05 && c.slapShown == g)
+        play(0, on: c, from: 112)
+        #expect(c.lastTry == nil && c.slapShown == c.slaps.min() && c.keyShown == c.typing)
     }
 
     private func isKey(_ shown: Calibration.Try?, of size: Double) -> Bool {
@@ -79,14 +81,26 @@ import Testing
     @Test func draggingTheLineIsKept() {
         let c = calibrated()
         c.line = 0.85
-        #expect(c.caught == 2)
         var saved: Place?
         c.onFinish = { saved = $0 }
         c.finish()
         #expect(saved?.line == 0.85 && saved?.name == "木桌")
     }
 
-    @Test(arguments: [0.03, 0.2, 1, 3]) func sliderPositionAndForceMatchBothWays(g: Double) {
-        #expect(abs(ForceSlider.value(at: ForceSlider.position(g)) - g) < 1e-9)
+    /// Hardest key, lightest slap and hardest cup or phone put down, in g, on metal, stone, wood and a sofa.
+    @Test(arguments: [(0.122, 0.736, 0.131), (0.067, 0.254, 0.186), (0.072, 0.674, 0.481), (0.092, 1.62, 0.636)])
+    func cupsStayUnderTheForceInBetween(typing: Double, slap: Double, cup: Double) {
+        let line = Place.between(typing: typing, slaps: [slap, slap * 1.3])
+        #expect(typing < line && cup < line && line < slap)
+    }
+
+    @Test func startingOverForgetsEverything() {
+        let c = calibrated()
+        c.begin(suggestedName: c.name)
+        #expect(c.step == .intro && c.slaps.isEmpty && c.typing == 0 && c.lastTry == nil)
+    }
+
+    @Test(arguments: [0.03, 0.2, 1, 3]) func positionAndForceMatchBothWays(g: Double) {
+        #expect(abs(ForceScale.value(at: ForceScale.position(g)) - g) < 1e-9)
     }
 }

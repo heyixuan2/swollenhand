@@ -10,7 +10,7 @@ struct CalibrationView: View {
                 case .intro: intro
                 case .typing: typing
                 case .slapping: slapping
-                case .adjust: AdjustView(model: model)
+                case .confirm: ConfirmView(model: model)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -79,61 +79,6 @@ struct PageTitle: View {
         VStack(spacing: 8) {
             Text(title).font(.system(size: 26, weight: .bold))
             Text(detail).foregroundStyle(Color.inkMuted).multilineTextAlignment(.center)
-        }
-    }
-}
-
-/// The slider page: how hard counts as a slap.
-private struct AdjustView: View {
-    @ObservedObject var model: Calibration
-
-    var body: some View {
-        VStack(spacing: 18) {
-            PageTitle(
-                say("How hard is a slap?"),
-                model.slaps.isEmpty
-                    ? say("Drag the red line, then slap to try it.")
-                    : say("Recommended: %@. Drag the red line if that feels wrong.", force(model.recommended)))
-            ForceSlider(line: $model.line, typing: model.typing, slaps: model.slaps, lastTry: model.lastTry)
-            VStack(spacing: 6) {
-                if !model.slaps.isEmpty {
-                    Text(say("Of your %lld calibration slaps, %lld would count.", model.slaps.count, model.caught))
-                        .foregroundStyle(model.caught == model.slaps.count ? Color.inkMuted : Color.warning)
-                }
-                if model.line <= model.typing {
-                    Text(say("The line is below your hardest key, so typing may set it off."))
-                        .foregroundStyle(Color.warning)
-                }
-                lastTry.monospacedDigit().font(.headline)
-            }
-            buttons
-        }
-    }
-
-    private var lastTry: Text {
-        switch model.lastTry {
-        case .slap(let g)? where g >= model.line:
-            Text(say("✓ That was %@. It counts.", force(g))).foregroundStyle(Color.good)
-        case .slap(let g)?:
-            Text(say("✗ That was %@. Too light to count.", force(g))).foregroundStyle(Color.inkMuted)
-        case .key(let g)? where g >= model.line:
-            Text(say("That key was %@, past the line. Move it to the right.", force(g))).foregroundStyle(Color.warning)
-        case .key(let g)?:
-            Text(say("That key was %@. It does not count.", force(g))).foregroundStyle(Color.inkMuted)
-        case nil:
-            Text(say("Slap, or type a little. Nothing opens while you try.")).foregroundStyle(Color.inkMuted)
-        }
-    }
-
-    private var buttons: some View {
-        HStack {
-            Button(say("Calibrate again")) { model.begin(suggestedName: model.name) }.buttonStyle(.pill)
-            if !model.slaps.isEmpty {
-                Button(say("Use recommended")) { model.line = model.recommended }.buttonStyle(.pill)
-                    .disabled(abs(model.line - model.recommended) < 0.001)
-            }
-            Spacer()
-            Button(say("Done")) { model.finish() }.buttonStyle(.mainPill).keyboardShortcut(.defaultAction)
         }
     }
 }

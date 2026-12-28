@@ -22,10 +22,12 @@ struct PanelView: View {
             }
             PanelOptions(model: model, settings: settings, sounds: sounds)
             HStack(spacing: 10) {
-                button(Label(say("Recalibrate…"), systemImage: "hand.tap")) { model.onCalibrate(model.place.name) }
-                button(Label(say("Quit"), systemImage: "power"), action: model.onQuit)
-                button(Text(model.language.other.name)) { model.language = model.language.other }
-                    .frame(width: 72)
+                button(Label(say("Recalibrate"), systemImage: "hand.tap")) { model.onCalibrate(model.place.name) }
+                button(Label(model.language.other.name, systemImage: "globe")) {
+                    model.language = model.language.other
+                }
+                .frame(width: 98)
+                button(Label(say("Quit"), systemImage: "power"), action: model.onQuit).frame(width: 90)
             }
         }
         .id(model.language)  // draws everything again in the new one

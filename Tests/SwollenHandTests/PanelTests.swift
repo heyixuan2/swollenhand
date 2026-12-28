@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import Testing
 
 @testable import SwollenHand
@@ -55,11 +56,12 @@ import Testing
     }
 
     @Test func draggingGoesOnFromWhereTheRedEnds() {
-        let start = ForceSlider.position(0.44)
-        #expect(abs(ForceBar.dragged(from: start, by: 0) - 0.44) < 1e-9)
-        #expect(ForceBar.dragged(from: start, by: 40) > 0.44 && ForceBar.dragged(from: start, by: -40) < 0.44)
-        #expect(ForceBar.dragged(from: start, by: 9999) == ForceSlider.range.upperBound)
-        #expect(ForceBar.dragged(from: start, by: -9999) == ForceSlider.range.lowerBound)
+        let start = ForceScale.position(0.44)
+        func by(_ distance: Double) -> Double {
+            RedBar<EmptyView>.dragged(from: start, by: distance, of: PanelView.width)
+        }
+        #expect(abs(by(0) - 0.44) < 1e-9 && by(40) > 0.44 && by(-40) < 0.44)
+        #expect(by(9999) == ForceScale.range.upperBound && by(-9999) == ForceScale.range.lowerBound)
     }
 
     @Test func lightSlapsAndTypingAreFeltWhileTryingOut() {

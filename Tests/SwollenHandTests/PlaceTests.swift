@@ -16,7 +16,7 @@ import Testing
             places.store(defaults)
             let back = Places.load(defaults)
             #expect(back.all.map(\.name) == ["木桌", "沙发"])
-            #expect(back.active.line == 0.4)
+            #expect(abs(back.active.line - 0.3875) < 1e-9)
         }
     }
 
