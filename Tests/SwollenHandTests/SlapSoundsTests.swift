@@ -1,7 +1,7 @@
 import AppKit
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct SlapSoundsTests {
     private static let resources = URL(filePath: #filePath).deletingLastPathComponent()
@@ -24,7 +24,7 @@ import Testing
     }
 
     @Test func anOwnFileIsCopiedAndABadOneIsTurnedDown() throws {
-        let folder = FileManager.default.temporaryDirectory.appending(path: "deskslap-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appending(path: "swollenhand-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         try withScratchDefaults { defaults in
             let sounds = SlapSounds(defaults, folder: folder)

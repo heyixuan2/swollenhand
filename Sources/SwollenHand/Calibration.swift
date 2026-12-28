@@ -16,7 +16,9 @@ final class Calibration: ObservableObject {
     @Published var progress = 0.0  // of the typing step, 0...1
     @Published var slaps: [Double] = []
     @Published var typing = 0.0
-    @Published var line = 0.2 { didSet { if step == .adjust { meter.threshold = min(line, typing * 1.2) * 0.9 } } }
+    @Published var line = 0.2 {
+        didSet { if step == .adjust { meter.threshold = Place.trialThreshold(line: line, typing: typing) } }
+    }
     @Published var lastTry: Try?
 
     var onFinish: (Place) -> Void = { _ in }
@@ -36,13 +38,6 @@ final class Calibration: ObservableObject {
     func begin(suggestedName: String) {
         (name, hint, slaps, typing, lastTry) = (suggestedName, "", [], 0, nil)
         step = .intro
-    }
-
-    /// Only the slider, for a place that has been calibrated before.
-    func adjust(_ p: Place) {
-        (name, hint, slaps, typing, lastTry) = (p.name, "", p.slaps, p.typing, nil)
-        step = .adjust
-        line = p.line
     }
 
     func startTyping() {

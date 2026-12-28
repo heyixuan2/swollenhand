@@ -51,6 +51,15 @@ struct Stats: Codable, Equatable {
         return n
     }
 
+    /// How far today's calories go in peanuts.
+    func peanuts() -> String {
+        let kcal = day().kcal
+        let toNext = Self.kcalPerPeanut - kcal.truncatingRemainder(dividingBy: Self.kcalPerPeanut)
+        let left = Int((toNext / Self.kcalPerSlap).rounded(.up))
+        let eaten = Int(kcal / Self.kcalPerPeanut)
+        return eaten == 0 ? "再拍 \(left) 下，抵一颗花生。" : "今天抵了 \(eaten) 颗花生，再拍 \(left) 下抵下一颗。"
+    }
+
     static func load(_ d: UserDefaults = .standard) -> Stats {
         d.data(forKey: "stats").flatMap { try? JSONDecoder().decode(Stats.self, from: $0) } ?? Stats()
     }

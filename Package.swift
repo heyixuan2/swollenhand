@@ -2,11 +2,11 @@
 import PackageDescription
 
 let package = Package(
-    name: "DeskSlap",
+    name: "SwollenHand",
     platforms: [.macOS(.v15)],
     targets: [
-        .executableTarget(name: "DeskSlap"),
-        .testTarget(name: "DeskSlapTests", dependencies: ["DeskSlap"]),
+        .executableTarget(name: "SwollenHand"),
+        .testTarget(name: "SwollenHandTests", dependencies: ["SwollenHand"]),
     ],
     swiftLanguageModes: [.v5]
 )

@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct CalibrationTests {
     private static let slaps = [0.9, 0.7, 0.8, 1.0, 0.75]

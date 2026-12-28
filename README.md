@@ -1,12 +1,12 @@
 <img src="design/icon.png" width="128" alt="A red slap mark">
 
-# swollenhand
+# Swollen Hand
 
 **Slap your desk. Talk to your AI.**
 
 [中文](README.zh-CN.md)
 
-Your MacBook can feel the desk it sits on. swollenhand listens for a slap and presses the dictation shortcut of the AI app you chose. Slap once and start talking. Slap again to stop.
+Your MacBook can feel the desk it sits on. Swollen Hand listens for a slap and presses the dictation shortcut of the AI app you chose. Slap once and start talking. Slap again to stop.
 
 - **One gesture.** One slap does one thing, and you pick which.
 - **Fitted to you.** Type hard for ten seconds, slap five times, and it suggests how hard a slap has to be. Drag the line if you disagree.
@@ -26,7 +26,7 @@ Your MacBook can feel the desk it sits on. swollenhand listens for a slap and pr
 You need a Mac from the list below, macOS 15 or later, and Xcode 26 or later to build it.
 
 ```bash
-./build.sh && open DeskSlap.app
+./build.sh && open "Swollen Hand.app"
 ```
 
 macOS will ask for Accessibility permission, which is what lets the app press a shortcut for you. The app's own text is in Chinese for now.

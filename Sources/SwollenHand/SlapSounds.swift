@@ -30,7 +30,9 @@ final class SlapSounds: ObservableObject {
     private let folder: URL
     private var current: NSSound?
 
-    init(_ defaults: UserDefaults = .standard, folder: URL = .applicationSupportDirectory.appending(path: "DeskSlap")) {
+    init(
+        _ defaults: UserDefaults = .standard, folder: URL = .applicationSupportDirectory.appending(path: "Swollen Hand")
+    ) {
         self.defaults = defaults
         self.folder = folder
         fileName = defaults.string(forKey: "soundFile")

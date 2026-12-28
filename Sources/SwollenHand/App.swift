@@ -1,0 +1,106 @@
+import AppKit
+
+final class SwollenHandApp: NSObject, NSApplicationDelegate {
+    let sensor = MotionSensor()
+    let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    let model = PanelModel()
+    let settings = ActionSettings()
+    let calibration = Calibration()
+    let sounds: SlapSounds
+    let presser: Presser
+    var meter = SlapMeter()
+    var busyUntil = 0.0  // no slaps right after one has done something
+    var firstRun = false
+    var panel: GlassPanel?
+    var whilePanelIsOpen: [() -> Void] = []  // undoes what was set up for it
+    var window: NSWindow?  // the calibration guide
+
+    override init() {
+        sounds = SlapSounds()
+        presser = Presser(sounds: sounds)
+    }
+
+    func applicationDidFinishLaunching(_: Notification) {
+        item.button?.image = .menuHand
+        settings.begin(Action.load())
+        listenAgain()
+
+        let begin = Date()
+        sensor.onSample = { [weak self] a in self?.feed(a, at: Date().timeIntervalSince(begin)) }
+        guard sensor.start() else {
+            let alert = NSAlert()
+            alert.messageText = "这台 Mac 感觉不到拍桌子"
+            alert.informativeText =
+                "需要 2021 年及以后的 MacBook Pro（M1 Pro、M1 Max 起），或 2022 年及以后的 MacBook Air（M2 起）。MacBook Neo 和台式 Mac 用不了。"
+            alert.runModal()
+            return NSApp.terminate(nil)
+        }
+
+        connectPanel()
+        connectCalibration()
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] in self?.keyDown($0) ?? $0 }
+        if UserDefaults.standard.bool(forKey: "calibrated") {
+            askForPermission()
+        } else {
+            firstRun = true
+            calibrate(name: "")
+        }
+    }
+
+    /// Opening the app again shows the panel, in case the menu bar icon is hidden behind the notch.
+    func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {
+        if window?.isVisible == true { window?.makeKeyAndOrderFront(nil) } else { showPanel() }
+        return false
+    }
+
+    func applicationWillTerminate(_: Notification) { sensor.stop() }
+
+    /// Starts afresh with the current place. While the panel is open, lighter slaps are shown as well.
+    func listenAgain() {
+        let place = model.place
+        let trying = panel != nil
+        meter = SlapMeter(
+            threshold: trying ? Place.trialThreshold(line: place.line, typing: place.typing) : place.line)
+    }
+
+    /// Returns nil for a key that has been used up. Letters mean nothing in either window and would beep.
+    private func keyDown(_ e: NSEvent) -> NSEvent? {
+        let worksTheWindow = Shortcut.names[e.keyCode] != nil || e.modifierFlags.contains(.command)
+        if let panel, e.window === panel {
+            if settings.keyDown(e) { return nil }
+            if e.keyCode == 53 { hidePanel() }  // Esc
+            return worksTheWindow && e.keyCode != 53 ? e : nil
+        }
+        guard window?.isVisible == true, !e.modifierFlags.contains(.command) else { return e }
+        // Typing in the guide is part of the test.
+        if !e.isARepeat { calibration.keyPressed() }
+        switch calibration.step {
+        case .typing: return nil
+        case .adjust: return worksTheWindow || e.keyCode == 53 ? e : nil
+        default: return e
+        }
+    }
+
+    private func feed(_ a: (Double, Double, Double), at time: Double) {
+        let guide = window?.isVisible == true
+        if onlyTrying(windowOpen: guide, inFront: NSApp.isActive, calibrating: calibration.step != .adjust) {
+            return calibration.feed(a, at: time)
+        }
+        guard let force = meter.feed(a, at: time).slap, time >= busyUntil, !sounds.isPlaying,
+            !isOwnInput(secondsSinceInput: secondsSinceInput())
+        else { return }
+        if panel != nil {
+            if force >= model.line { sounds.play() }
+            return model.tried(force)
+        }
+        guard !model.paused else { return }
+        model.count(force)
+        busyUntil = time + 1
+        presser.carryOut(settings.action, force: force)
+    }
+
+    func askForPermission() {
+        _ = AXIsProcessTrustedWithOptions(
+            [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
+    }
+}

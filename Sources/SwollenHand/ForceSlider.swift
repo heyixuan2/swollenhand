@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A logarithmic scale of force: the user's own typing and slaps are marked, the red line is dragged.
+/// A logarithmic scale of force: the user's own typing and range of slaps are marked, the red line is dragged.
 struct ForceSlider: View {
     @Binding var line: Double
     var typing: Double, slaps: [Double], lastTry: Calibration.Try?
@@ -50,8 +50,12 @@ struct ForceSlider: View {
             Image(systemName: "keyboard").foregroundStyle(Color.inkMuted)
                 .position(x: width * Self.position(typing), y: 74)
         }
-        ForEach(Array(slaps.enumerated()), id: \.offset) { _, slap in
-            SmallHand(size: 20).position(x: width * Self.position(slap), y: 74)
+        if let weakest = slaps.min(), let hardest = slaps.max() {
+            let from = width * Self.position(weakest)
+            let to = width * Self.position(hardest)
+            Capsule().fill(Color.primary.opacity(0.16)).frame(width: to - from + 26, height: 26)
+                .position(x: (from + to) / 2, y: 76)
+            SmallHand(size: 20).position(x: (from + to) / 2, y: 76)
         }
         switch lastTry {
         case .slap(let g)?: dot(g >= line ? .good : .inkMuted).position(x: width * Self.position(g), y: 50)

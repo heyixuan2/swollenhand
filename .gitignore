@@ -1,5 +1,5 @@
 .DS_Store
 .build/
-DeskSlap.app/
+*.app/
 old/
 samples.csv

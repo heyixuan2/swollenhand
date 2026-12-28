@@ -1,20 +1,16 @@
 import SwiftUI
 
-/// Chooses what a slap does. Slaps made while this window is in front only show that they were felt.
+/// Chooses what a slap does.
 final class ActionSettings: ObservableObject {
     @Published var action = Action.chatGPT
     @Published var recording = false
     @Published var refused = false
-    @Published var lastTry: Double? { didSet { if lastTry != nil { tries += 1 } } }
-    @Published private(set) var tries = 0
     var onChange: (Action) -> Void = { _ in }
-    var onFinish: () -> Void = {}
 
-    func begin(_ a: Action) { (action, recording, refused, lastTry, tries) = (a, false, false, nil, 0) }
+    func begin(_ a: Action) { (action, recording, refused) = (a, false, false) }
 
     func set(_ change: (inout Action) -> Void) {
         change(&action)
-        lastTry = nil
         onChange(action)
     }
 
@@ -37,5 +33,16 @@ final class ActionSettings: ObservableObject {
         set { $0.shortcut = s }
         (recording, refused) = (false, false)
         return true
+    }
+
+    /// Apps that are open now, plus the chosen one even if it is not.
+    func apps() -> [(id: String, name: String)] {
+        var all = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
+            .compactMap { a in a.bundleIdentifier.map { (id: $0, name: a.localizedName ?? $0) } }
+        if let c = action.app, !all.contains(where: { $0.id == c }) {
+            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: c)
+            all.append((c, url?.deletingPathExtension().lastPathComponent ?? c))
+        }
+        return all.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }
 }

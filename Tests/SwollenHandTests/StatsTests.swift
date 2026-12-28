@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct StatsTests {
     private let noon = Date(timeIntervalSince1970: 1_798_477_200)

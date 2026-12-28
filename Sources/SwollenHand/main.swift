@@ -6,7 +6,7 @@
 import AppKit
 
 let app = NSApplication.shared
-let delegate = DeskSlapApp()
+let delegate = SwollenHandApp()
 app.delegate = delegate
 app.setActivationPolicy(.accessory)
 app.run()

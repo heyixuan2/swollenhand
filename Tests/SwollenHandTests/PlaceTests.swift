@@ -1,6 +1,6 @@
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct PlaceTests {
     @Test func thereIsAUsableDefaultBeforeCalibration() {

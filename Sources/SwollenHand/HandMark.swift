@@ -7,7 +7,7 @@ extension NSImage {
     static let menuHand: NSImage = {
         let image = picture("MenuHand")
         image.isTemplate = true
-        image.accessibilityDescription = "DeskSlap"
+        image.accessibilityDescription = "Swollen Hand"
         return image
     }()
 

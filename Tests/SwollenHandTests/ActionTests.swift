@@ -1,7 +1,7 @@
 import AppKit
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct ActionTests {
     private func typed(_ key: UInt16, _ flags: NSEvent.ModifierFlags, _ text: String) throws -> NSEvent {

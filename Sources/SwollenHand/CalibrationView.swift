@@ -34,20 +34,14 @@ struct CalibrationView: View {
 
     private var typing: some View {
         VStack(spacing: 24) {
-            ZStack {
-                Circle().stroke(Color.chip, lineWidth: 10)
-                Circle().trim(from: 0, to: model.progress)
-                    .stroke(Color.brand, style: StrokeStyle(lineWidth: 10, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                Text("\(Int((Calibration.typingTime * (1 - model.progress)).rounded(.up)))")
-                    .font(.system(size: 54, weight: .bold, design: .rounded)).monospacedDigit()
-            }
-            .frame(width: 140, height: 140)
-            PageTitle("用力敲键盘", model.keys == 0 ? "随便敲，一开始敲就计时" : "继续，别停")
+            KeyboardPicture(progress: model.progress, presses: model.keys)
+            PageTitle("用力敲键盘", model.keys == 0 ? "随便敲 10 秒，一开始敲就计时" : "继续，还有 \(secondsLeft) 秒").monospacedDigit()
             Text("已敲 \(model.keys) 下，最重 \(force(model.typing)) · 不记录你敲了什么")
                 .font(.callout).foregroundStyle(Color.inkMuted).monospacedDigit()
         }
     }
+
+    private var secondsLeft: Int { Int((Calibration.typingTime * (1 - model.progress)).rounded(.up)) }
 
     private var slapping: some View {
         let done = model.slaps.count

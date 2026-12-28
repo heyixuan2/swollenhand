@@ -1,6 +1,6 @@
 import Testing
 
-@testable import DeskSlap
+@testable import SwollenHand
 
 @Suite struct SlapMeterTests {
     /// Ten seconds of made-up motion at 200 samples a second.

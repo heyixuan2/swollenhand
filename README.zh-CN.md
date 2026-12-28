@@ -1,12 +1,12 @@
 <img src="design/icon.png" width="128" alt="红色巴掌印">
 
-# swollenhand（手肿了）
+# Swollen Hand（手肿了）
 
 **拍一下桌子，开始跟 AI 说话。**
 
 [English](README.md)
 
-MacBook 能感觉到它底下的桌子。swollenhand 等你拍一下，就替你按下所选 AI 软件的听写快捷键。拍一下开始说，再拍一下结束。
+MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替你按下所选 AI 软件的听写快捷键。拍一下开始说，再拍一下结束。
 
 - **只有一个动作**：拍一下做一件事，做什么你来选。
 - **按你的手劲来**：用力打字 10 秒，再拍 5 下，它会推荐多重才算拍。不满意就自己拖。
@@ -26,7 +26,7 @@ MacBook 能感觉到它底下的桌子。swollenhand 等你拍一下，就替你
 需要下面表里能用的 Mac、macOS 15 或更新，编译要 Xcode 26 或更新。
 
 ```bash
-./build.sh && open DeskSlap.app
+./build.sh && open "Swollen Hand.app"
 ```
 
 系统会要「辅助功能」权限，有了它才能替你按快捷键。
