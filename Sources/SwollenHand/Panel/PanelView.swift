@@ -7,7 +7,7 @@ struct PanelView: View {
     static let margin = 28.0
     @ObservedObject var model: PanelModel
     @ObservedObject var presser: Presser
-    var settings: ActionSettings, sounds: SlapSounds
+    var settings: ActionSettings, sounds: SoundPlayer
 
     var body: some View {
         VStack(spacing: 10) {

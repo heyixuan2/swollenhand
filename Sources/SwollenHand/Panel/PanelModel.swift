@@ -24,7 +24,7 @@ final class PanelModel: ObservableObject {
     var onNewLine: () -> Void = {}
     var onCalibrate: () -> Void = {}
     var onAskPermission: () -> Void = {}
-    var onChooseSound: (SlapSounds.Moment) -> Void = { _ in }
+    var onChooseSound: (SoundPlayer.Moment) -> Void = { _ in }
     var onQuit: () -> Void = {}
     private let defaults: UserDefaults
 

@@ -7,7 +7,7 @@ final class ActionSettings: ObservableObject {
     @Published var refused = false
     var onChange: (Action) -> Void = { _ in }
 
-    func begin(_ a: Action) { (action, recording, refused) = (a, false, false) }
+    func begin(_ saved: Action) { (action, recording, refused) = (saved, false, false) }
 
     func set(_ change: (inout Action) -> Void) {
         change(&action)
@@ -20,17 +20,17 @@ final class ActionSettings: ObservableObject {
     }
 
     /// Returns true if the key press was used up by the recorder.
-    func keyDown(_ e: NSEvent) -> Bool {
+    func keyDown(_ event: NSEvent) -> Bool {
         guard recording else { return false }
-        if e.keyCode == 53 {
+        if event.keyCode == KeyCode.escape {
             recording = false
             return true
-        }  // Esc
-        guard let s = Shortcut(recorded: e) else {
+        }
+        guard let shortcut = Shortcut(recorded: event) else {
             refused = true
             return true
         }
-        set { $0.shortcut = s }
+        set { $0.shortcut = shortcut }
         (recording, refused) = (false, false)
         return true
     }
@@ -38,10 +38,10 @@ final class ActionSettings: ObservableObject {
     /// Apps that are open now, plus the chosen one even if it is not.
     func apps() -> [(id: String, name: String)] {
         var all = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
-            .compactMap { a in a.bundleIdentifier.map { (id: $0, name: a.localizedName ?? $0) } }
-        if let c = action.app, !all.contains(where: { $0.id == c }) {
-            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: c)
-            all.append((c, url?.deletingPathExtension().lastPathComponent ?? c))
+            .compactMap { app in app.bundleIdentifier.map { (id: $0, name: app.localizedName ?? $0) } }
+        if let chosen = action.app, !all.contains(where: { $0.id == chosen }) {
+            let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: chosen)
+            all.append((chosen, url?.deletingPathExtension().lastPathComponent ?? chosen))
         }
         return all.sorted { $0.name.localizedCompare($1.name) == .orderedAscending }
     }

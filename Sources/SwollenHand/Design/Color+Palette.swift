@@ -21,9 +21,6 @@ extension Color {
     /// The two ends of the slap mark's red, the same by day and by night.
     static let slapBright = Color(red: 0.93, green: 0.16, blue: 0.10)
     static let slapDeep = Color(red: 0.71, green: 0.04, blue: 0.03)
-    static let good = adaptive(
-        light: NSColor(red: 0.10, green: 0.50, blue: 0.27, alpha: 1),
-        dark: NSColor(red: 0.42, green: 0.83, blue: 0.55, alpha: 1))
     static let warning = adaptive(
         light: NSColor(red: 0.70, green: 0.36, blue: 0.02, alpha: 1),
         dark: NSColor(red: 1.0, green: 0.70, blue: 0.33, alpha: 1))

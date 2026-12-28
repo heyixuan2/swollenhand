@@ -3,7 +3,7 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct LanguageTests {
+struct LanguageTests {
     private static let root = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../..")
         .standardizedFileURL
     private static let chinese = root.appending(path: "Resources/zh-Hans.lproj")

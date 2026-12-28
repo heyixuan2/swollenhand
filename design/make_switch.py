@@ -6,12 +6,24 @@ from lettering import save, text
 THEMES = {"light": ("#17181a", "#fff", "#5d6066", "#eceef1"), "dark": ("#f4f5f6", "#17181a", "#a5abb3", "#22272e")}
 HALVES = {"en": ("English", 85), "zh": ("中文", 235)}
 
-for language in HALVES:
-    for theme, (chosen, on, off, track) in THEMES.items():
-        out = [f'<rect width="320" height="72" rx="36" fill="{track}"/>']
-        out.append(
-            f'<rect x="{6 if language == "en" else 160}" y="6" width="154" height="60" rx="30" fill="{chosen}"/>'
-        )
-        for name, (word, x) in HALVES.items():
-            out.append(text(word, 30, 700, x, 47, on if name == language else off, "middle"))
-        save(f"switch-{language}-{theme}", 320, 72, "".join(out))
+
+def draw(language, theme):
+    chosen, on, off, track = THEMES[theme]
+    left = 6 if language == "en" else 160
+    out = [
+        f'<rect width="320" height="72" rx="36" fill="{track}"/>',
+        f'<rect x="{left}" y="6" width="154" height="60" rx="30" fill="{chosen}"/>',
+    ]
+    for name, (word, x) in HALVES.items():
+        out.append(text(word, 30, 700, x, 47, on if name == language else off, "middle"))
+    save(f"switch-{language}-{theme}", 320, 72, "".join(out))
+
+
+def main():
+    for language in HALVES:
+        for theme in THEMES:
+            draw(language, theme)
+
+
+if __name__ == "__main__":
+    main()

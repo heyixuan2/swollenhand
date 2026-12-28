@@ -3,7 +3,7 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct MicrophoneTests {
+struct MicrophoneTests {
     private let place = URL(filePath: "/Applications/ChatGPT.app")
 
     private func used(_ bundle: String, _ path: String = "") -> Bool {

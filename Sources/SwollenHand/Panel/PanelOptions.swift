@@ -4,7 +4,7 @@ import SwiftUI
 struct PanelOptions: View {
     @ObservedObject var model: PanelModel
     @ObservedObject var settings: ActionSettings
-    @ObservedObject var sounds: SlapSounds
+    @ObservedObject var sounds: SoundPlayer
 
     var body: some View {
         VStack(spacing: 0) {
@@ -67,9 +67,9 @@ struct PanelOptions: View {
 
     @ViewBuilder private var soundChoices: some View {
         choice(say("Sound"), Binding(get: { sounds.choice }, set: { sounds.choose($0) })) {
-            ForEach(SlapSound.builtIn) { Text($0.name).tag($0) }
-            if let own = sounds.ownName { Text(own).tag(SlapSound.custom) }
-            Text(SlapSound.off.name).tag(SlapSound.off)
+            ForEach(SoundSet.builtIn) { Text($0.name).tag($0) }
+            if let own = sounds.ownName { Text(own).tag(SoundSet.custom) }
+            Text(SoundSet.off.name).tag(SoundSet.off)
         }
         Divider()
         Button(say("Your own start sound…")) { model.onChooseSound(.start) }
@@ -104,7 +104,7 @@ struct PanelOptions: View {
             choice(say("Switch to"), chosenApp) {
                 Text(say("No app, just press")).tag("")
                 ForEach(settings.apps(), id: \.id) {
-                    item($0.name, AppLogo.image(of: $0.id) ?? Image(systemName: "app.dashed")).tag($0.id)
+                    item($0.name, AppLogo.image(of: $0.id) ?? AppLogo.missing).tag($0.id)
                 }
             }
         }

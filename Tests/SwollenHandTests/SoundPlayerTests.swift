@@ -3,12 +3,12 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct SlapSoundsTests {
+struct SoundPlayerTests {
     private static let resources = URL(filePath: #filePath).deletingLastPathComponent()
         .appending(path: "../../Resources/Sounds").standardizedFileURL
 
-    @Test(arguments: SlapSound.builtIn, SlapSounds.Moment.allCases)
-    func everyBuiltInSoundIsThereAndShort(sound: SlapSound, moment: SlapSounds.Moment) throws {
+    @Test(arguments: SoundSet.builtIn, SoundPlayer.Moment.allCases)
+    func everyBuiltInSoundIsThereAndShort(sound: SoundSet, moment: SoundPlayer.Moment) throws {
         let file = Self.resources.appending(path: "\(sound.rawValue)-\(moment.rawValue).wav")
         let length = try #require(NSSound(contentsOf: file, byReference: true)).duration
         #expect(length > 0.5 && length < 1.3)
@@ -17,17 +17,17 @@ import Testing
     @Test func aSoundThatIsGoneFallsBackToTheFirst() throws {
         try withScratchDefaults { defaults in
             defaults.set("gong", forKey: "sound")
-            #expect(SlapSounds(defaults).choice == .touch)
+            #expect(SoundPlayer(defaults).choice == .touch)
         }
     }
 
     @Test func theChoiceSurvivesARestart() throws {
         try withScratchDefaults { defaults in
-            let sounds = SlapSounds(defaults)
+            let sounds = SoundPlayer(defaults)
             #expect(sounds.choice == .touch)
             sounds.choose(.off)
             #expect(!sounds.isPlaying)
-            #expect(SlapSounds(defaults).choice == .off)
+            #expect(SoundPlayer(defaults).choice == .off)
         }
     }
 
@@ -35,7 +35,7 @@ import Testing
         let folder = FileManager.default.temporaryDirectory.appending(path: "swollenhand-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: folder) }
         try withScratchDefaults { defaults in
-            let sounds = SlapSounds(defaults, folder: folder)
+            let sounds = SoundPlayer(defaults, folder: folder)
             sounds.use(URL(filePath: #filePath), for: .start)
             #expect(sounds.choice == .touch && !sounds.problem.isEmpty)
 
@@ -44,22 +44,22 @@ import Testing
             try Self.silentWav.write(to: silence)
             sounds.use(silence, for: .start)
             #expect(sounds.choice == .custom && sounds.problem.isEmpty && sounds.isPlaying)
-            #expect(SlapSounds(defaults, folder: folder).ownName == "mine.wav")
+            #expect(SoundPlayer(defaults, folder: folder).ownName == "mine.wav")
             #expect(try Data(contentsOf: folder.appending(path: "sound.wav")) == Self.silentWav)
 
             sounds.use(silence, for: .end)
-            #expect(SlapSounds(defaults, folder: folder).ownName == "mine.wav / mine.wav")
+            #expect(SoundPlayer(defaults, folder: folder).ownName == "mine.wav / mine.wav")
             #expect(try Data(contentsOf: folder.appending(path: "sound-end.wav")) == Self.silentWav)
 
             sounds.use(silence, for: .send)
-            #expect(SlapSounds(defaults, folder: folder).files[.send] == "mine.wav")
+            #expect(SoundPlayer(defaults, folder: folder).files[.send] == "mine.wav")
             #expect(try Data(contentsOf: folder.appending(path: "sound-send.wav")) == Self.silentWav)
         }
     }
 
     /// A tenth of a second of nothing, so that the test makes no noise.
     private static let silentWav: Data = {
-        func bytes<T: FixedWidthInteger>(_ n: T) -> Data { withUnsafeBytes(of: n.littleEndian) { Data($0) } }
+        func bytes(_ number: some FixedWidthInteger) -> Data { withUnsafeBytes(of: number.littleEndian) { Data($0) } }
         let samples = Data(count: 1600)
         var wav = Data("RIFF".utf8) + bytes(UInt32(36 + samples.count)) + Data("WAVEfmt ".utf8) + bytes(UInt32(16))
         wav += bytes(UInt16(1)) + bytes(UInt16(1)) + bytes(UInt32(8000)) + bytes(UInt32(16000))

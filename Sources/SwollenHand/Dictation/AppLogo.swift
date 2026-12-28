@@ -2,6 +2,8 @@ import SwiftUI
 
 /// Logos of other apps. They are read from the apps on this Mac, so none of them is part of this project.
 enum AppLogo {
+    /// Stands in for an app that is not on this Mac.
+    static let missing = Image(systemName: "app.dashed")
     private static var found: [String: NSImage] = [:]
 
     static func image(of id: String) -> Image? {
@@ -30,7 +32,7 @@ extension Action {
     /// The logo of the app it opens, or a symbol where there is no app.
     var logo: Image {
         if let id = listener {
-            return AppLogo.image(of: id) ?? Image(systemName: "app.dashed")
+            return AppLogo.image(of: id) ?? AppLogo.missing
         }
         return Image(systemName: id == Self.follow.id ? "macwindow" : "keyboard")
     }

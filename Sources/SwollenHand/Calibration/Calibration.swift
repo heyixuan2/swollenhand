@@ -21,7 +21,7 @@ final class Calibration: ObservableObject {
     @Published var lastTry: Try?
 
     var onFinish: (Strength) -> Void = { _ in }
-    var ownInput: () -> Bool = { isOwnInput(secondsSinceInput: secondsSinceInput()) }
+    var ownInput: () -> Bool = { OwnInput.isRecent }
 
     /// How hard the last slap on the last page was; nil shows the lightest of the five.
     var slapTried: Double? { if case .slap(let g)? = lastTry { g } else { nil } }
@@ -74,24 +74,24 @@ final class Calibration: ObservableObject {
         typing = max(typing, force)
     }
 
-    func feed(_ a: (Double, Double, Double), at time: Double) {
+    func feed(_ sample: Acceleration, at time: Double) {
         now = time
-        let r = meter.feed(a, at: time)
-        recent = recent.filter { time - $0.time < 0.1 } + [(time, r.jolt)]
+        let (jolt, slap) = meter.feed(sample, at: time)
+        recent = recent.filter { time - $0.time < 0.1 } + [(time, jolt)]
         switch step {
         case .intro: break
-        case .typing: feedTyping(r.jolt)
-        case .slapping: feedSlapping(r.slap)
-        case .confirm: feedConfirm(r.jolt, r.slap)
+        case .typing: feedTyping(jolt)
+        case .slapping: feedSlapping(slap)
+        case .confirm: feedConfirm(jolt, slap)
         }
     }
 
     private func feedTyping(_ jolt: Double) {
         guard let first = firstKey else { return }
         typing = max(typing, jolt)
-        let p = min((now - first) / Self.typingTime, 1)
-        if p - progress > 0.01 || p == 1 { progress = p }
-        guard p == 1 else { return }
+        let done = min((now - first) / Self.typingTime, 1)
+        if done - progress > 0.01 || done == 1 { progress = done }  // not with every sample
+        guard done == 1 else { return }
         if keys < Self.fewestKeys {
             startTyping()
             hint = say("That was too little typing. Once more, for all 10 seconds.")

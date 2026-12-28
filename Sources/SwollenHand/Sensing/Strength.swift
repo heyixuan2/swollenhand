@@ -19,18 +19,21 @@ struct Strength: Codable, Equatable {
     /// Low enough to show slaps that are too light, while someone is trying out the line.
     static func trialThreshold(line: Double, typing: Double) -> Double { min(line, typing * 1.2) * 0.9 }
 
-    static func load(_ d: UserDefaults = .standard) -> Strength {
-        let saved = d.data(forKey: "strength").flatMap { try? JSONDecoder().decode(Strength.self, from: $0) }
-        return saved ?? fromPlaces(d) ?? .uncalibrated
+    static func load(_ defaults: UserDefaults = .standard) -> Strength {
+        let saved = defaults.data(forKey: "strength").flatMap { try? JSONDecoder().decode(Strength.self, from: $0) }
+        return saved ?? fromPlaces(defaults) ?? .uncalibrated
     }
 
-    func store(_ d: UserDefaults = .standard) { d.set(try? JSONEncoder().encode(self), forKey: "strength") }
+    func store(_ defaults: UserDefaults = .standard) {
+        defaults.set(try? JSONEncoder().encode(self), forKey: "strength")
+    }
 
     /// The app used to keep one for each place, by name. The one that was in use carries on.
-    private static func fromPlaces(_ d: UserDefaults) -> Strength? {
+    private static func fromPlaces(_ defaults: UserDefaults) -> Strength? {
         struct Place: Decodable { var name: String, typing: Double, slaps: [Double], line: Double }
-        let all = d.data(forKey: "places").flatMap { try? JSONDecoder().decode([Place].self, from: $0) } ?? []
-        let used = all.first { $0.name == d.string(forKey: "place") } ?? all.last
+        let saved = defaults.data(forKey: "places")
+        let all = saved.flatMap { try? JSONDecoder().decode([Place].self, from: $0) } ?? []
+        let used = all.first { $0.name == defaults.string(forKey: "place") } ?? all.last
         return used.map { Strength(typing: $0.typing, slaps: $0.slaps, line: $0.line) }
     }
 }

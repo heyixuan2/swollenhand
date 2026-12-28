@@ -1,7 +1,7 @@
 import AppKit
 
 /// Has no title bar, and takes keys without taking the front from the app the user is in.
-final class GlassPanel: NSPanel {
+final class PanelWindow: NSPanel {
     override var canBecomeKey: Bool { true }
 
     init(_ content: NSView) {

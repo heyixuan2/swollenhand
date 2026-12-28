@@ -92,6 +92,6 @@ final class Sender {
     }
 
     private static func pressReturn(in pid: pid_t) {
-        for e in Shortcut(key: 36, flags: [], name: "↩").events { e.postToPid(pid) }
+        for event in Shortcut(key: KeyCode.returnKey, flags: [], name: "↩").events { event.postToPid(pid) }
     }
 }

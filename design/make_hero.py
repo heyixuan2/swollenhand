@@ -180,15 +180,9 @@ def hand():
         (LOOP - 0.3, "0"), (LOOP - 0.29, "-12"), (LOOP, "-12"),
     ]  # fmt: skip
     glow = [
-        (0, 0),
-        (a, 0),
-        (a + 0.3, 0.55, OUT),
-        (b, 0.55),
-        (b + 0.3, 1, OUT),
-        (LOOP - 1.1, 1),
-        (LOOP - 0.3, 0),
+        (0, 0), (a, 0), (a + 0.3, 0.55, OUT), (b, 0.55), (b + 0.3, 1, OUT), (LOOP - 1.1, 1), (LOOP - 0.3, 0),
         (LOOP, 0),
-    ]
+    ]  # fmt: skip
     return (
         f'<circle cx="{x}" cy="{y}" r="{size * 0.66:.0f}" fill="url(#sore)">{animate("opacity", glow)}</circle>'
         f'<g transform="translate({x} {y})"><g transform="scale(1.08)">{move("scale", big)}'
@@ -234,7 +228,12 @@ def without_motion(picture):
     return re.sub(r"<animate(Transform)? [^>]*/>", "", picture)
 
 
-for language in WORDS:
-    for theme in THEMES:
-        with open(f"docs/hero-{language}-{theme}.svg", "w", encoding="utf-8") as file:
-            file.write(draw(language, theme))
+def main():
+    for language in WORDS:
+        for theme in THEMES:
+            with open(f"docs/hero-{language}-{theme}.svg", "w", encoding="utf-8") as file:
+                file.write(draw(language, theme))
+
+
+if __name__ == "__main__":
+    main()

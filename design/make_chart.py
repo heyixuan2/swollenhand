@@ -136,6 +136,11 @@ def chart(language, theme):
     save(f"force-{language}-{theme}", 1280, BOTTOM + 54, "".join(out))
 
 
-for language in CHART_WORDS:
-    for theme in THEMES:
-        chart(language, theme)
+def main():
+    for language in CHART_WORDS:
+        for theme in THEMES:
+            chart(language, theme)
+
+
+if __name__ == "__main__":
+    main()

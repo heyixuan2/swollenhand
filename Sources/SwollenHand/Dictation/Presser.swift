@@ -4,12 +4,12 @@ import AppKit
 final class Presser: ObservableObject {
     /// Why the last slap opened nothing.
     @Published private(set) var problem: String?
-    private let sounds: SlapSounds
+    private let sounds: SoundPlayer
     private let sender = Sender()
     private var sends = false
     private var felt = ""
 
-    init(sounds: SlapSounds) { self.sounds = sounds }
+    init(sounds: SoundPlayer) { self.sounds = sounds }
 
     /// `sends`: the slap that ends dictation also sends what was said.
     func carryOut(_ chosen: Action, force g: Double, sends: Bool) {
@@ -35,7 +35,7 @@ final class Presser: ObservableObject {
         let ends = (action.listener ?? front).map { Microphone.isUsed(by: $0) } == true
         guard let app = action.app else {
             if !ends { sounds.play(.start) }
-            for e in shortcut.events { e.post(tap: .cghidEventTap) }
+            for event in shortcut.events { event.post(tap: .cghidEventTap) }
             return pressed(action, ends: ends, in: NSWorkspace.shared.frontmostApplication)
         }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app) else {
@@ -60,11 +60,11 @@ final class Presser: ObservableObject {
                 problem = nil
                 sounds.play(.send)
                 return sender.endWithReturn(in: app, listener: listener) { [weak self] in
-                    for e in shortcut.events { e.postToPid(app.processIdentifier) }
+                    for event in shortcut.events { event.postToPid(app.processIdentifier) }
                     self?.send(action, in: app)
                 }
             }
-            for e in shortcut.events { e.postToPid(app.processIdentifier) }
+            for event in shortcut.events { event.postToPid(app.processIdentifier) }
             pressed(action, ends: ends, in: app)
         } else if triesLeft == 0 {
             refuse(say("Felt %@, but the app did not come to the front, so nothing was pressed.", felt))

@@ -10,7 +10,8 @@ cyclomatic_complexity: 10
 function_parameter_count: 5
 
 identifier_name:
-  min_length: 1
+  min_length: 2
+  excluded: [d, g, i, id, m, x, y, z]  # keys, a force in g, an index, a place
 
 disabled_rules: [trailing_comma, large_tuple]
 opt_in_rules:

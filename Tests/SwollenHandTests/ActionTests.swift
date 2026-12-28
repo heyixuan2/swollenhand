@@ -3,7 +3,7 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct ActionTests {
+struct ActionTests {
     private func typed(_ key: UInt16, _ flags: NSEvent.ModifierFlags, _ text: String) throws -> NSEvent {
         try #require(
             NSEvent.keyEvent(

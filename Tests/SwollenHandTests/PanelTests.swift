@@ -4,7 +4,7 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct PanelTests {
+struct PanelTests {
     private let wood = Strength(typing: 0.1, slaps: [0.6, 0.7, 0.8], line: 0.5)
 
     @Test func sendsOnlyIfToldToAndRemembersIt() throws {
@@ -83,18 +83,5 @@ import Testing
     @Test func lightSlapsAndTypingAreFeltWhileTryingOut() {
         #expect(Strength.trialThreshold(line: 0.5, typing: 0.1) < 0.12)
         #expect(Strength.trialThreshold(line: 0.08, typing: 0.1) < 0.08)
-    }
-
-    @Test func thePanelOpensUnderAnIconThatCanBeSeen() {
-        let screen = CGRect(x: 0, y: 0, width: 1728, height: 1117)
-        let sides = [CGRect(x: 0, y: 1085, width: 771, height: 32), CGRect(x: 957, y: 1085, width: 771, height: 32)]
-        func top(_ x: Double, _ y: Double, _ height: Double) -> CGPoint? {
-            SwollenHandApp.panelTop(
-                icon: CGRect(x: x, y: y, width: 16, height: height), screen: screen, besideNotch: sides)
-        }
-        #expect(top(1200, 1085, 32) == CGPoint(x: 1208, y: 1079))
-        #expect(top(850, 1085, 32) == nil)  // behind the notch
-        #expect(top(0, 0, 0) == nil)  // what the system says of an icon it has no room for
-        #expect(top(1200, 0, 32) == nil)
     }
 }

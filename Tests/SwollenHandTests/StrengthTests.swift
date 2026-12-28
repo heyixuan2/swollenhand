@@ -3,7 +3,7 @@ import Testing
 
 @testable import SwollenHand
 
-@Suite struct StrengthTests {
+struct StrengthTests {
     @Test func thereIsAUsableDefaultBeforeCalibration() throws {
         try withScratchDefaults { #expect(Strength.load($0) == .uncalibrated) }
     }

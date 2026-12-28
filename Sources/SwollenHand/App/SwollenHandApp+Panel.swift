@@ -43,7 +43,7 @@ extension SwollenHandApp {
         let content = NSHostingView(rootView: view)
         let size = content.fittingSize
         content.sizingOptions = []  // from here on the window follows the view, not the other way round
-        let new = GlassPanel(content)
+        let new = PanelWindow(content)
         panel = new
         place(size, below: top)
         new.makeKeyAndOrderFront(nil)
@@ -55,8 +55,8 @@ extension SwollenHandApp {
     /// `next` is a window of our own that takes over, so the front is not given back.
     func hidePanel(next: Bool = false) {
         guard let old = panel else { return }
-        for undo in whilePanelIsOpen { undo() }
-        whilePanelIsOpen = []
+        for cleanUp in panelCleanups { cleanUp() }
+        panelCleanups = []
         settings.recording = false
         presser.forgetProblem()
         panel = nil
@@ -66,7 +66,7 @@ extension SwollenHandApp {
         listenAgain()
         // Gives the front back to the app the user came from, whose own dictation may be wanted next.
         if NSApp.isActive, !next, window?.isVisible != true { NSApp.hide(nil) }
-        if firstRun, UserDefaults.standard.bool(forKey: "calibrated") {
+        if firstRun, isCalibrated {
             firstRun = false
             askForPermission()
         }
@@ -90,7 +90,7 @@ extension SwollenHandApp {
             model.trusted = trusted
             if trusted { presser.forgetProblem() }  // it was most likely about this
         }
-        whilePanelIsOpen = [
+        panelCleanups = [
             { if let clicks { NSEvent.removeMonitor(clicks) } }, { center.removeObserver(switching) },
             { permission.invalidate() },
         ]
@@ -125,7 +125,7 @@ extension SwollenHandApp {
         panel.setFrame(NSRect(x: x, y: y, width: size.width, height: size.height), display: true)
     }
 
-    private func chooseSound(for moment: SlapSounds.Moment) {
+    private func chooseSound(for moment: SoundPlayer.Moment) {
         hidePanel(next: true)
         NSApp.activate(ignoringOtherApps: true)
         let files = NSOpenPanel()

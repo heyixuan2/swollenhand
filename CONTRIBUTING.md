@@ -18,6 +18,7 @@ This lays out the files, checks the rules below and runs the tests. It has to en
 |---|---|
 | Line | 120 characters, 4 spaces of indent |
 | File | 400 lines, named after a type in it |
+| Name | At least two letters, except `x`, `y`, `i` and a few more in `.swiftlint.yml` |
 | Function | 50 lines or statements, complexity 10, 5 parameters (7 in Python) |
 | Type | One `///` line that says what it is for |
 | Comments | Only for what the code cannot say: why, not what |
@@ -39,9 +40,9 @@ Folders that become part of the app start with a capital, as Swift packages do. 
 | `Sources/SwollenHand/Calibration` | The guide that learns a desk |
 | `Sources/SwollenHand/Panel` | The panel under the menu bar icon |
 | `Sources/SwollenHand/Design` | Colors, glass, buttons, the hand |
-| `Tests/SwollenHandTests` | One file of tests for each part |
+| `Tests/SwollenHandTests` | One file of tests for each part, and what they share in `Helpers` |
 | `Resources` | Icons, sounds, the Chinese text |
-| `design` | Scripts that draw the pictures |
+| `design` | Scripts that draw the pictures, and what they start from |
 | `docs` | The pictures of the README |
 
 ## Text
@@ -57,7 +58,7 @@ Run these from the top folder.
 
 | Command | Makes |
 |---|---|
-| `python3 design/make_assets.py design/hand.png` | The app icon, the menu bar icon and the hand in the windows |
+| `python3 design/make_assets.py` | The app icon, the menu bar icon and the hand in the windows |
 | `python3 design/make_hero.py` | The moving titles |
 | `python3 design/make_switch.py` | The language switch |
 | `python3 design/make_chart.py` | The chart of forces |

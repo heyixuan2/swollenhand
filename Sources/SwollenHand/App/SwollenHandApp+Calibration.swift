@@ -5,7 +5,7 @@ extension SwollenHandApp: NSWindowDelegate {
     func connectCalibration() {
         calibration.onFinish = { [weak self] strength in
             self?.model.save(strength)
-            UserDefaults.standard.set(true, forKey: "calibrated")
+            self?.isCalibrated = true
             self?.window?.close()
             self?.showPanel()
         }
@@ -13,28 +13,28 @@ extension SwollenHandApp: NSWindowDelegate {
 
     func calibrate() {
         calibration.begin()
-        let w = window ?? glassWindow()
-        w.contentViewController = NSHostingController(rootView: CalibrationView(model: calibration))
-        w.title = say("Calibrate")
-        if window == nil { w.center() }
-        window = w
+        let guide = window ?? glassWindow()
+        guide.contentViewController = NSHostingController(rootView: CalibrationView(model: calibration))
+        guide.title = say("Calibrate")
+        if window == nil { guide.center() }
+        window = guide
         NSApp.activate(ignoringOtherApps: true)
-        w.makeKeyAndOrderFront(nil)
+        guide.makeKeyAndOrderFront(nil)
     }
 
     /// See-through, so that the glass its content is drawn on has the desktop behind it.
     private func glassWindow() -> NSWindow {
-        let w = NSWindow(
+        let new = NSWindow(
             contentRect: .zero, styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: true)
-        w.titlebarAppearsTransparent = true
-        w.titleVisibility = .hidden
-        w.standardWindowButton(.miniaturizeButton)?.isHidden = true
-        w.standardWindowButton(.zoomButton)?.isHidden = true
-        w.isOpaque = false
-        w.backgroundColor = .clear
-        w.isReleasedWhenClosed = false
-        w.delegate = self
-        return w
+        new.titlebarAppearsTransparent = true
+        new.titleVisibility = .hidden
+        new.standardWindowButton(.miniaturizeButton)?.isHidden = true
+        new.standardWindowButton(.zoomButton)?.isHidden = true
+        new.isOpaque = false
+        new.backgroundColor = .clear
+        new.isReleasedWhenClosed = false
+        new.delegate = self
+        return new
     }
 
     func windowWillClose(_: Notification) { listenAgain() }

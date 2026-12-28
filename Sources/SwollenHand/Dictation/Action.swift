@@ -9,13 +9,13 @@ struct Action: Codable, Equatable, Identifiable {
 
     static let follow = Action(id: "follow")
     static let chatGPT = Action(
-        id: "chatgpt", shortcut: .init(key: 2, flags: [.command, .shift], name: "D"),
+        id: "chatgpt", shortcut: .init(key: KeyCode.d, flags: [.command, .shift], name: "D"),
         app: "com.openai.codex")
     static let claude = Action(
-        id: "claude", shortcut: .init(key: 2, flags: .command, name: "D"),
+        id: "claude", shortcut: .init(key: KeyCode.d, flags: .command, name: "D"),
         app: "com.anthropic.claudefordesktop")
     static let antigravity = Action(
-        id: "antigravity", shortcut: .init(key: 46, flags: .control, name: "M"),
+        id: "antigravity", shortcut: .init(key: KeyCode.m, flags: .control, name: "M"),
         app: "com.google.antigravity")
     static let skydive = Action(
         id: "skydive", shortcut: skydiveShortcut(), owner: "com.openai.sky.dive.agent")
@@ -44,19 +44,19 @@ struct Action: Codable, Equatable, Identifiable {
             let accelerator = config.preferences?.quickEntryDictationShortcut?.accelerator,
             let shortcut = Shortcut(accelerator: accelerator)
         else { return nil }
-        return Action(
-            id: claudeNewChatID, shortcut: shortcut, owner: "com.anthropic.claudefordesktop")
+        return Action(id: claudeNewChatID, shortcut: shortcut, owner: claude.app)
     }
 
     /// ⌃Space unless the user changed it in ChatGPT's settings.
     private static func skydiveShortcut() -> Shortcut {
         struct Saved: Decodable { var keyCode: UInt16, key: String, modifiers: UInt }
         let data = UserDefaults(suiteName: "com.openai.Tinysky")?.data(forKey: "skydive.launcherShortcut")
-        guard let s = data.flatMap({ try? JSONDecoder().decode(Saved.self, from: $0) }) else {
-            return .init(key: 49, flags: .control, name: "Space")
+        guard let saved = data.flatMap({ try? JSONDecoder().decode(Saved.self, from: $0) }) else {
+            return .init(key: KeyCode.space, flags: .control, name: "Space")
         }
         return .init(
-            key: s.keyCode, flags: .init(rawValue: s.modifiers), name: Shortcut.names[s.keyCode] ?? s.key.uppercased())
+            key: saved.keyCode, flags: .init(rawValue: saved.modifiers),
+            name: KeyCode.names[saved.keyCode] ?? saved.key.uppercased())
     }
 
     static var presets: [Action] {
@@ -83,10 +83,10 @@ struct Action: Codable, Equatable, Identifiable {
 
     var label: String { shortcut.map { say("%@ (%@)", name, $0.label) } ?? name }
 
-    static func load(_ d: UserDefaults = .standard) -> Action {
-        d.data(forKey: "action").flatMap { try? JSONDecoder().decode(Action.self, from: $0) } ?? .chatGPT
+    static func load(_ defaults: UserDefaults = .standard) -> Action {
+        defaults.data(forKey: "action").flatMap { try? JSONDecoder().decode(Action.self, from: $0) } ?? .chatGPT
     }
-    func store(_ d: UserDefaults = .standard) { d.set(try? JSONEncoder().encode(self), forKey: "action") }
+    func store(_ defaults: UserDefaults = .standard) { defaults.set(try? JSONEncoder().encode(self), forKey: "action") }
 }
 
 /// The one part of Claude's settings file that is read.

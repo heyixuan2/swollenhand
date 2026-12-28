@@ -1,32 +1,12 @@
 import AppKit
 
-/// A set of sounds to choose from.
-enum SlapSound: String, CaseIterable, Identifiable {
-    case touch, open, night, quick, far, custom, off
-
-    static let builtIn: [SlapSound] = [.touch, .open, .night, .quick, .far]
-    var id: String { rawValue }
-
-    var name: String {
-        switch self {
-        case .touch: say("Light touch")
-        case .open: say("Open air")
-        case .night: say("Night")
-        case .quick: say("Quick two")
-        case .far: say("Far away")
-        case .custom: say("Custom")
-        case .off: say("Off")
-        }
-    }
-}
-
 /// Plays what is heard when a slap is felt: a rising sound when dictation starts, a falling one
 /// when it ends, and one that falls and flies off when it is sent as well.
-final class SlapSounds: ObservableObject {
+final class SoundPlayer: ObservableObject {
     enum Moment: String, CaseIterable { case start, end, send }
     static let longest = 2.0
 
-    @Published private(set) var choice: SlapSound
+    @Published private(set) var choice: SoundSet
     /// The user's own sounds, by what they are for. One that is missing is replaced by another.
     @Published private(set) var files: [Moment: String] = [:]
     @Published private(set) var problem = ""
@@ -40,7 +20,7 @@ final class SlapSounds: ObservableObject {
     ) {
         self.defaults = defaults
         self.folder = folder
-        choice = defaults.string(forKey: "sound").flatMap(SlapSound.init) ?? .touch
+        choice = defaults.string(forKey: "sound").flatMap(SoundSet.init) ?? .touch
         for moment in Moment.allCases { files[moment] = defaults.string(forKey: Self.key(moment)) }
     }
 
@@ -67,10 +47,10 @@ final class SlapSounds: ObservableObject {
         if choice != .off { NSSound(named: "Basso")?.play() }
     }
 
-    func choose(_ sound: SlapSound) {
-        choice = sound
+    func choose(_ set: SoundSet) {
+        choice = set
         problem = ""
-        defaults.set(sound.rawValue, forKey: "sound")
+        defaults.set(set.rawValue, forKey: "sound")
         play(.start)
         guard file(for: .start) != file(for: .end), let first = current else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) { [weak self] in

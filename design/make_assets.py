@@ -1,13 +1,10 @@
-"""Turns the slap mark into everything the app shows. Needs Pillow, numpy and scipy.
+"""Turns design/hand.png into everything the app shows: python3 design/make_assets.py
 
-    python3 design/make_assets.py design/hand.png
-
-Writes to Resources/: AppIcon.icns, Hand.png (cut out, for the windows), MenuHand.png and
-MenuHand@2x.png (one color, for the menu bar). Also writes design/icon.png for the README.
+Writes to Resources/: AppIcon.icns, Hand.png (cut out, for the windows), MenuHand.png and MenuHand@2x.png (one color,
+for the menu bar). Needs Pillow, numpy and scipy.
 """
 
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -15,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-OUT = Path(__file__).resolve().parent.parent / "Resources"
+ART, OUT = Path("design/hand.png"), Path("Resources")
 
 
 def cut_out(art):
@@ -25,11 +22,11 @@ def cut_out(art):
     # The dent is lit from above, so its lower edge is a paler red than the upper one.
     limit = np.linspace(0.93, 0.66, len(purity))[:, None]
     labels, _ = ndimage.label(ndimage.gaussian_filter(purity, 2) > limit)
-    print_ = ndimage.binary_fill_holes(labels == np.bincount(labels.ravel())[1:].argmax() + 1)
+    mark = ndimage.binary_fill_holes(labels == np.bincount(labels.ravel())[1:].argmax() + 1)
     # Blurring and cutting again at half height takes the raggedness out of the outline.
-    alpha = np.clip((ndimage.gaussian_filter(print_.astype(float), 5) - 0.5) * 6 + 0.5, 0, 1)
+    alpha = np.clip((ndimage.gaussian_filter(mark.astype(float), 5) - 0.5) * 6 + 0.5, 0, 1)
     # Carry the color just inside the print out to its edge, so no pale rim is left on it.
-    inside = ndimage.binary_erosion(print_, iterations=7)
+    inside = ndimage.binary_erosion(mark, iterations=7)
     nearest = ndimage.distance_transform_edt(~inside, return_distances=False, return_indices=True)
     rgb = rgb[nearest[0], nearest[1]]
     cut = Image.fromarray(np.dstack([rgb, alpha * 255]).astype("uint8"), "RGBA")
@@ -55,8 +52,7 @@ def tile(art, size=1024):
 
 
 def main():
-    art = Image.open(sys.argv[1])
-    OUT.mkdir(exist_ok=True)
+    art = Image.open(ART)
     hand = cut_out(art)
     hand.resize((640, 640), Image.LANCZOS).save(OUT / "Hand.png", optimize=True)
     for scale, name in ((1, "MenuHand.png"), (2, "MenuHand@2x.png")):
@@ -71,8 +67,8 @@ def main():
         for size in (16, 32, 128, 256, 512):
             icon.resize((size, size), Image.LANCZOS).save(icons / f"icon_{size}x{size}.png")
             icon.resize((size * 2, size * 2), Image.LANCZOS).save(icons / f"icon_{size}x{size}@2x.png")
-        icon.resize((256, 256), Image.LANCZOS).save(Path(__file__).resolve().parent / "icon.png", optimize=True)
         subprocess.run(["iconutil", "-c", "icns", icons, "-o", OUT / "AppIcon.icns"], check=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -18,18 +18,18 @@ struct Stats: Codable, Equatable {
     /// `effort` is the force compared with the user's usual slap on that desk, since a sofa shakes more than
     /// stone. It counts for at most double, so that hitting harder and harder does not pay.
     mutating func add(effort: Double, on date: Date = Date()) {
-        var d = days[Self.key(date)] ?? Day()
-        d.slaps += 1
-        d.kcal += Self.kcalPerSlap * min(max(effort * effort, 0.5), 2)
-        days[Self.key(date)] = d
+        var day = day(date)
+        day.slaps += 1
+        day.kcal += Self.kcalPerSlap * min(max(effort * effort, 0.5), 2)
+        days[Self.key(date)] = day
     }
 
     func day(_ date: Date = Date()) -> Day { days[Self.key(date)] ?? Day() }
     var total: Int { days.values.reduce(0) { $0 + $1.slaps } }
     var best: Int { days.values.map(\.slaps).max() ?? 0 }
 
-    private static func daysBefore(_ date: Date, _ days: Int) -> Date {
-        Calendar.current.date(byAdding: .day, value: -days, to: date) ?? date
+    private static func daysBefore(_ date: Date, _ count: Int) -> Date {
+        Calendar.current.date(byAdding: .day, value: -count, to: date) ?? date
     }
 
     /// Slaps on each of the last seven days.
@@ -39,13 +39,10 @@ struct Stats: Codable, Equatable {
 
     /// Days in a row with at least one slap. Today not having started yet does not break it.
     func streak(until date: Date = Date()) -> Int {
-        var n = 0
-        var back = day(date).slaps > 0 ? 0 : 1
-        while day(Self.daysBefore(date, back)).slaps > 0 {
-            n += 1
-            back += 1
-        }
-        return n
+        let start = day(date).slaps > 0 ? 0 : 1
+        var back = start
+        while day(Self.daysBefore(date, back)).slaps > 0 { back += 1 }
+        return back - start
     }
 
     /// How far today's calories go in peanuts.
@@ -59,8 +56,8 @@ struct Stats: Codable, Equatable {
             : say("Peanuts burned off today: %lld. %lld more for the next one.", eaten, left)
     }
 
-    static func load(_ d: UserDefaults = .standard) -> Stats {
-        d.data(forKey: "stats").flatMap { try? JSONDecoder().decode(Stats.self, from: $0) } ?? Stats()
+    static func load(_ defaults: UserDefaults = .standard) -> Stats {
+        defaults.data(forKey: "stats").flatMap { try? JSONDecoder().decode(Stats.self, from: $0) } ?? Stats()
     }
-    func store(_ d: UserDefaults = .standard) { d.set(try? JSONEncoder().encode(self), forKey: "stats") }
+    func store(_ defaults: UserDefaults = .standard) { defaults.set(try? JSONEncoder().encode(self), forKey: "stats") }
 }
