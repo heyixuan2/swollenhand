@@ -1,0 +1,59 @@
+import AppKit
+import Testing
+
+@testable import DeskSlap
+
+@Suite struct ActionTests {
+    private func typed(_ key: UInt16, _ flags: NSEvent.ModifierFlags, _ text: String) throws -> NSEvent {
+        try #require(
+            NSEvent.keyEvent(
+                with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: 0, context: nil,
+                characters: text, charactersIgnoringModifiers: text, isARepeat: false, keyCode: key))
+    }
+
+    @Test func theCurrentAppGetsItsOwnShortcut() {
+        #expect(Action.follow.resolved(frontApp: "com.anthropic.claudefordesktop").label == "Claude 听写（⌘D）")
+        #expect(Action.follow.resolved(frontApp: "com.google.antigravity").label == "Antigravity 听写（⌃M）")
+        #expect(Action.follow.resolved(frontApp: "com.apple.finder") == .chatGPT)
+        #expect(Action.claude.resolved(frontApp: "com.openai.codex") == .claude)
+    }
+
+    @Test func theShortcutGoesDownThenUp() throws {
+        let presses = try #require(Action.chatGPT.shortcut).events.compactMap { NSEvent(cgEvent: $0) }
+        #expect(presses.map(\.type) == [.keyDown, .keyUp])
+        for press in presses {
+            #expect(press.keyCode == 2)
+            #expect(press.modifierFlags.intersection([.command, .shift, .control, .option]) == [.command, .shift])
+        }
+    }
+
+    @Test func claudesWayOfWritingShortcutsIsUnderstood() {
+        let written = Shortcut(accelerator: "Alt+Ctrl+Cmd+A")
+        #expect(written?.label == "⌃⌥⌘A" && written?.key == 0)
+        #expect(Shortcut(accelerator: "CommandOrControl+Space")?.label == "⌘空格")
+        #expect(Shortcut(accelerator: "Cmd+Nope") == nil)
+    }
+
+    @Test func aPlainLetterCannotBeRecorded() throws {
+        #expect(Shortcut(recorded: try typed(40, [], "k")) == nil)
+        #expect(Shortcut(recorded: try typed(40, .option, "k"))?.label == "⌥K")
+        #expect(Shortcut(recorded: try typed(96, .function, "\u{F708}"))?.label == "F5")
+    }
+
+    @Test func aCustomActionIsRecordedAndSurvivesARestart() throws {
+        let settings = ActionSettings()
+        var kept = Action.chatGPT
+        settings.onChange = { kept = $0 }
+        settings.begin(.chatGPT)
+        settings.choose("custom")
+        #expect(settings.keyDown(try typed(40, [], "k")) && settings.refused)
+        #expect(settings.keyDown(try typed(40, [.command, .option], "k")) && !settings.recording)
+        settings.set { $0.app = "com.apple.Notes" }
+        #expect(kept.label == "自定义（⌥⌘K）" && kept.app == "com.apple.Notes")
+        try withScratchDefaults { defaults in
+            #expect(Action.load(defaults) == .chatGPT)
+            kept.store(defaults)
+            #expect(Action.load(defaults) == kept)
+        }
+    }
+}

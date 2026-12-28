@@ -1,0 +1,103 @@
+import SwiftUI
+
+// Porcelain and glass: warm off-white, near-black ink, one blue for
+// what can be pressed, one red for slaps. The window itself is the only glass; what lies on it is
+// painted, because glass cannot be seen through glass.
+
+extension Color {
+    private static func adaptive(light: NSColor, dark: NSColor) -> Color {
+        Color(nsColor: NSColor(name: nil) { $0.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light })
+    }
+
+    static let ground = adaptive(
+        light: NSColor(red: 0.957, green: 0.949, blue: 0.925, alpha: 1),
+        dark: NSColor(red: 0.059, green: 0.059, blue: 0.067, alpha: 1))
+    static let ink = adaptive(
+        light: NSColor(red: 0.082, green: 0.082, blue: 0.102, alpha: 1),
+        dark: NSColor(red: 0.949, green: 0.941, blue: 0.918, alpha: 1))
+    static let inkMuted = adaptive(
+        light: NSColor(red: 0.27, green: 0.26, blue: 0.24, alpha: 1),
+        dark: NSColor(red: 0.84, green: 0.83, blue: 0.80, alpha: 1))
+    static let brand = Color(red: 0.122, green: 0.373, blue: 0.878)
+    static let slap = adaptive(
+        light: NSColor(red: 0.84, green: 0.20, blue: 0.18, alpha: 1),
+        dark: NSColor(red: 1.0, green: 0.42, blue: 0.37, alpha: 1))
+    static let good = adaptive(
+        light: NSColor(red: 0.10, green: 0.50, blue: 0.27, alpha: 1),
+        dark: NSColor(red: 0.42, green: 0.83, blue: 0.55, alpha: 1))
+    static let warning = adaptive(
+        light: NSColor(red: 0.70, green: 0.36, blue: 0.02, alpha: 1),
+        dark: NSColor(red: 1.0, green: 0.70, blue: 0.33, alpha: 1))
+    /// The fill under something small that sits on the glass.
+    static let chip = Color.primary.opacity(0.08)
+}
+
+extension View {
+    /// Light running around a polished edge: bright at the top left, almost gone, then a soft return.
+    func litEdge(_ shape: some InsettableShape, width: Double = 1.4) -> some View {
+        modifier(LitEdge(shape: shape, width: width))
+    }
+
+    /// Fills the window with one pane of Liquid Glass, or a frosted material before macOS 26.
+    func glassWindow() -> some View {
+        frame(width: 540, height: 470)
+            .foregroundStyle(Color.ink)
+            .tint(Color.brand)
+            .background { GlassPane().ignoresSafeArea() }
+    }
+}
+
+private struct LitEdge<S: InsettableShape>: ViewModifier {
+    var shape: S, width: Double
+    @Environment(\.colorScheme) private var scheme
+
+    func body(content: Content) -> some View {
+        let dark = scheme == .dark
+        let light = LinearGradient(
+            stops: [
+                .init(color: .white.opacity(dark ? 0.6 : 1), location: 0),
+                .init(color: .white.opacity(dark ? 0.08 : 0.2), location: 0.46),
+                .init(color: .white.opacity(dark ? 0.25 : 0.55), location: 1),
+            ],
+            startPoint: .topLeading, endPoint: .bottomTrailing)
+        content.overlay { shape.strokeBorder(light, lineWidth: width).allowsHitTesting(false) }
+    }
+}
+
+private struct GlassPane: View {
+    private let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+    @Environment(\.controlActiveState) private var windowState
+
+    var body: some View {
+        if #available(macOS 26, *) {
+            // Behind other windows macOS thins the glass out, and text on it would be lost.
+            shape.fill(Color.ground.opacity(windowState == .inactive ? 0.68 : 0.2))
+                .glassEffect(.regular.tint(.ground.opacity(0.6)), in: shape)
+                .litEdge(shape)
+        } else {
+            Rectangle().fill(.regularMaterial)
+        }
+    }
+}
+
+/// The one button a page is for is blue; the others are quiet.
+struct PillButton: ButtonStyle {
+    var prominent = false
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.medium))
+            .foregroundStyle(prominent ? Color.white : Color.ink)
+            .padding(.horizontal, 18)
+            .frame(minWidth: 72, minHeight: 34)
+            .background(prominent ? Color.brand : Color.chip, in: .capsule)
+            .litEdge(Capsule(), width: prominent ? 1 : 0.5)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
+    }
+}
+
+extension ButtonStyle where Self == PillButton {
+    static var pill: PillButton { PillButton() }
+    static var mainPill: PillButton { PillButton(prominent: true) }
+}

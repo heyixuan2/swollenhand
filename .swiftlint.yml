@@ -1,0 +1,28 @@
+# Size limits. Layout belongs to swift-format (.swift-format), so rules about it are off here.
+# check.sh treats a warning as an error.
+included: [Sources, Tests, Package.swift]
+
+file_length: 400
+type_body_length: 300
+function_body_length: 50
+closure_body_length: 50
+cyclomatic_complexity: 10
+function_parameter_count: 5
+
+identifier_name:
+  min_length: 1
+
+disabled_rules: [trailing_comma, large_tuple]
+opt_in_rules:
+  - closure_body_length
+  - empty_count
+  - first_where
+  - force_unwrapping
+  - implicit_return
+  - implicitly_unwrapped_optional
+  - shorthand_optional_binding
+  - unused_parameter
+opening_brace:
+  ignore_multiline_type_headers: true
+  ignore_multiline_statement_conditions: true
+  ignore_multiline_function_signatures: true
