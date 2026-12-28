@@ -46,8 +46,10 @@ Folders that become part of the app start with a capital, as Swift packages do. 
 
 ## Text
 
-The code has the English text, `Resources/zh-Hans.lproj` the Chinese. A test fails if either is missing. The README has both
-as well, one after the other.
+The code has the English text, `Resources/zh-Hans.lproj` the Chinese. A test fails if either is missing.
+
+`README.md` and `README.zh-CN.md` say the same, so change both. GitHub can show only one of them on the home page, which is
+why the branch `zh` exists: `./publish.sh` pushes `main` and makes `zh` from it. Never commit to `zh`.
 
 ## Pictures
 
