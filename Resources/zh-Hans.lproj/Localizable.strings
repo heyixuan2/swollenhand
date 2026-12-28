@@ -48,7 +48,8 @@
 "Your own send sound…" = "用自己的发送音…";
 "Send when I stop" = "说完自动发送";
 "You slapped again, so nothing was sent. Your words are still there." = "你又拍了一下，所以没发送，字还在输入框里";
-"No new words showed up in the text box, so nothing was sent." = "没等到新的字写进输入框，所以没有发送";
+"The app did not send it. Your words are still there." = "App 没有把它发出去，字还在输入框里";
+"Nothing was sent. What you said is still in the text box." = "没有发送，你说的话还在输入框里";
 "Recalibrate" = "重新校准";
 "Quit" = "退出";
 

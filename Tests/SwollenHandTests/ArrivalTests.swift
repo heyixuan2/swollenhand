@@ -4,8 +4,10 @@ import Testing
 
 struct ArrivalTests {
     /// Looks ten times a second. Returns when it was sent, or nil if it never was.
-    private func sentAt(before: String?, recordingUntil: Double = 0, _ box: (Double) -> String?) -> Double? {
-        var arrival = Arrival(before: before)
+    private func sentAt(
+        before: String?, writesWhileListening: Bool = false, recordingUntil: Double = 0, _ box: (Double) -> String?
+    ) -> Double? {
+        var arrival = Arrival(before: before, writesWhileListening: writesWhileListening)
         for i in 0..<400 {
             let time = Double(i) / 10
             switch arrival.feed(box(time), recording: time < recordingUntil, at: 100 + time) {
@@ -30,6 +32,23 @@ struct ArrivalTests {
     @Test func sendsWordsThatWereAllThereWhenTheMicrophoneStopped() throws {
         let sent = try #require(sentAt(before: "", recordingUntil: 0.5) { _ in "Hello there" })
         #expect(sent > 1.8 && sent < 2.3)
+    }
+
+    /// Claude's box could not be read when dictation began, and all 66 characters were there when it ended.
+    @Test func sendsWhatAnAppWroteWhileItListenedEvenIfTheStartWasNotSeen() throws {
+        let sent = try #require(sentAt(before: nil, writesWhileListening: true, recordingUntil: 0.2) { _ in "Hello" })
+        #expect(sent > 1.5 && sent < 2)
+        #expect(sentAt(before: "A draft", writesWhileListening: true) { _ in "A draft" } == nil)
+        #expect(sentAt(before: nil, writesWhileListening: true) { _ in "\n" } == nil)
+    }
+
+    /// Otherwise the next slap would be taken for a change of mind instead of a new start.
+    @Test func isOverSoonIfNothingWasSaid() {
+        var arrival = Arrival(before: "", writesWhileListening: true)
+        #expect(arrival.feed("", recording: true, at: 0) == .wait)
+        #expect(arrival.feed("", recording: false, at: 9) == .wait)
+        #expect(arrival.feed("", recording: false, at: 12.9) == .wait)
+        #expect(arrival.feed("", recording: false, at: 13.1) == .giveUp)
     }
 
     @Test func neverSendsADraftWithoutTheNewWords() {

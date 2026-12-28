@@ -75,6 +75,12 @@ struct Action: Codable, Equatable, Identifiable {
     /// A system-wide shortcut opens a box of its own, which is not known to send with ↩.
     var canSend: Bool { owner == nil }
 
+    /// ChatGPT finishes a dictation and sends it by itself if ↩ is pressed while it listens.
+    var returnEndsAndSends: Bool { id == Self.chatGPT.id }
+
+    /// Claude writes while it listens, so what its box holds at the end is what was said.
+    var writesWhileListening: Bool { id == Self.claude.id }
+
     var label: String { shortcut.map { say("%@ (%@)", name, $0.label) } ?? name }
 
     static func load(_ d: UserDefaults = .standard) -> Action {
