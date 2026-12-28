@@ -1,7 +1,7 @@
 // Slap the desk to start talking to your AI app; slap again to stop.
 //
 // Reads only the built-in motion sensor. Raw motion can give away what is typed, so it is never saved:
-// a calibrated place keeps the hardest keystroke, the five slaps and the chosen force, and the statistics
+// the calibration keeps the hardest keystroke, the five slaps and the chosen force, and the statistics
 // keep slaps and calories per day, nothing else.
 import AppKit
 

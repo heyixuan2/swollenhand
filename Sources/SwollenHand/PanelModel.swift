@@ -8,7 +8,7 @@ final class PanelModel: ObservableObject {
         case waiting
     }
 
-    @Published private(set) var places: Places
+    @Published private(set) var strength: Strength
     @Published private(set) var stats: Stats
     @Published var paused = false
     @Published var trusted = true
@@ -20,10 +20,9 @@ final class PanelModel: ObservableObject {
     @Published private(set) var lastTry: Double?
     @Published private(set) var tries = 0
 
-    /// The force that counts, or the place it belongs to, is a different one now.
+    /// The force that counts is a different one now.
     var onNewLine: () -> Void = {}
-    /// Opens the guide, with a name for the place filled in.
-    var onCalibrate: (String) -> Void = { _ in }
+    var onCalibrate: () -> Void = {}
     var onAskPermission: () -> Void = {}
     var onChooseSound: (SlapSounds.Moment) -> Void = { _ in }
     var onQuit: () -> Void = {}
@@ -31,7 +30,7 @@ final class PanelModel: ObservableObject {
 
     init(_ defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        places = Places.load(defaults)
+        strength = Strength.load(defaults)
         stats = Stats.load(defaults)
         sends = defaults.bool(forKey: "sends")
     }
@@ -47,30 +46,20 @@ final class PanelModel: ObservableObject {
         return say("Already in the list? Remove it there with −, then click here again.")
     }
 
-    var place: Place { places.active }
-
     /// Takes effect at once; `keepLine` stores it, which would be too much for every step of a drag.
     var line: Double {
-        get { place.line }
+        get { strength.line }
         set {
-            var changed = place
-            changed.line = newValue
-            places.save(changed)
+            strength.line = newValue
             onNewLine()
         }
     }
 
-    func keepLine() { places.store(defaults) }
+    func keepLine() { strength.store(defaults) }
 
-    func save(_ place: Place) {
-        places.save(place)
-        places.store(defaults)
-        onNewLine()
-    }
-
-    func choosePlace(_ name: String) {
-        places.current = name
-        places.store(defaults)
+    func save(_ new: Strength) {
+        strength = new
+        strength.store(defaults)
         onNewLine()
     }
 
@@ -85,7 +74,7 @@ final class PanelModel: ObservableObject {
     }
 
     func count(_ force: Double) {
-        stats.add(effort: force / place.usualSlap)
+        stats.add(effort: force / strength.usualSlap)
         stats.store(defaults)
     }
 }

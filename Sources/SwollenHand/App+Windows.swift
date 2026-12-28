@@ -2,16 +2,16 @@ import SwiftUI
 
 extension SwollenHandApp: NSWindowDelegate {
     func connectCalibration() {
-        calibration.onFinish = { [weak self] place in
-            self?.model.save(place)
+        calibration.onFinish = { [weak self] strength in
+            self?.model.save(strength)
             UserDefaults.standard.set(true, forKey: "calibrated")
             self?.window?.close()
             self?.showPanel()
         }
     }
 
-    func calibrate(name: String) {
-        calibration.begin(suggestedName: name)
+    func calibrate() {
+        calibration.begin()
         let w = window ?? glassWindow()
         w.contentViewController = NSHostingController(rootView: CalibrationView(model: calibration))
         w.title = say("Calibrate")

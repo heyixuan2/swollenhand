@@ -27,10 +27,6 @@ struct CalibrationView: View {
                 say("How hard do you slap?"),
                 say("Every hand and every desk is different. This takes 20 seconds."),
                 say("Type hard for 10 seconds, then slap the desk 5 times."))
-            TextField(say("Where is this? Kitchen table?"), text: $model.name)
-                .textFieldStyle(.plain).multilineTextAlignment(.center)
-                .padding(.vertical, 8).frame(width: 260)
-                .background(Color.chip, in: .capsule)
             Button(say("Start")) { model.startTyping() }.buttonStyle(.mainPill).keyboardShortcut(.defaultAction)
         }
     }

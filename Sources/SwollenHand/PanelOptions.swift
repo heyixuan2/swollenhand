@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// What a slap opens, what it sounds like and where the Mac stands.
+/// What a slap opens, whether it also sends, and what it sounds like.
 struct PanelOptions: View {
     @ObservedObject var model: PanelModel
     @ObservedObject var settings: ActionSettings
@@ -19,8 +19,6 @@ struct PanelOptions: View {
             }
             OptionRow(name: say("Sound"), icon: "speaker.wave.2", value: soundName) { soundChoices }
             if !sounds.problem.isEmpty { note(sounds.problem, .warning) }
-            line
-            OptionRow(name: say("Place"), icon: "table.furniture", value: model.place.name) { places }
         }
         .padding(.vertical, 4)
         .glassTile(radius: 24)
@@ -77,14 +75,6 @@ struct PanelOptions: View {
         Button(say("Your own start sound…")) { model.onChooseSound(.start) }
         Button(say("Your own end sound…")) { model.onChooseSound(.end) }
         Button(say("Your own send sound…")) { model.onChooseSound(.send) }
-    }
-
-    @ViewBuilder private var places: some View {
-        choice(say("Place"), Binding(get: { model.place.name }, set: { model.choosePlace($0) })) {
-            ForEach(model.places.all, id: \.name) { Text($0.name).tag($0.name) }
-        }
-        Divider()
-        Button(say("Calibrate a new place…")) { model.onCalibrate("") }
     }
 
     private func choice<ID: Hashable>(

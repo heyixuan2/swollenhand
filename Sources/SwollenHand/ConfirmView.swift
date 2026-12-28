@@ -18,7 +18,7 @@ struct ConfirmView: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 12) {
-                Button(say("Start over")) { model.begin(suggestedName: model.name) }.buttonStyle(.largePill)
+                Button(say("Start over")) { model.begin() }.buttonStyle(.largePill)
                 Button(say("Done")) { model.finish() }.buttonStyle(.largeMainPill).keyboardShortcut(.defaultAction)
             }
         }

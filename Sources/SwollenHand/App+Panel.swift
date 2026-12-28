@@ -26,9 +26,9 @@ extension SwollenHandApp {
         item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
         settings.onChange = { $0.store() }
         model.onNewLine = { [weak self] in self?.listenAgain() }
-        model.onCalibrate = { [weak self] name in
+        model.onCalibrate = { [weak self] in
             self?.hidePanel(next: true)
-            self?.calibrate(name: name)
+            self?.calibrate()
         }
         model.onAskPermission = { [weak self] in
             self?.askForPermission()  // puts the app in the list, if it is not there

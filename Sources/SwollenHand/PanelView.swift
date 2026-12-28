@@ -22,7 +22,7 @@ struct PanelView: View {
             }
             PanelOptions(model: model, settings: settings, sounds: sounds)
             HStack(spacing: 10) {
-                button(Label(say("Recalibrate"), systemImage: "hand.tap")) { model.onCalibrate(model.place.name) }
+                button(Label(say("Recalibrate"), systemImage: "hand.tap")) { model.onCalibrate() }
                 button(Label(model.language.other.name, systemImage: "globe")) {
                     model.language = model.language.other
                 }

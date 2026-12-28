@@ -25,7 +25,7 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 
 ## 每张桌子都不一样
 
-在沙发上放个杯子，震动比在石桌上拍一巴掌还大。没有一个数字到处都管用，所以每个地方校准一次，换地方时在菜单里选一下。
+在沙发上放个杯子，震动比在石桌上拍一巴掌还大。没有一个数字到处都管用，所以它先花 20 秒认识你的手劲。换了桌子，拖一下红条就行。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-zh-dark.svg"><img src="docs/force-zh-light.svg" width="100%" alt="四种材质上的力度，单位 g。打字都在 0.13 以下；拍石材是 0.25 到 0.38，拍沙发是 1.6 到 1.9，而在沙发上放杯子就有 0.43 到 0.64。"></picture>
 

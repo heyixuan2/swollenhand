@@ -5,8 +5,7 @@ import Testing
 @testable import SwollenHand
 
 @Suite struct PanelTests {
-    private let wood = Place(name: "wood", typing: 0.1, slaps: [0.6, 0.7, 0.8], line: 0.5)
-    private let stone = Place(name: "stone", typing: 0.05, slaps: [0.3], line: 0.2)
+    private let wood = Strength(typing: 0.1, slaps: [0.6, 0.7, 0.8], line: 0.5)
 
     @Test func sendsOnlyIfToldToAndRemembersIt() throws {
         try withScratchDefaults { defaults in
@@ -30,22 +29,17 @@ import Testing
         }
     }
 
-    @Test func theDraggedForceBelongsToThePlaceAndIsKept() throws {
+    @Test func theDraggedForceIsKeptOnceTheDragEnds() throws {
         try withScratchDefaults { defaults in
             let model = PanelModel(defaults)
             var told = 0
             model.onNewLine = { told += 1 }
             model.save(wood)
-            model.save(stone)
             model.line = 0.33
-            #expect(told == 3 && model.line == 0.33)
+            #expect(told == 2 && model.line == 0.33)
+            #expect(PanelModel(defaults).line == 0.5)
             model.keepLine()
-            model.choosePlace("wood")
-            #expect(model.line == 0.5)
-            let restarted = PanelModel(defaults)
-            #expect(restarted.place.name == "wood")
-            restarted.choosePlace("stone")
-            #expect(restarted.line == 0.33)
+            #expect(PanelModel(defaults).line == 0.33)
         }
     }
 
@@ -87,8 +81,8 @@ import Testing
     }
 
     @Test func lightSlapsAndTypingAreFeltWhileTryingOut() {
-        #expect(Place.trialThreshold(line: 0.5, typing: 0.1) < 0.12)
-        #expect(Place.trialThreshold(line: 0.08, typing: 0.1) < 0.08)
+        #expect(Strength.trialThreshold(line: 0.5, typing: 0.1) < 0.12)
+        #expect(Strength.trialThreshold(line: 0.08, typing: 0.1) < 0.08)
     }
 
     @Test func thePanelOpensUnderAnIconThatCanBeSeen() {

@@ -25,7 +25,7 @@ Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and pre
 
 ## Every desk is different
 
-Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. No single number works everywhere, so you calibrate once for each place and pick the place from the menu.
+Put a cup down on a sofa and the Mac shakes harder than when you slap a stone table. No single number works everywhere, so it learns yours in 20 seconds. New desk? Drag the red bar.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/force-en-dark.svg"><img src="docs/force-en-light.svg" width="100%" alt="Chart of forces in g on four surfaces. Typing stays below 0.13 g everywhere. Slaps reach 0.25 to 0.38 g on stone and 1.6 to 1.9 g on a sofa, where putting a cup down already gives 0.43 to 0.64 g."></picture>
 

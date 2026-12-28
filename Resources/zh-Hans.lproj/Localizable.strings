@@ -49,8 +49,6 @@
 "Send when I stop" = "说完自动发送";
 "You slapped again, so nothing was sent. Your words are still there." = "你又拍了一下，所以没发送，字还在输入框里";
 "No new words showed up in the text box, so nothing was sent." = "没等到新的字写进输入框，所以没有发送";
-"Place" = "地方";
-"Calibrate a new place…" = "校准新地方…";
 "Recalibrate" = "重新校准";
 "Quit" = "退出";
 
@@ -66,12 +64,9 @@
 
 /* Calibration */
 "Calibrate" = "校准拍桌子";
-"My desk" = "我的桌子";
-"Not calibrated" = "未校准";
 "How hard do you slap?" = "先认识一下你的手劲";
 "Every hand and every desk is different. This takes 20 seconds." = "每个人的力气和桌子都不一样，花 20 秒校准一次。";
 "Type hard for 10 seconds, then slap the desk 5 times." = "先用力敲键盘 10 秒，再拍 5 下桌子。";
-"Where is this? Kitchen table?" = "这是哪里？比如：家里的木桌";
 "Start" = "开始";
 "Type hard" = "用力敲键盘";
 "Any keys, for 10 seconds. The first one starts the clock." = "随便敲 10 秒，一开始敲就计时";

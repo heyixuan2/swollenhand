@@ -45,7 +45,7 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
             askForPermission()
         } else {
             firstRun = true
-            calibrate(name: "")
+            calibrate()
         }
     }
 
@@ -57,12 +57,12 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_: Notification) { sensor.stop() }
 
-    /// Starts afresh with the current place. While the panel is open, lighter slaps are shown as well.
+    /// Starts afresh with the current force. While the panel is open, lighter slaps are shown as well.
     func listenAgain() {
-        let place = model.place
+        let strength = model.strength
         let trying = panel != nil
         meter = SlapMeter(
-            threshold: trying ? Place.trialThreshold(line: place.line, typing: place.typing) : place.line)
+            threshold: trying ? Strength.trialThreshold(line: strength.line, typing: strength.typing) : strength.line)
     }
 
     /// Returns nil for a key that has been used up. Letters mean nothing in either window and would beep.

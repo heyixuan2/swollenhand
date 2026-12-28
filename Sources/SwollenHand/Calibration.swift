@@ -10,18 +10,17 @@ final class Calibration: ObservableObject {
     static let typingTime = 10.0, slapsNeeded = 5, fewestKeys = 20
 
     @Published var step = Step.intro
-    @Published var name = ""
     @Published var hint = ""
     @Published var keys = 0
     @Published var progress = 0.0  // of the typing step, 0...1
     @Published var slaps: [Double] = []
     @Published var typing = 0.0
     @Published var line = 0.2 {
-        didSet { if step == .confirm { meter.threshold = Place.trialThreshold(line: line, typing: typing) } }
+        didSet { if step == .confirm { meter.threshold = Strength.trialThreshold(line: line, typing: typing) } }
     }
     @Published var lastTry: Try?
 
-    var onFinish: (Place) -> Void = { _ in }
+    var onFinish: (Strength) -> Void = { _ in }
     var ownInput: () -> Bool = { isOwnInput(secondsSinceInput: secondsSinceInput()) }
 
     /// How hard the last slap on the last page was; nil shows the lightest of the five.
@@ -39,8 +38,8 @@ final class Calibration: ObservableObject {
     private var recent: [(time: Double, jolt: Double)] = []
 
     /// A fresh calibration.
-    func begin(suggestedName: String) {
-        (name, hint, slaps, typing, lastTry) = (suggestedName, "", [], 0, nil)
+    func begin() {
+        (hint, slaps, typing, lastTry) = ("", [], 0, nil)
         step = .intro
     }
 
@@ -57,10 +56,7 @@ final class Calibration: ObservableObject {
         step = .slapping
     }
 
-    func finish() {
-        let clean = name.trimmingCharacters(in: .whitespaces)
-        onFinish(Place(name: clean.isEmpty ? say("My desk") : clean, typing: typing, slaps: slaps, line: line))
-    }
+    func finish() { onFinish(Strength(typing: typing, slaps: slaps, line: line)) }
 
     /// Counts key presses only; which keys they were is never looked at.
     func keyPressed() {
@@ -110,7 +106,7 @@ final class Calibration: ObservableObject {
             (hint, stepBegan) = ("", now - 1)
             if slaps.count == Self.slapsNeeded {
                 step = .confirm
-                line = Place.between(typing: typing, slaps: slaps)
+                line = Strength.between(typing: typing, slaps: slaps)
             }
         } else if hint.isEmpty, now - stepBegan > 9 {
             hint = say("Felt nothing? Move closer to the Mac, or slap a little harder.")

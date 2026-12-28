@@ -10,7 +10,7 @@ import Testing
     private func calibrated(keys: Int = 25, slaps: [Double] = slaps, ownInput: Bool = false) -> Calibration {
         let c = Calibration()
         c.ownInput = { ownInput }
-        c.begin(suggestedName: " 木桌 ")
+        c.begin()
         c.startTyping()
         let taps = (0..<keys).map { (at: 1 + Double($0) * 9.5 / Double(keys), size: 0.07) }
         let hits = taps + slaps.enumerated().map { (at: 13 + Double($0.offset) * 1.2, size: $0.element) }
@@ -81,22 +81,22 @@ import Testing
     @Test func draggingTheLineIsKept() {
         let c = calibrated()
         c.line = 0.85
-        var saved: Place?
+        var saved: Strength?
         c.onFinish = { saved = $0 }
         c.finish()
-        #expect(saved?.line == 0.85 && saved?.name == "木桌")
+        #expect(saved?.line == 0.85 && saved?.slaps == c.slaps)
     }
 
     /// Hardest key, lightest slap and hardest cup or phone put down, in g, on metal, stone, wood and a sofa.
     @Test(arguments: [(0.122, 0.736, 0.131), (0.067, 0.254, 0.186), (0.072, 0.674, 0.481), (0.092, 1.62, 0.636)])
     func cupsStayUnderTheForceInBetween(typing: Double, slap: Double, cup: Double) {
-        let line = Place.between(typing: typing, slaps: [slap, slap * 1.3])
+        let line = Strength.between(typing: typing, slaps: [slap, slap * 1.3])
         #expect(typing < line && cup < line && line < slap)
     }
 
     @Test func startingOverForgetsEverything() {
         let c = calibrated()
-        c.begin(suggestedName: c.name)
+        c.begin()
         #expect(c.step == .intro && c.slaps.isEmpty && c.typing == 0 && c.lastTry == nil)
     }
 
