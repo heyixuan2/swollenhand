@@ -1,4 +1,4 @@
-# Size limits. Layout belongs to swift-format (.swift-format), so rules about it are off here.
+# Size limits, names and comments. Layout belongs to swift-format (.swift-format), so rules about it are off here.
 # check.sh treats a warning as an error.
 included: [Sources, Tests, Package.swift]
 
@@ -16,13 +16,21 @@ disabled_rules: [trailing_comma, large_tuple]
 opt_in_rules:
   - closure_body_length
   - empty_count
+  - file_name
   - first_where
   - force_unwrapping
   - implicit_return
   - implicitly_unwrapped_optional
   - shorthand_optional_binding
+  - sorted_imports
   - unused_parameter
 opening_brace:
   ignore_multiline_type_headers: true
   ignore_multiline_statement_conditions: true
   ignore_multiline_function_signatures: true
+custom_rules:
+  documented_type:
+    name: "Documented type"
+    message: "Say in one /// line what this type is for."
+    included: "Sources/.*"
+    regex: '^(?!///|@)[^\n]*\n(?:@[^\n]*\n)*(?:(?:private|fileprivate|final) )*(?:struct|class|enum|protocol|actor) '

@@ -123,5 +123,3 @@ final class Calibration: ObservableObject {
         }
     }
 }
-
-func force(_ g: Double) -> String { String(format: "%.2f g", g) }

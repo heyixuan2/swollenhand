@@ -25,7 +25,7 @@ struct KeyboardPicture: View {
     }
 
     private func key(_ i: Int) -> some View {
-        // Steps through the keys so that neighbours do not follow each other.
+        // Steps through the keys so that neighbors do not follow each other.
         let down = !still && presses > 0 && i == presses * 11 % Self.count
         return cap(red: Double(i) < progress * Double(Self.count), down: down).frame(width: 24, height: 22)
     }

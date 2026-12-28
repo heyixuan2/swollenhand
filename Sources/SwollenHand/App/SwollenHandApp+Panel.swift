@@ -1,24 +1,6 @@
 import SwiftUI
 
-/// Has no title bar, and takes keys without taking the front from the app the user is in.
-final class GlassPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
-
-    init(_ content: NSView) {
-        super.init(
-            contentRect: .zero,
-            styleMask: [.borderless, .nonactivatingPanel],
-            backing: .buffered, defer: false)
-        contentView = content
-        isOpaque = false
-        backgroundColor = .clear
-        hasShadow = false
-        level = .statusBar
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient]
-        isReleasedWhenClosed = false
-    }
-}
-
+/// The panel under the menu bar icon.
 extension SwollenHandApp {
     func connectPanel() {
         item.button?.target = self
@@ -95,8 +77,8 @@ extension SwollenHandApp {
         let clicks = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             self?.hidePanel()
         }
-        let centre = NSWorkspace.shared.notificationCenter
-        let switching = centre.addObserver(
+        let center = NSWorkspace.shared.notificationCenter
+        let switching = center.addObserver(
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [weak self] note in
             let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
@@ -109,7 +91,7 @@ extension SwollenHandApp {
             if trusted { presser.forgetProblem() }  // it was most likely about this
         }
         whilePanelIsOpen = [
-            { if let clicks { NSEvent.removeMonitor(clicks) } }, { centre.removeObserver(switching) },
+            { if let clicks { NSEvent.removeMonitor(clicks) } }, { center.removeObserver(switching) },
             { permission.invalidate() },
         ]
     }

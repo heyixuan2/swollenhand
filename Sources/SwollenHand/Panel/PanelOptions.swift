@@ -39,8 +39,8 @@ struct PanelOptions: View {
 
     private var line: some View { Divider().padding(.leading, 42).padding(.trailing, 14) }
 
-    private func note(_ text: String, _ colour: Color) -> some View {
-        Text(text).font(.system(size: 11)).foregroundStyle(colour)
+    private func note(_ text: String, _ color: Color) -> some View {
+        Text(text).font(.system(size: 11)).foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.leading, 42).padding(.trailing, 14).padding(.bottom, 8)

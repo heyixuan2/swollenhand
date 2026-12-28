@@ -1,5 +1,6 @@
 import AppKit
 
+/// Owns the parts of the app, and passes on what the motion sensor feels.
 final class SwollenHandApp: NSObject, NSApplicationDelegate {
     let sensor = MotionSensor()
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)

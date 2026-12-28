@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The window of the calibration guide.
 extension SwollenHandApp: NSWindowDelegate {
     func connectCalibration() {
         calibration.onFinish = { [weak self] strength in

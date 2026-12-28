@@ -1,5 +1,6 @@
 import AppKit
 
+/// A set of sounds to choose from.
 enum SlapSound: String, CaseIterable, Identifiable {
     case touch, open, night, quick, far, custom, off
 
@@ -98,7 +99,7 @@ final class SlapSounds: ObservableObject {
         play(moment)
     }
 
-    /// The ending stays, because some formats are only recognised by it.
+    /// The ending stays, because some formats are only recognized by it.
     private func copy(of name: String, for moment: Moment) -> URL {
         let stem = moment == .start ? "sound" : "sound-\(moment.rawValue)"
         return folder.appending(path: "\(stem).\((name as NSString).pathExtension)")

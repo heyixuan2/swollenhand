@@ -15,8 +15,9 @@ import Testing
 
     private func source() throws -> String {
         let folder = Self.root.appending(path: "Sources/SwollenHand")
-        return try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-            .map { try String(contentsOf: $0, encoding: .utf8) }.joined(separator: "\n")
+        let files = try FileManager.default.subpathsOfDirectory(atPath: folder.path).filter { $0.hasSuffix(".swift") }
+        return try files.map { try String(contentsOf: folder.appending(path: $0), encoding: .utf8) }
+            .joined(separator: "\n")
     }
 
     @Test func everyTextIsTranslatedAndNoTranslationIsLeftOver() throws {

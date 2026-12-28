@@ -1,24 +1,5 @@
 import SwiftUI
 
-// The mark a slap leaves. design/make_assets.py makes every size of it from one picture.
-
-extension NSImage {
-    /// The hand in one colour, which macOS picks to suit the menu bar.
-    static let menuHand: NSImage = {
-        let image = picture("MenuHand")
-        image.isTemplate = true
-        image.accessibilityDescription = "Swollen Hand"
-        return image
-    }()
-
-    static let hand = picture("Hand")
-
-    /// From Resources, which build.sh copies into the app.
-    private static func picture(_ name: String) -> NSImage {
-        NSImage(named: name) ?? NSImage(size: NSSize(width: 18, height: 18))
-    }
-}
-
 /// A slap mark pressed into the glass. The more it slaps, the more swollen it gets.
 struct Hand: View {
     var redness = 0.0, beat = 0, size = 150.0
@@ -45,7 +26,7 @@ struct Hand: View {
     }
 }
 
-/// The hand as a small mark in the colour of the text around it.
+/// The hand as a small mark in the color of the text around it.
 struct SmallHand: View {
     var size = 18.0
 

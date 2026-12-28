@@ -64,8 +64,3 @@ struct Stats: Codable, Equatable {
     }
     func store(_ d: UserDefaults = .standard) { d.set(try? JSONEncoder().encode(self), forKey: "stats") }
 }
-
-extension Strength {
-    /// The middle one of the calibration slaps.
-    var usualSlap: Double { slaps.isEmpty ? line / 0.8 : slaps.sorted()[slaps.count / 2] }
-}

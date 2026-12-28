@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The guide: type hard, slap five times, confirm.
 struct CalibrationView: View {
     @ObservedObject var model: Calibration
 
@@ -66,6 +67,7 @@ struct CalibrationView: View {
     }
 }
 
+/// What a page of the guide asks for, and a few lines of detail.
 struct PageTitle: View {
     var title: String, detail: String
 

@@ -84,7 +84,7 @@ private struct StatusTile: View {
         }
         .foregroundStyle(.white)
         .frame(width: 38, height: 38)
-        .background(colour, in: .circle)
+        .background(color, in: .circle)
         .keyframeAnimator(initialValue: 1.0, trigger: model.tries) { icon, scale in
             icon.scaleEffect(scale)
         } keyframes: { _ in
@@ -93,7 +93,7 @@ private struct StatusTile: View {
         }
     }
 
-    private var colour: Color {
+    private var color: Color {
         switch model.status {
         case .noPermission: .warning
         case .paused: .gray

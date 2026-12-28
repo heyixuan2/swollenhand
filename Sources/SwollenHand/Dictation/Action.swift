@@ -95,4 +95,5 @@ private struct ClaudeConfig: Decodable {
     var preferences: Preferences?
 }
 
+/// A shortcut the way Claude writes it down, such as `Alt+Space`.
 private struct ClaudeShortcut: Decodable { var accelerator: String? }

@@ -6,6 +6,9 @@ struct Strength: Codable, Equatable {
 
     static let uncalibrated = Strength(typing: 0.12, slaps: [], line: 0.2)
 
+    /// The middle one of the calibration slaps.
+    var usualSlap: Double { slaps.isEmpty ? line / 0.8 : slaps.sorted()[slaps.count / 2] }
+
     /// Between the hardest key and the lightest slap, three quarters of the way to the slap. Half way is
     /// too low: on stone and wood, putting a cup down would count.
     static func between(typing: Double, slaps: [Double]) -> Double {
