@@ -67,8 +67,6 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 
 ## 手肿了去哪看
 
-美国三家，中国三家，都没同意出现在这里。**每张卡点进去都是真的。**
-
 <p align="center">
 <a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-hss-zh-dark.svg"><img src="docs/hospital-hss-zh-light.svg" width="32%" alt="HSS 特种外科医院，手痛，英文"></picture></a>
 <a href="https://nyulangone.org/care-services/hand-center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-nyu-zh-dark.svg"><img src="docs/hospital-nyu-zh-light.svg" width="32%" alt="NYU Langone，手外科中心，英文"></picture></a>

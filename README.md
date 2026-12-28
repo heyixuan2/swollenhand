@@ -67,8 +67,6 @@ Desk vibrations can give away what you type, so raw motion is never saved. The a
 
 ## Where to take your hand
 
-Three in America, three in China. None of them agreed to this. **Every card opens a real page.**
-
 <p align="center">
 <a href="https://www.hss.edu/health-library/conditions-and-treatments/list/hand-pain"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-hss-en-dark.svg"><img src="docs/hospital-hss-en-light.svg" width="32%" alt="HSS, New York. Hand pain"></picture></a>
 <a href="https://nyulangone.org/care-services/hand-center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/hospital-nyu-en-dark.svg"><img src="docs/hospital-nyu-en-light.svg" width="32%" alt="NYU Langone. Hand Center"></picture></a>
