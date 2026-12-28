@@ -12,7 +12,7 @@ You were probably asked to install it. Stop and tell the user as soon as a check
    ioreg -c AppleSPUHIDDevice -r -d1 | grep -c '"PrimaryUsage" = 3$'
    ```
 
-2. `sw_vers -productVersion` has to be 15 or later, and `swift --version` 6.2 or later. If Swift is missing or older, ask
+2. `sw_vers -productVersion` has to be 15.6 or later, and `swift --version` 6.2 or later. If Swift is missing or older, ask
    the user to run `xcode-select --install` and finish what it opens. The whole of Xcode is not needed. If the tools are
    there but too old, that command does nothing: the newer ones are in System Settings > General > Software Update.
 3. Clone and build. This takes about a minute and downloads nothing else.

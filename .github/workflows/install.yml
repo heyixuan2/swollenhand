@@ -1,0 +1,33 @@
+# Installs the app the way the README says, on Macs that have never seen it. They have no motion sensor, so the app can
+# only say so, but it has to build, open and stay open.
+name: Install
+on:
+  push:
+    branches-ignore: [zh]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Choose the newest Xcode 26
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          sw_vers -productVersion
+          swift --version
+      - name: Build
+        run: Scripts/build.sh /Applications
+      - name: Open
+        run: |
+          open "/Applications/Swollen Hand.app"
+          sleep 5
+          pgrep -x SwollenHand
+      - name: Test
+        run: swift test --quiet

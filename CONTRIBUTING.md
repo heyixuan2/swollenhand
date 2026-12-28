@@ -13,6 +13,7 @@ Scripts/check.sh --fix
 ```
 
 This lays out the files, checks the rules below and runs the tests. It has to end with `All checks passed`.
+After every push, GitHub also installs the app from scratch on macOS 15 and 26.
 
 | Rule | Limit |
 |---|---|

@@ -7,6 +7,18 @@
 # signed that way: the signature contains the name on the certificate.
 set -e
 cd "$(dirname "$0")/.."
+stop() {
+    echo "$1" >&2
+    exit 1
+}
+[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] || stop "Swollen Hand needs a Mac with an Apple chip. This one has an Intel chip."
+sdk=$(xcrun --sdk macosx --show-sdk-version) ||
+    stop "Apple's Command Line Tools are missing or not ready. Run this, finish what it opens, and try again: xcode-select --install"
+[ "${sdk%%.*}" -ge 26 ] ||
+    stop "Apple's Command Line Tools are too old: they are for macOS $sdk, and it takes 26. Update them in System Settings > General > Software Update."
+[ -w "${1:-.}" ] || stop "You may not write to $1. Run Scripts/build.sh without it, and drag Swollen Hand.app there yourself."
+ioreg -c AppleSPUHIDDevice -r -d1 | grep -q '"PrimaryUsage" = 3$' ||
+    echo "Note: this Mac has no motion sensor, so Swollen Hand will not feel a slap on it." >&2
 out="${1:-.}/Swollen Hand.app"
 new="$(mktemp -d)/Swollen Hand.app"
 mkdir -p "$new/Contents/MacOS"

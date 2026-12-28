@@ -4,6 +4,8 @@
 
 **拍一下桌子，开始跟 AI 说话。再拍一下，说完了。** 反正快捷键你也记不住。
 
+支持 **ChatGPT 和 Codex**、**Claude**、**Antigravity**。别的 App 只要有听写快捷键也行：选中它，按一次就记住了。
+
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-zh-dark.webp"><img src="docs/panel-zh-light.webp" width="49%" alt="菜单：拖动长条决定多重才算拍，显示今天拍了几下，选择打开哪个软件"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-zh-dark.webp"><img src="docs/guide-zh-light.webp" width="49%" alt="校准：用力打字直到键盘变红，再拍五下桌子"></picture>
@@ -25,7 +27,7 @@ git clone https://github.com/heyixuan2/swollenhand && cd swollenhand
 Scripts/build.sh /Applications && open "/Applications/Swollen Hand.app"
 ```
 
-要一台 2021 年底以后的 MacBook Pro 或 2022 年以后的 MacBook Air，macOS 15，和苹果免费的命令行工具（`xcode-select --install`）。系统要「辅助功能」权限时，点允许，它才能替你按快捷键。
+要一台 2021 年底以后的 MacBook Pro 或 2022 年以后的 MacBook Air，macOS 15.6，和苹果免费的命令行工具（`xcode-select --install`）。系统要「辅助功能」权限时，点允许，它才能替你按快捷键。
 
 <details>
 <summary>我的 Mac 行不行</summary>

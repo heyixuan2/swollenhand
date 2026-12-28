@@ -4,6 +4,8 @@
 
 **Slap your desk and talk to your AI. Slap it again and you are done.** You never remembered the shortcut anyway.
 
+Works with **ChatGPT and Codex**, **Claude** and **Antigravity**. Any other app with a dictation shortcut will do too: pick it, and press that shortcut once.
+
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-en-dark.webp"><img src="docs/panel-en-light.webp" width="49%" alt="The panel: a bar to drag how hard a slap has to be, today's slaps, and what to open"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-en-dark.webp"><img src="docs/guide-en-light.webp" width="49%" alt="The guide: type hard until the keyboard is red, then slap the desk five times"></picture>
@@ -25,7 +27,7 @@ git clone https://github.com/heyixuan2/swollenhand && cd swollenhand
 Scripts/build.sh /Applications && open "/Applications/Swollen Hand.app"
 ```
 
-It takes a MacBook Pro from late 2021 or a MacBook Air from 2022, or newer, macOS 15, and Apple's free Command Line Tools (`xcode-select --install`). Allow Accessibility when macOS asks: that is how it presses the shortcut for you.
+It takes a MacBook Pro from late 2021 or a MacBook Air from 2022, or newer, macOS 15.6, and Apple's free Command Line Tools (`xcode-select --install`). Allow Accessibility when macOS asks: that is how it presses the shortcut for you.
 
 <details>
 <summary>Can my Mac feel it?</summary>
