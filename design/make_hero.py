@@ -14,8 +14,9 @@ from lettering import letters, line
 from PIL import Image
 
 LOOP, SLAPS = 9.0, (0.8, 5.2)
-WIDTH, HEIGHT, DESK = 1280, 560, 446
-HAND = (1056, 232, 376)  # middle and size
+WIDTH, HEIGHT, DESK = 1280, 462, 366
+HAND = (1048, 196, 292)  # middle and size
+RAISED = 1.3  # how much bigger the hand is before it comes down; it has to stay inside the picture
 RED = "#e23122"
 THEMES = {"light": {"ink": "#17181a", "soft": "#6a6d73"}, "dark": {"ink": "#f4f5f6", "soft": "#9a9ea6"}}
 WORDS = {
@@ -53,7 +54,7 @@ def move(kind, steps, add=False):
 def title():
     """Two lines whose letters get heavier with every slap and jump the higher the closer they are to it."""
     dice, out = random.Random(4), []
-    for text, y, size in (("Swollen", 236, 214), ("Hand", DESK - 3, 214)):
+    for text, y, size in (("Swollen", 198, 168), ("Hand", DESK - 3, 168)):
         weights = [letters(text, size, w, x=36 - 0.05 * size, y=y, tracking=-0.045)[0] for w in (420, 680, 900)]
         for thin, thick, swollen in zip(*weights):
             a, b = SLAPS
@@ -62,7 +63,7 @@ def title():
                 (b + 0.5, swollen[0], OUT), (LOOP - 1.1, swollen[0]), (LOOP - 0.2, thin[0], BOTH), (LOOP, thin[0]),
             ]  # fmt: skip
             middle = (swollen[1] + swollen[2]) / 2
-            far = math.hypot(middle - HAND[0], y - 80 - HAND[1])
+            far = math.hypot(middle - HAND[0], y - 60 - HAND[1])
             jumps, turns = [(0, "0 0")], [(0, f"0 {middle:.0f} {y}")]
             for slap in SLAPS:
                 start, up = slap + far / 5200, 78 * math.exp(-far / 620) + 12
@@ -96,14 +97,14 @@ def desk():
         for slap in SLAPS:
             since = t - slap
             if since > 0 and away < since * 2600:
-                y += 60 * math.exp(-since * 4.2 - away / 1100) * math.sin(away / 26 - since * 46)
+                y += 46 * math.exp(-since * 4.2 - away / 1100) * math.sin(away / 26 - since * 46)
         talking = min(max((t - SLAPS[0] - 0.75) / 0.3, 0), 1) * min(max((SLAPS[1] - t) / 0.12, 0), 1)
         if talking:
             syllable = abs(math.sin(t * 5.3) * math.sin(t * 2.1 + 1)) * 0.85 + 0.15
             beat = t * 9
             a, b = rough[int(beat) % 12][i], rough[(int(beat) + 1) % 12][i]
-            size = (a + (b - a) * (beat % 1)) * math.exp(-(((x - 712) / 190) ** 2))
-            y += talking * 74 * syllable * size * (1 if i % 2 else -1)
+            size = (a + (b - a) * (beat % 1)) * math.exp(-(((x - 668) / 165) ** 2))
+            y += talking * 62 * syllable * size * (1 if i % 2 else -1)
         return y
 
     def shape(t):
@@ -140,7 +141,7 @@ def burst():
     big.append((LOOP, "0.8"))
     return (
         f'<g transform="translate({x} {y})"><g>{move("scale", big)}<g transform="translate({-x} {-y})" opacity="0" '
-        f'stroke="{RED}" stroke-width="7" stroke-linecap="round">{animate("opacity", seen)}{strokes}</g></g></g>'
+        f'stroke="{RED}" stroke-width="6" stroke-linecap="round">{animate("opacity", seen)}{strokes}</g></g></g>'
     )
 
 
@@ -161,22 +162,26 @@ def hand():
     x, y, size = HAND
     a, b = SLAPS
     seen = [(0, 0), (a - 0.16, 0), (a - 0.05, 1), (LOOP - 1.1, 1), (LOOP - 0.3, 0, BOTH), (LOOP, 0)]
-    big = [(0, "1.9"), (a - 0.16, "1.9"), (a, "0.96", IN), (a + 0.12, "1", OUT)]
+    big = [(0, f"{RAISED}"), (a - 0.16, f"{RAISED}"), (a, "0.96", IN), (a + 0.12, "1", OUT)]
     beat = a + 0.55
     while beat < b - 0.9:
         big += [(beat, "1"), (beat + 0.14, "1.035", OUT), (beat + 0.6, "1", BOTH)]
         beat += 0.85
-    big += [(b - 0.42, "1"), (b - 0.16, "1.45", OUT), (b, "1.02", IN), (b + 0.14, "1.08", OUT)]
+    big += [(b - 0.42, "1"), (b - 0.16, f"{RAISED}", OUT), (b, "1.02", IN), (b + 0.14, "1.08", OUT)]
     beat = b + 0.5
     while beat < LOOP - 1.8:
         big += [(beat, "1.08"), (beat + 0.14, "1.13", OUT), (beat + 0.6, "1.08", BOTH)]
         beat += 0.72
-    big += [(LOOP - 0.3, "1.08"), (LOOP - 0.29, "1.9"), (LOOP, "1.9")]
+    big += [(LOOP - 0.3, "1.08"), (LOOP - 0.29, f"{RAISED}"), (LOOP, f"{RAISED}")]
+    lean = [
+        (0, "-12"), (a - 0.16, "-12"), (a, "0", IN), (b - 0.42, "0"), (b - 0.16, "-12", OUT), (b, "0", IN),
+        (LOOP - 0.3, "0"), (LOOP - 0.29, "-12"), (LOOP, "-12"),
+    ]  # fmt: skip
     glow = [(0, 0), (a, 0), (a + 0.3, 0.55, OUT), (b, 0.55), (b + 0.3, 1, OUT), (LOOP - 1.1, 1), (LOOP - 0.3, 0), (LOOP, 0)]
     return (
         f'<circle cx="{x}" cy="{y}" r="{size * 0.66:.0f}" fill="url(#sore)">{animate("opacity", glow)}</circle>'
         f'<g transform="translate({x} {y})"><g transform="scale(1.08)">{move("scale", big)}'
-        f'<use href="#hand">{animate("opacity", seen)}</use></g></g>'
+        f'<g>{move("rotate", lean)}<use href="#hand">{animate("opacity", seen)}</use></g></g></g>'
     )
 
 
@@ -184,7 +189,7 @@ def words(language, theme):
     """The promise on the left lights up as it happens; what is said appears on the right and is sent off."""
     first, second, said = WORDS[language]
     a, b = SLAPS
-    size, y = 37, DESK + 72
+    size, y = 32, DESK + 60
     ends = letters(first + " ", size, 800, x=36, tracking=-0.015)[1]
     if language == "zh":
         ends = letters(first, size, 800, x=36, tracking=-0.015)[1]
@@ -194,8 +199,8 @@ def words(language, theme):
         f'<path d="{line(first, size, 800, 36, y, tracking=-0.015)}">{animate("opacity", lit)}</path>',
         f'<path d="{line(second, size, 800, ends, y, tracking=-0.015)}">{animate("opacity", also)}</path>',
     ]
-    start = 1244 - letters(said, 27, 500)[1]
-    typed = letters(said, 27, 500, x=start, y=y)[0]
+    start = 1244 - letters(said, 24, 500)[1]
+    typed = letters(said, 24, 500, x=start, y=y)[0]
     for i, (path, _, _) in enumerate(typed):
         at = a + 1.1 + (b - a - 1.6) * i / len(typed)
         shown = [(0, 0), (at, 0), (at + 0.05, 1), (b + 0.05, 1), (b + 0.3, 0, OUT), (LOOP, 0)]
