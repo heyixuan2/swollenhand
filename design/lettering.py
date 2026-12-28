@@ -61,7 +61,7 @@ def letters(text, size, weight, x=0.0, y=0.0, tracking=0.0):
         scale = size / face["head"].unitsPerEm
         glyphs, name = face.getGlyphSet(), face.getBestCmap()[ord(char)]
         left = x
-        path = outline(glyphs, name, lambda p, x=x: f"{x + p[0] * scale:.1f} {y - p[1] * scale:.1f}")
+        path = outline(glyphs, name, lambda p, x=x, scale=scale: f"{x + p[0] * scale:.1f} {y - p[1] * scale:.1f}")
         x += glyphs[name].width * scale
         out.append((path, left, x))
         x += tracking * size
@@ -73,3 +73,14 @@ def line(text, size, weight, x, y, anchor="start", tracking=-0.01):
     end = letters(text, size, weight, tracking=tracking)[1]
     start = x - {"start": 0, "middle": end / 2, "end": end}[anchor]
     return "".join(p for p, _, _ in letters(text, size, weight, start, y, tracking)[0])
+
+
+def save(name, width, height, body):
+    """Writes a picture of the README."""
+    with open(f"docs/{name}.svg", "w", encoding="utf-8") as file:
+        file.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">{body}</svg>\n')
+
+
+def text(words, size, weight, x, y, color, anchor="start"):
+    """Words as a shape, so that they look the same without the font."""
+    return f'<path d="{line(words, size, weight, x, y, anchor)}" fill="{color}"/>'

@@ -1,0 +1,14 @@
+# The scripts in design/. The limits match the ones for Swift in .swiftlint.yml.
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "C90", "PLR0913", "PLR0915"]
+ignore = ["B905"]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 7
+max-statements = 50

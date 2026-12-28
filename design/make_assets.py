@@ -3,8 +3,9 @@
     python3 design/make_assets.py design/hand.png
 
 Writes to Resources/: AppIcon.icns, Hand.png (cut out, for the windows), MenuHand.png and
-MenuHand@2x.png (one colour, for the menu bar). Also writes design/icon.png for the README.
+MenuHand@2x.png (one color, for the menu bar). Also writes design/icon.png for the README.
 """
+
 import subprocess
 import sys
 import tempfile
@@ -18,7 +19,7 @@ OUT = Path(__file__).resolve().parent.parent / "Resources"
 
 
 def cut_out(art):
-    """The red print alone. Pure colour tells it apart: the dent around it is grey, brown or pink."""
+    """The red print alone. Pure color tells it apart: the dent around it is gray, brown or pink."""
     rgb = np.asarray(art.convert("RGB"), float)
     purity = np.ptp(rgb, axis=2) / np.maximum(rgb.max(axis=2), 1)
     # The dent is lit from above, so its lower edge is a paler red than the upper one.
@@ -27,7 +28,7 @@ def cut_out(art):
     print_ = ndimage.binary_fill_holes(labels == np.bincount(labels.ravel())[1:].argmax() + 1)
     # Blurring and cutting again at half height takes the raggedness out of the outline.
     alpha = np.clip((ndimage.gaussian_filter(print_.astype(float), 5) - 0.5) * 6 + 0.5, 0, 1)
-    # Carry the colour just inside the print out to its edge, so no pale rim is left on it.
+    # Carry the color just inside the print out to its edge, so no pale rim is left on it.
     inside = ndimage.binary_erosion(print_, iterations=7)
     nearest = ndimage.distance_transform_edt(~inside, return_distances=False, return_indices=True)
     rgb = rgb[nearest[0], nearest[1]]

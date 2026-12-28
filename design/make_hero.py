@@ -19,10 +19,7 @@ HAND = (1048, 196, 292)  # middle and size
 RAISED = 1.3  # how much bigger the hand is before it comes down; it has to stay inside the picture
 RED = "#e23122"
 THEMES = {"light": {"ink": "#17181a", "soft": "#6a6d73"}, "dark": {"ink": "#f4f5f6", "soft": "#9a9ea6"}}
-WORDS = {
-    "en": ("Slap your desk.", "Talk to your AI.", "Fix the login bug. No, the other one."),
-    "zh": ("拍一下桌子，", "开始跟 AI 说话。", "修一下登录的 bug。不对，另一个。"),
-}
+WORDS = ("Slap your desk.", "Talk to your AI.", "Fix the login bug. No, the other one.")
 OUT, IN, BOTH, EVEN = ".2 .7 .4 1", ".6 0 .9 .5", ".4 0 .4 1", "0 0 1 1"
 
 
@@ -79,7 +76,7 @@ def title():
             jumps.append((LOOP, "0 0"))
             turns.append((LOOP, f"0 {middle:.0f} {y}"))
             out.append(
-                f'<g>{move("translate", jumps)}<g>{move("rotate", turns)}'
+                f"<g>{move('translate', jumps)}<g>{move('rotate', turns)}"
                 f'<path d="{swollen[0]}">{animate("d", shapes)}</path></g></g>'
             )
     return "".join(out)
@@ -115,7 +112,9 @@ def desk():
     steps = [(0, flat)]
     for slap, until in ((SLAPS[0], SLAPS[1]), (SLAPS[1], SLAPS[1] + 1.1)):
         frames = round((until - slap) * 15)
-        steps += [(slap + (until - slap) * i / frames, shape(slap + (until - slap) * i / frames)) for i in range(frames)]
+        steps += [
+            (slap + (until - slap) * i / frames, shape(slap + (until - slap) * i / frames)) for i in range(frames)
+        ]
     steps += [(SLAPS[1] + 1.1, flat), (LOOP, flat)]
     still = shape(SLAPS[0] + 2.1)
     return (
@@ -177,7 +176,16 @@ def hand():
         (0, "-12"), (a - 0.16, "-12"), (a, "0", IN), (b - 0.42, "0"), (b - 0.16, "-12", OUT), (b, "0", IN),
         (LOOP - 0.3, "0"), (LOOP - 0.29, "-12"), (LOOP, "-12"),
     ]  # fmt: skip
-    glow = [(0, 0), (a, 0), (a + 0.3, 0.55, OUT), (b, 0.55), (b + 0.3, 1, OUT), (LOOP - 1.1, 1), (LOOP - 0.3, 0), (LOOP, 0)]
+    glow = [
+        (0, 0),
+        (a, 0),
+        (a + 0.3, 0.55, OUT),
+        (b, 0.55),
+        (b + 0.3, 1, OUT),
+        (LOOP - 1.1, 1),
+        (LOOP - 0.3, 0),
+        (LOOP, 0),
+    ]
     return (
         f'<circle cx="{x}" cy="{y}" r="{size * 0.66:.0f}" fill="url(#sore)">{animate("opacity", glow)}</circle>'
         f'<g transform="translate({x} {y})"><g transform="scale(1.08)">{move("scale", big)}'
@@ -185,14 +193,12 @@ def hand():
     )
 
 
-def words(language, theme):
+def words(theme):
     """The promise on the left lights up as it happens; what is said appears on the right and is sent off."""
-    first, second, said = WORDS[language]
+    first, second, said = WORDS
     a, b = SLAPS
     size, y = 32, DESK + 60
     ends = letters(first + " ", size, 800, x=36, tracking=-0.015)[1]
-    if language == "zh":
-        ends = letters(first, size, 800, x=36, tracking=-0.015)[1]
     lit = [(0, 1), (a, 1), (a + 0.9, 1), (a + 1.2, 0.3), (b, 0.3), (b + 0.1, 1), (LOOP, 1)]
     also = [(0, 1), (a - 0.1, 1), (a, 0.3), (a + 0.9, 0.3), (a + 1.2, 1), (LOOP, 1)]
     out = [
@@ -208,12 +214,12 @@ def words(language, theme):
     return "".join(out)
 
 
-def draw(language, theme):
+def draw(theme):
     still = "@media (prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}}"
-    colours = THEMES[theme]
-    moving = f"{hand()}{burst()}<g>{title()}</g>{desk()}{words(language, colours)}"
+    colors = THEMES[theme]
+    moving = f"{hand()}{burst()}<g>{title()}</g>{desk()}{words(colors)}"
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" fill="{colours["ink"]}">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" fill="{colors["ink"]}">'
         f'<defs><radialGradient id="sore"><stop offset=".35" stop-color="{RED}" stop-opacity=".34"/>'
         f'<stop offset="1" stop-color="{RED}" stop-opacity="0"/></radialGradient>{picture_of_the_hand()}</defs>'
         f'<style>.still{{display:none}}{still}</style><g class="moving">{moving}</g>'
@@ -225,9 +231,7 @@ def without_motion(picture):
     return re.sub(r"<animate(Transform)? [^>]*/>", "", picture)
 
 
-for language in WORDS:
-    for theme in THEMES:
-        path = f"docs/hero-{language}-{theme}.svg"
-        with open(path, "w", encoding="utf-8") as file:
-            file.write(draw(language, theme))
-        print(path, f"{len(open(path).read()) // 1000} kB")
+for theme in THEMES:
+    path = f"docs/hero-{theme}.svg"
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(draw(theme))
