@@ -9,7 +9,7 @@ macOS version. For anything bigger than a fix, please open an issue first. The a
 
 ```bash
 brew install swiftlint ruff  # the tests need the whole of Xcode as well
-./check.sh --fix
+Scripts/check.sh --fix
 ```
 
 This lays out the files, checks the rules below and runs the tests. It has to end with `All checks passed`.
@@ -30,7 +30,8 @@ save raw motion, because that can give away what is typed.
 
 ## Where things are
 
-Folders that become part of the app start with a capital, as Swift packages do. The others are lowercase.
+`Sources` and `Tests` are where Swift looks for code, with a capital as Apple's tools write them. The other folders follow
+suit, except `docs`, a name that GitHub knows.
 
 | Folder | Holds |
 |---|---|
@@ -42,7 +43,8 @@ Folders that become part of the app start with a capital, as Swift packages do. 
 | `Sources/SwollenHand/Design` | Colors, glass, buttons, the hand |
 | `Tests/SwollenHandTests` | One file of tests for each part, and what they share in `Helpers` |
 | `Resources` | Icons, sounds, the Chinese text |
-| `design` | Scripts that draw the pictures, and what they start from |
+| `Artwork` | Scripts that draw the pictures, and what they start from |
+| `Scripts` | Build the app, check a change, publish both languages |
 | `docs` | The pictures of the README |
 
 ## Text
@@ -50,7 +52,7 @@ Folders that become part of the app start with a capital, as Swift packages do. 
 The code has the English text, `Resources/zh-Hans.lproj` the Chinese. A test fails if either is missing.
 
 `README.md` and `README.zh-CN.md` say the same, so change both. GitHub can show only one of them on the home page, which is
-why the branch `zh` exists: `./publish.sh` pushes `main` and makes `zh` from it. Never commit to `zh`.
+why the branch `zh` exists: `Scripts/publish.sh` pushes `main` and makes `zh` from it. Never commit to `zh`.
 
 ## Pictures
 
@@ -58,10 +60,10 @@ Run these from the top folder.
 
 | Command | Makes |
 |---|---|
-| `python3 design/make_assets.py` | The app icon, the menu bar icon and the hand in the windows |
-| `python3 design/make_hero.py` | The moving titles |
-| `python3 design/make_switch.py` | The language switch |
-| `python3 design/make_chart.py` | The chart of forces |
-| `python3 design/make_hospital.py` | The hospital cards |
+| `python3 Artwork/make_assets.py` | The app icon, the menu bar icon and the hand in the windows |
+| `python3 Artwork/make_hero.py` | The moving titles |
+| `python3 Artwork/make_switch.py` | The language switch |
+| `python3 Artwork/make_chart.py` | The chart of forces |
+| `python3 Artwork/make_hospital.py` | The hospital cards |
 
-The last four need the open fonts Inter and Noto Sans SC; `design/lettering.py` says where to put them.
+The last four need the open fonts Inter and Noto Sans SC; `Artwork/lettering.py` says where to put them.

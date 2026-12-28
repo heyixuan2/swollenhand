@@ -4,7 +4,7 @@
 #
 # zh is always one commit on top of main and is made anew every time. Never commit to it.
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 GIT_INDEX_FILE="$(mktemp -d)/index"
 export GIT_INDEX_FILE
 git read-tree main

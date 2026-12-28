@@ -1,12 +1,12 @@
 #!/bin/sh
-# Builds Swollen Hand.app next to this script, or in the folder given as $1. Needs Swift 6.2: Xcode 26, or only its
+# Builds Swollen Hand.app in the top folder, or in the one given as $1. Needs Swift 6.2: Xcode 26, or only its
 # Command Line Tools (xcode-select --install).
 #
 # Without SIGN_AS the app is signed only for this Mac, and macOS asks for Accessibility again after
 # every rebuild. With SIGN_AS="Apple Development: ..." the permission stays. Do not hand out a build
 # signed that way: the signature contains the name on the certificate.
 set -e
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 out="${1:-.}/Swollen Hand.app"
 new="$(mktemp -d)/Swollen Hand.app"
 mkdir -p "$new/Contents/MacOS"

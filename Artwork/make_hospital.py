@@ -1,6 +1,6 @@
-"""Draws the hospital cards of the README: README_FONTS=<folder> python3 design/make_hospital.py
+"""Draws the hospital cards of the README: README_FONTS=<folder> python3 Artwork/make_hospital.py
 
-They show names in our own type, because the hospitals do not lend out their logos. design/hospital has the hands: the
+They show names in our own type, because the hospitals do not lend out their logos. Artwork/Hands has the hands: the
 one of the app, treated by an image model.
 """
 
@@ -8,8 +8,9 @@ import base64
 import functools
 import io
 
-from lettering import letters, save, text
 from PIL import Image
+
+from lettering import letters, save, text
 
 # Three American and three Chinese hospitals: which hand they get, and the name in both languages.
 HOSPITALS = {
@@ -31,7 +32,7 @@ THEMES = {
 @functools.cache
 def treated_hand(kind):
     """A picture of the hand as text, and its size."""
-    hand = Image.open(f"design/hospital/{kind}.png")
+    hand = Image.open(f"Artwork/Hands/{kind}.png")
     file = io.BytesIO()
     hand.save(file, "WEBP", quality=86, method=6)
     return base64.b64encode(file.getvalue()).decode(), *hand.size

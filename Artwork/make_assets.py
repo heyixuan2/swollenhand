@@ -1,4 +1,4 @@
-"""Turns design/hand.png into everything the app shows: python3 design/make_assets.py
+"""Turns Artwork/hand.png into everything the app shows: python3 Artwork/make_assets.py
 
 Writes to Resources/: AppIcon.icns, Hand.png (cut out, for the windows), MenuHand.png and MenuHand@2x.png (one color,
 for the menu bar). Needs Pillow, numpy and scipy.
@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
-ART, OUT = Path("design/hand.png"), Path("Resources")
+ART, OUT = Path("Artwork/hand.png"), Path("Resources")
 
 
 def cut_out(art):

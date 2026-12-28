@@ -1,4 +1,4 @@
-"""Draws the language switch of the README: README_FONTS=<folder> python3 design/make_switch.py"""
+"""Draws the language switch of the README: README_FONTS=<folder> python3 Artwork/make_switch.py"""
 
 from lettering import save, text
 

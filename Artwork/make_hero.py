@@ -1,4 +1,4 @@
-"""Draws the moving title of the README: README_FONTS=<folder> python3 design/make_hero.py
+"""Draws the moving title of the README: README_FONTS=<folder> python3 Artwork/make_hero.py
 
 The title stands on a desk. A slap makes the letters jump and swell, and the desk line turns into a voice.
 Everything repeats after LOOP seconds. Without motion, the picture shows the moment after the slaps.
@@ -10,8 +10,9 @@ import math
 import random
 import re
 
-from lettering import letters, line
 from PIL import Image
+
+from lettering import letters, line
 
 LOOP, SLAPS = 9.0, (0.8, 5.2)
 WIDTH, HEIGHT, DESK = 1280, 462, 366

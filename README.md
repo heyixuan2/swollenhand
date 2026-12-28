@@ -22,7 +22,7 @@ Or use your own hands, while they still work:
 
 ```bash
 git clone https://github.com/heyixuan2/swollenhand && cd swollenhand
-./build.sh /Applications && open "/Applications/Swollen Hand.app"
+Scripts/build.sh /Applications && open "/Applications/Swollen Hand.app"
 ```
 
 It takes a MacBook Pro from late 2021 or a MacBook Air from 2022, or newer, macOS 15, and Apple's free Command Line Tools (`xcode-select --install`). Allow Accessibility when macOS asks: that is how it presses the shortcut for you.

@@ -1,5 +1,5 @@
 # Size limits, names and comments. Layout belongs to swift-format (.swift-format), so rules about it are off here.
-# check.sh treats a warning as an error.
+# Scripts/check.sh treats a warning as an error.
 included: [Sources, Tests, Package.swift]
 
 file_length: 400

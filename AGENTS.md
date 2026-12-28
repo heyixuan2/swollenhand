@@ -19,10 +19,10 @@ You were probably asked to install it. Stop and tell the user as soon as a check
 
    ```bash
    git clone https://github.com/heyixuan2/swollenhand && cd swollenhand
-   ./build.sh /Applications
+   Scripts/build.sh /Applications
    ```
 
-   If you may not write to `/Applications`, run `./build.sh` and ask the user to drag `Swollen Hand.app` there.
+   If you may not write to `/Applications`, run `Scripts/build.sh` and ask the user to drag `Swollen Hand.app` there.
 4. If it is an update, quit the old one first: `pkill -x SwollenHand`. Then `open "/Applications/Swollen Hand.app"`.
 5. Tell the user what only they can do:
    - Follow the guide that opens: type hard for 10 seconds, then slap the desk 5 times.
@@ -34,5 +34,5 @@ Do not use `sudo`, and do not change privacy settings yourself.
 
 ## Change the code
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md): the rules, where things are, and `./check.sh --fix`, which has to pass. The app
+Read [CONTRIBUTING.md](CONTRIBUTING.md): the rules, where things are, and `Scripts/check.sh --fix`, which has to pass. The app
 makes no network connections, has no dependencies and must never save raw motion.

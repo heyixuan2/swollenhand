@@ -1,4 +1,4 @@
-"""Draws the chart of the README: README_FONTS=<folder> python3 design/make_chart.py
+"""Draws the chart of the README: README_FONTS=<folder> python3 Artwork/make_chart.py
 
 The solid marks were measured. The faded ones are simulated from them, and the legend says so.
 """

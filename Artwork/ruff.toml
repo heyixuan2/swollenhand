@@ -1,4 +1,4 @@
-# The scripts in design/. The limits match the ones for Swift in .swiftlint.yml.
+# For the scripts in this folder. The limits match the ones for Swift in .swiftlint.yml.
 line-length = 120
 target-version = "py312"
 

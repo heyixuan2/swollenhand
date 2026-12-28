@@ -22,7 +22,7 @@
 
 ```bash
 git clone https://github.com/heyixuan2/swollenhand && cd swollenhand
-./build.sh /Applications && open "/Applications/Swollen Hand.app"
+Scripts/build.sh /Applications && open "/Applications/Swollen Hand.app"
 ```
 
 要一台 2021 年底以后的 MacBook Pro 或 2022 年以后的 MacBook Air，macOS 15，和苹果免费的命令行工具（`xcode-select --install`）。系统要「辅助功能」权限时，点允许，它才能替你按快捷键。
