@@ -12,8 +12,8 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 
 <table>
 <tr>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.webp"><img src="docs/panel-light.webp" width="100%" alt="菜单：拖动长条决定多重才算拍，显示今天拍了几下，选择打开哪个软件"></picture></td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.webp"><img src="docs/guide-light.webp" width="100%" alt="校准：用力打字直到键盘变红，再拍五下桌子"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-zh-dark.webp"><img src="docs/panel-zh-light.webp" width="100%" alt="菜单：拖动长条决定多重才算拍，显示今天拍了几下，选择打开哪个软件"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-zh-dark.webp"><img src="docs/guide-zh-light.webp" width="100%" alt="校准：用力打字直到键盘变红，再拍五下桌子"></picture></td>
 </tr>
 <tr>
 <td align="center"><b>只有一个菜单，没有设置迷宫</b><br>多重才算拍，拖一下红条就行</td>
@@ -21,7 +21,7 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 </tr>
 </table>
 
-<sub>画面是真实的 App，拍击是模拟的。</sub>
+<sub>画面是真实的 App，拍击是模拟的。界面有中文和英文，默认跟随系统，菜单里点一下就能切换。</sub>
 
 ## 每张桌子都不一样
 
@@ -149,6 +149,8 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 | 每个文件 | 400 行 |
 | 每个函数 | 50 行、5 个参数、复杂度 10 |
 | 警告 | 0 个，有警告就不通过 |
+
+代码里的文字写英文，中文放在 `Resources/zh-Hans.lproj`。两边缺了哪一句，测试都会报错。
 
 <details>
 <summary><b>图片和声音是怎么来的</b></summary>

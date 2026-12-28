@@ -12,8 +12,8 @@ Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and pre
 
 <table>
 <tr>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-dark.webp"><img src="docs/panel-light.webp" width="100%" alt="The panel: a bar to drag how hard a slap has to be, today's slaps, and what to open"></picture></td>
-<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.webp"><img src="docs/guide-light.webp" width="100%" alt="The guide: type hard until the keyboard is red, then slap the desk five times"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/panel-en-dark.webp"><img src="docs/panel-en-light.webp" width="100%" alt="The panel: a bar to drag how hard a slap has to be, today's slaps, and what to open"></picture></td>
+<td width="50%"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/guide-en-dark.webp"><img src="docs/guide-en-light.webp" width="100%" alt="The guide: type hard until the keyboard is red, then slap the desk five times"></picture></td>
 </tr>
 <tr>
 <td align="center"><b>One panel, no settings maze.</b><br>Drag the red bar to say how hard is hard enough.</td>
@@ -21,7 +21,7 @@ Your MacBook can feel the desk it sits on. Swollen Hand waits for a slap and pre
 </tr>
 </table>
 
-<sub>The real app, fed with made-up slaps. Its own text is in Chinese for now.</sub>
+<sub>The real app, fed with made-up slaps. It speaks English and Chinese: it follows your Mac, and one button in the panel switches.</sub>
 
 ## Every desk is different
 
@@ -148,6 +148,8 @@ That lays out the files, checks everything below and runs the tests. It needs Sw
 | File | 400 lines |
 | Function | 50 lines, 5 parameters, complexity 10 |
 | Warnings | None: a warning fails the check |
+
+Text is written in English in the code, and `Resources/zh-Hans.lproj` holds the Chinese. A test fails if either is missing.
 
 <details>
 <summary><b>Where the pictures and sounds come from</b></summary>
