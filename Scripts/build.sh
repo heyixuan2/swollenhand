@@ -11,7 +11,9 @@ stop() {
     echo "$1" >&2
     exit 1
 }
-[ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ] || stop "Swollen Hand needs a Mac with an Apple chip. This one has an Intel chip."
+# A terminal that runs under Rosetta says x86_64 on an Apple chip, too. Coding agents may not be allowed to ask sysctl.
+[ "$(uname -m)" = arm64 ] || [ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" = 1 ] ||
+    stop "Swollen Hand needs a Mac with an Apple chip. This one has an Intel chip."
 sdk=$(xcrun --sdk macosx --show-sdk-version) ||
     stop "Apple's Command Line Tools are missing or not ready. Run this, finish what it opens, and try again: xcode-select --install"
 [ "${sdk%%.*}" -ge 26 ] ||
