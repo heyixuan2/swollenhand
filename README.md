@@ -165,6 +165,10 @@ The last two need two open fonts, Inter and Noto Sans SC; `design/lettering.py` 
 
 </details>
 
+## License
+
+[MIT](LICENSE). Use it, change it, sell it; just keep the copyright notice.
+
 [mayo-bruise]: https://www.mayoclinic.org/first-aid/first-aid-bruise/basics/art-20056663
 [mayo-broken]: https://www.mayoclinic.org/diseases-conditions/broken-hand/symptoms-causes/syc-20450240
 [nhs]: https://www.nhs.uk/symptoms/hand-pain/pain-in-the-back-of-the-hand/

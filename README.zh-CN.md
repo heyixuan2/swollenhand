@@ -166,6 +166,10 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 
 </details>
 
+## 许可证
+
+[MIT](LICENSE)。随便用、随便改、拿去卖都行，保留版权声明就可以。
+
 [mayo-bruise]: https://www.mayoclinic.org/zh-hans/first-aid/first-aid-bruise/basics/art-20056663
 [mayo-broken]: https://www.mayoclinic.org/zh-hans/diseases-conditions/broken-hand/symptoms-causes/syc-20450240
 [auh]: https://www.auh.org.tw/NewsInfo/HealthEducationInfo?docid=1452
