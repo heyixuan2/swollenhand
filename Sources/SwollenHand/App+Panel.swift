@@ -30,9 +30,13 @@ extension SwollenHandApp {
             self?.hidePanel(next: true)
             self?.calibrate(name: name)
         }
-        model.onAskPermission = {
+        model.onAskPermission = { [weak self] in
+            self?.askForPermission()  // puts the app in the list, if it is not there
+            self?.model.askedPermission = true
             let page = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
-            if let url = URL(string: page) { NSWorkspace.shared.open(url) }
+            let config = NSWorkspace.OpenConfiguration()
+            config.activates = true
+            if let url = URL(string: page) { NSWorkspace.shared.open(url, configuration: config) }
         }
         model.onChooseSound = { [weak self] in self?.chooseSound(for: $0) }
         model.onQuit = { NSApp.terminate(nil) }

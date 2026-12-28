@@ -12,6 +12,8 @@ final class PanelModel: ObservableObject {
     @Published private(set) var stats: Stats
     @Published var paused = false
     @Published var trusted = true
+    /// Went to allow it and came back without: macOS may hold on to an older copy of the app.
+    @Published var askedPermission = false
     @Published var language = Language.current { didSet { Language.choose(language, defaults) } }
     @Published private(set) var lastTry: Double?
     @Published private(set) var tries = 0
@@ -35,6 +37,11 @@ final class PanelModel: ObservableObject {
         if !trusted { return .noPermission }
         if paused { return .paused }
         return lastTry.map(Status.tried) ?? .waiting
+    }
+
+    var permissionHint: String? {
+        guard askedPermission, !trusted else { return nil }
+        return say("Already in the list? Remove it there with −, then click here again.")
     }
 
     var place: Place { places.active }

@@ -20,6 +20,7 @@
 "A slap is at least" = "多重才算拍";
 "Harder" = "用力拍";
 "No access" = "还没有权限";
+"Already in the list? Remove it there with −, then click here again." = "列表里已经有了？先在那里用「−」删掉，再点一次这里。";
 "Click to allow" = "点这里去允许";
 "Paused" = "已暂停";
 "Click to listen" = "点一下继续";

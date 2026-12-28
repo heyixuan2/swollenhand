@@ -16,7 +16,7 @@ struct PanelView: View {
                 StatusTile(model: model)
                 TodayTile(stats: model.stats)
             }
-            if let problem = presser.problem {
+            if let problem = model.permissionHint ?? presser.problem {
                 Text(problem).font(.system(size: 12)).foregroundStyle(Color.warning)
                     .fixedSize(horizontal: false, vertical: true)
             }

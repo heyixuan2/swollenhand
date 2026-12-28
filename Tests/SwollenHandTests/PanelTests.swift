@@ -8,6 +8,18 @@ import Testing
     private let wood = Place(name: "wood", typing: 0.1, slaps: [0.6, 0.7, 0.8], line: 0.5)
     private let stone = Place(name: "stone", typing: 0.05, slaps: [0.3], line: 0.2)
 
+    @Test func tellsHowToGetRidOfAnOldEntryOnlyWhenAskingDidNotHelp() throws {
+        try withScratchDefaults { defaults in
+            let model = PanelModel(defaults)
+            model.trusted = false
+            #expect(model.permissionHint == nil)
+            model.askedPermission = true
+            #expect(model.permissionHint != nil)
+            model.trusted = true
+            #expect(model.permissionHint == nil)
+        }
+    }
+
     @Test func theDraggedForceBelongsToThePlaceAndIsKept() throws {
         try withScratchDefaults { defaults in
             let model = PanelModel(defaults)
