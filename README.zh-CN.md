@@ -3,7 +3,7 @@
 <p align="center">
   <a href="#怎么用">怎么用</a> &nbsp;·&nbsp;
   <a href="#你的-mac-感觉得到吗">你的 Mac 感觉得到吗</a> &nbsp;·&nbsp;
-  <a href="#四种吓同事的方法">音效</a> &nbsp;·&nbsp;
+  <a href="#你拍得重它回得轻">音效</a> &nbsp;·&nbsp;
   <a href="#手肿了">手还好吗</a> &nbsp;·&nbsp;
   <a href="README.md">English</a>
 </p>
@@ -41,13 +41,15 @@ MacBook 能感觉到它底下的桌子。Swollen Hand 等你拍一下，就替�
 | **Skydive** | ⌃空格 | 还没有 |
 | **其他软件** | 自己录一个 | |
 
-## 四种吓同事的方法
+## 你拍得重，它回得轻
 
-| [<img src="docs/sound-scifi.svg" width="190" alt="科幻启动的波形">](Resources/Sounds/scifi.wav) | [<img src="docs/sound-duck.svg" width="190" alt="橡皮鸭的波形">](Resources/Sounds/duck.wav) | [<img src="docs/sound-gong.svg" width="190" alt="大锣的波形">](Resources/Sounds/gong.wav) | [<img src="docs/sound-cat.svg" width="190" alt="猫惨叫的波形">](Resources/Sounds/cat.wav) |
-|:---:|:---:|:---:|:---:|
-| **科幻启动**<br>现在你是舰长 | **橡皮鸭**<br>有声版小黄鸭调试法 | **大锣**<br>散会 | **猫惨叫**<br>它本来在睡觉 |
+软毡敲在木头上，一拍就响，后面跟着一层慢慢散开的回声。**往上是开始说，往下是说完了**，不用看屏幕。
 
-点一下可以下载。也可以用自己的声音，或者关掉。
+| <img src="docs/sound-touch.svg" width="150" alt="「轻点」的波形：开始音和结束音"> | <img src="docs/sound-open.svg" width="150" alt="「开阔」的波形：开始音和结束音"> | <img src="docs/sound-night.svg" width="150" alt="「夜色」的波形：开始音和结束音"> | <img src="docs/sound-quick.svg" width="150" alt="「快两声」的波形：开始音和结束音"> | <img src="docs/sound-far.svg" width="150" alt="「远方」的波形：开始音和结束音"> |
+|:---:|:---:|:---:|:---:|:---:|
+| **轻点**<br>一碰就走<br>[开始](Resources/Sounds/touch-start.wav) · [结束](Resources/Sounds/touch-end.wav) | **开阔**<br>留一口气<br>[开始](Resources/Sounds/open-start.wav) · [结束](Resources/Sounds/open-end.wav) | **夜色**<br>有点忧伤<br>[开始](Resources/Sounds/night-start.wav) · [结束](Resources/Sounds/night-end.wav) | **快两声**<br>干净利落<br>[开始](Resources/Sounds/quick-start.wav) · [结束](Resources/Sounds/quick-end.wav) | **远方**<br>几乎全是回声<br>[开始](Resources/Sounds/far-start.wav) · [结束](Resources/Sounds/far-end.wav) |
+
+也可以用自己的声音：开始和结束各选一个文件，或者全部关掉。
 
 它还会算卡路里：大约拍 285 下，抵一颗花生。
 
@@ -96,7 +98,7 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 
 ## 隐私
 
-桌子的震动能推测出你打了什么字，所以原始震动从不保存。它只记你的设置、每天拍了几下、多少卡路里；如果你选了自己的音效，还会存一份那个文件。它不联网。
+桌子的震动能推测出你打了什么字，所以原始震动从不保存。它只记你的设置、每天拍了几下、多少卡路里；如果你选了自己的音效，还会存一份那些文件。为了分清是开始还是结束，它会问系统那个 App 是不是正在录音，自己从不打开麦克风。它不联网。
 
 ## 手肿了？
 
@@ -153,12 +155,11 @@ M1 Pro 和 M1 Max 建议用 macOS 27：有项目反馈，更早的系统在这�
 代码里的文字写英文，中文放在 `Resources/zh-Hans.lproj`。两边缺了哪一句，测试都会报错。
 
 <details>
-<summary><b>图片和声音是怎么来的</b></summary>
+<summary><b>图片是怎么来的</b></summary>
 
 | 命令 | 生成什么 |
 |---|---|
 | `python3 design/make_assets.py design/hand.png` | 用一张原图生成 App 图标、菜单栏图标和窗口里的图 |
-| `python3 design/make_sounds.py` | 四种音效 |
 | `python3 design/make_hero.py` | 这一页会动的标题 |
 | `python3 design/make_pictures.py` | 力度图、音效波形和手环 |
 

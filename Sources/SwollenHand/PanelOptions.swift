@@ -47,17 +47,18 @@ struct PanelOptions: View {
     }
 
     private var soundName: String {
-        sounds.choice == .custom ? sounds.fileName ?? sounds.choice.name : sounds.choice.name
+        sounds.choice == .custom ? sounds.ownName ?? sounds.choice.name : sounds.choice.name
     }
 
     @ViewBuilder private var soundChoices: some View {
         choice(say("Sound"), Binding(get: { sounds.choice }, set: { sounds.choose($0) })) {
             ForEach(SlapSound.builtIn) { Text($0.name).tag($0) }
-            if let file = sounds.fileName { Text(file).tag(SlapSound.custom) }
+            if let own = sounds.ownName { Text(own).tag(SlapSound.custom) }
             Text(SlapSound.off.name).tag(SlapSound.off)
         }
         Divider()
-        Button(say("Choose a sound file…")) { model.onChooseSound() }
+        Button(say("Your own start sound…")) { model.onChooseSound(.start) }
+        Button(say("Your own end sound…")) { model.onChooseSound(.end) }
     }
 
     @ViewBuilder private var places: some View {

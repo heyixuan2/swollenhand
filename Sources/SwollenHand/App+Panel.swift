@@ -34,7 +34,7 @@ extension SwollenHandApp {
             let page = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
             if let url = URL(string: page) { NSWorkspace.shared.open(url) }
         }
-        model.onChooseSound = { [weak self] in self?.chooseSound() }
+        model.onChooseSound = { [weak self] in self?.chooseSound(for: $0) }
         model.onQuit = { NSApp.terminate(nil) }
     }
 
@@ -136,13 +136,13 @@ extension SwollenHandApp {
         panel.setFrame(NSRect(x: x, y: y, width: size.width, height: size.height), display: true)
     }
 
-    private func chooseSound() {
+    private func chooseSound(for moment: SlapSounds.Moment) {
         hidePanel(next: true)
         NSApp.activate(ignoringOtherApps: true)
         let files = NSOpenPanel()
         files.allowedContentTypes = [.audio]
         files.begin { [weak self] answer in
-            if answer == .OK, let file = files.url { self?.sounds.use(file) }
+            if answer == .OK, let file = files.url { self?.sounds.use(file, for: moment) }
             self?.showPanel()
         }
     }

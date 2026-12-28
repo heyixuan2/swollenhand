@@ -41,28 +41,34 @@ def text(words, size, weight, x, y, colour, anchor="start"):
     return f'<path d="{line(words, size, weight, x, y, anchor)}" fill="{colour}"/>'
 
 
-def sound(name, bars=46, width=300, height=96):
-    """The loudness of the sound as bars, with the red running through them as long as it lasts."""
-    with wave.open(f"Resources/Sounds/{name}.wav") as file:
-        rate, samples = file.getframerate(), array.array("h", file.readframes(file.getnframes()))
-    size = len(samples) / bars
+def loudness(file, bars):
+    with wave.open(f"Resources/Sounds/{file}.wav") as sound:
+        samples = array.array("h", sound.readframes(sound.getnframes()))
+        size, lasts = len(samples) / bars, sound.getnframes() / sound.getframerate()
     parts = [samples[int(i * size) : int((i + 1) * size)] for i in range(bars)]
-    loud = [math.sqrt(sum(v * v for v in part) / len(part)) for part in parts]
-    top, step = max(loud), width / bars
-    drawn = "".join(
-        f'<rect x="{i * step + 1:.1f}" y="{(height - h) / 2:.1f}" width="{step - 2.4:.1f}" height="{h:.1f}" rx="2"/>'
-        for i, v in enumerate(loud)
-        for h in [max((v / top) ** 0.7 * (height - 6), 4)]
-    )
-    lasts, loop = len(samples) / rate, 3.2
-    times = f"0;{lasts / loop:.3f};{(lasts + 0.7) / loop:.3f};{(lasts + 1.1) / loop:.3f};1"
-    save(
-        f"sound-{name}", width, height,
-        f'<defs><clipPath id="played"><rect width="{width}" height="{height}">'
-        f'<animate attributeName="width" dur="{loop}s" repeatCount="indefinite" values="0;{width};{width};0;0" '
-        f'keyTimes="{times}"/></rect></clipPath></defs>'
-        f'<g fill="#8b9099" opacity=".55">{drawn}</g><g fill="{RED}" clip-path="url(#played)">{drawn}</g>',
-    )  # fmt: skip
+    return [math.sqrt(sum(v * v for v in part) / len(part)) for part in parts], lasts
+
+
+def sound(name, bars=26, width=300, height=96, loop=4.2):
+    """The start on the left and the end on the right, as bars. The red runs through each as long as it lasts."""
+    half, out = (width - 24) / 2, []
+    for left, moment, begins in ((0, "start", 0.2), (half + 24, "end", 2.1)):
+        loud, lasts = loudness(f"{name}-{moment}", bars)
+        step, top = half / bars, max(loud)
+        drawn = "".join(
+            f'<rect x="{left + i * step + 0.8:.1f}" y="{(height - h) / 2:.1f}" width="{step - 1.8:.1f}" '
+            f'height="{h:.1f}" rx="1.6"/>'
+            for i, v in enumerate(loud)
+            for h in [max((v / top) ** 0.7 * (height - 6), 3)]
+        )
+        times = ";".join(f"{at / loop:.3f}" for at in (begins, begins + lasts, begins + lasts + 0.4, begins + lasts + 0.7))
+        out.append(
+            f'<clipPath id="{moment}"><rect x="{left:.1f}" width="0" height="{height}"><animate attributeName="width" '
+            f'dur="{loop}s" repeatCount="indefinite" values="0;0;{half:.1f};{half:.1f};0;0" keyTimes="0;{times};1"/>'
+            f'</rect></clipPath><g fill="#8b9099" opacity=".55">{drawn}</g>'
+            f'<g fill="{RED}" clip-path="url(#{moment})">{drawn}</g>'
+        )
+    save(f"sound-{name}", width, height, "".join(out))
 
 
 def chart(language, theme):
@@ -135,7 +141,7 @@ def wristband(language):
     save(f"wristband-{language}", 1280, 150, "".join(out))
 
 
-for each in ("scifi", "duck", "gong", "cat"):
+for each in ("touch", "open", "night", "quick", "far"):
     sound(each)
 for language in CHART_WORDS:
     wristband(language)

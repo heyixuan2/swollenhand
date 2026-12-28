@@ -7,10 +7,11 @@
 "Space" = "空格";
 
 /* Sounds */
-"Reactor" = "科幻启动";
-"Rubber duck" = "橡皮鸭";
-"Gong" = "大锣";
-"Upset cat" = "猫惨叫";
+"Light touch" = "轻点";
+"Open air" = "开阔";
+"Night" = "夜色";
+"Quick two" = "快两声";
+"Far away" = "远方";
 "Off" = "关闭";
 "That file cannot be played. Try another one." = "这个文件放不出来，换一个试试";
 "That file could not be saved." = "没能保存这个文件";
@@ -41,7 +42,8 @@
 "Switch to" = "先切到";
 "No app, just press" = "不切换，直接按";
 "Sound" = "音效";
-"Choose a sound file…" = "选一个声音文件…";
+"Your own start sound…" = "用自己的开始音…";
+"Your own end sound…" = "用自己的结束音…";
 "Place" = "地方";
 "Calibrate a new place…" = "校准新地方…";
 "Recalibrate" = "重新校准";

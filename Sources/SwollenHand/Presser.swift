@@ -10,7 +10,8 @@ final class Presser: ObservableObject {
     init(sounds: SlapSounds) { self.sounds = sounds }
 
     func carryOut(_ chosen: Action, force g: Double) {
-        let action = chosen.resolved(frontApp: NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
+        let front = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        let action = chosen.resolved(frontApp: front)
         felt = force(g)
         guard let shortcut = action.shortcut else { return refuse(say("Felt %@, but no shortcut is set.", felt)) }
         guard AXIsProcessTrusted() else {
@@ -19,37 +20,45 @@ final class Presser: ObservableObject {
         if let owner = action.owner, NSRunningApplication.runningApplications(withBundleIdentifier: owner).isEmpty {
             return refuse(say("Felt %@, but %@ is not running.", felt, action.name))
         }
+        // The same shortcut starts and stops, so what it will do now depends on whether the app is recording.
+        let ends = (action.listener ?? front).map { Microphone.isUsed(by: $0) } == true
         guard let app = action.app else {
-            sounds.play()
+            if !ends { sounds.play(.start) }
             for e in shortcut.events { e.post(tap: .cghidEventTap) }
-            problem = nil
+            pressed(ends)
             return
         }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: app) else {
             return refuse(say("Felt %@, but that app is not installed.", felt))
         }
-        sounds.play()
+        if !ends { sounds.play(.start) }
         let config = NSWorkspace.OpenConfiguration()
         config.activates = true
         NSWorkspace.shared.openApplication(at: url, configuration: config) { _, _ in
-            DispatchQueue.main.async { self.press(shortcut, for: action, triesLeft: 30) }
+            DispatchQueue.main.async { self.press(shortcut, for: action, ends: ends, triesLeft: 30) }
         }
     }
 
     /// Presses the shortcut only once the right app is really in front, so it can never land elsewhere.
-    private func press(_ shortcut: Shortcut, for action: Action, triesLeft: Int) {
+    private func press(_ shortcut: Shortcut, for action: Action, ends: Bool, triesLeft: Int) {
         if let app = NSWorkspace.shared.frontmostApplication, app.bundleIdentifier == action.app,
             app.isFinishedLaunching
         {
             for e in shortcut.events { e.postToPid(app.processIdentifier) }
-            problem = nil
+            pressed(ends)
         } else if triesLeft == 0 {
             refuse(say("Felt %@, but the app did not come to the front, so nothing was pressed.", felt))
         } else {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                self.press(shortcut, for: action, triesLeft: triesLeft - 1)
+                self.press(shortcut, for: action, ends: ends, triesLeft: triesLeft - 1)
             }
         }
+    }
+
+    /// The ending is heard only now, or the last words would have it in them.
+    private func pressed(_ ends: Bool) {
+        problem = nil
+        if ends { sounds.play(.end) }
     }
 
     private func refuse(_ why: String) {

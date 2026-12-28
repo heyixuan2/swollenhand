@@ -7,16 +7,24 @@ import Testing
     private static let resources = URL(filePath: #filePath).deletingLastPathComponent()
         .appending(path: "../../Resources/Sounds").standardizedFileURL
 
-    @Test(arguments: SlapSound.builtIn) func everyBuiltInSoundIsThereAndShort(sound: SlapSound) throws {
-        let file = Self.resources.appending(path: "\(sound.rawValue).wav")
+    @Test(arguments: SlapSound.builtIn, SlapSounds.Moment.allCases)
+    func everyBuiltInSoundIsThereAndShort(sound: SlapSound, moment: SlapSounds.Moment) throws {
+        let file = Self.resources.appending(path: "\(sound.rawValue)-\(moment.rawValue).wav")
         let length = try #require(NSSound(contentsOf: file, byReference: true)).duration
-        #expect(length > 0.2 && length < 1.2)
+        #expect(length > 0.5 && length < 1.3)
+    }
+
+    @Test func aSoundThatIsGoneFallsBackToTheFirst() throws {
+        try withScratchDefaults { defaults in
+            defaults.set("gong", forKey: "sound")
+            #expect(SlapSounds(defaults).choice == .touch)
+        }
     }
 
     @Test func theChoiceSurvivesARestart() throws {
         try withScratchDefaults { defaults in
             let sounds = SlapSounds(defaults)
-            #expect(sounds.choice == .scifi)
+            #expect(sounds.choice == .touch)
             sounds.choose(.off)
             #expect(!sounds.isPlaying)
             #expect(SlapSounds(defaults).choice == .off)
@@ -28,16 +36,20 @@ import Testing
         defer { try? FileManager.default.removeItem(at: folder) }
         try withScratchDefaults { defaults in
             let sounds = SlapSounds(defaults, folder: folder)
-            sounds.use(URL(filePath: #filePath))
-            #expect(sounds.choice == .scifi && !sounds.problem.isEmpty)
+            sounds.use(URL(filePath: #filePath), for: .start)
+            #expect(sounds.choice == .touch && !sounds.problem.isEmpty)
 
             let silence = folder.appending(path: "mine.wav")
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try Self.silentWav.write(to: silence)
-            sounds.use(silence)
+            sounds.use(silence, for: .start)
             #expect(sounds.choice == .custom && sounds.problem.isEmpty && sounds.isPlaying)
-            #expect(SlapSounds(defaults, folder: folder).fileName == "mine.wav")
+            #expect(SlapSounds(defaults, folder: folder).ownName == "mine.wav")
             #expect(try Data(contentsOf: folder.appending(path: "sound.wav")) == Self.silentWav)
+
+            sounds.use(silence, for: .end)
+            #expect(SlapSounds(defaults, folder: folder).ownName == "mine.wav / mine.wav")
+            #expect(try Data(contentsOf: folder.appending(path: "sound-end.wav")) == Self.silentWav)
         }
     }
 

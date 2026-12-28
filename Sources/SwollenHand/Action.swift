@@ -69,6 +69,9 @@ struct Action: Codable, Equatable, Identifiable {
         return [Self.chatGPT, Self.claude, Self.antigravity].first { $0.app == frontApp } ?? .chatGPT
     }
 
+    /// The app that listens. For Skydive that is not the helper which waits for the shortcut.
+    var listener: String? { id == Self.skydive.id ? "com.openai.sky.dive" : app ?? owner }
+
     var label: String { shortcut.map { say("%@ (%@)", name, $0.label) } ?? name }
 
     static func load(_ d: UserDefaults = .standard) -> Action {

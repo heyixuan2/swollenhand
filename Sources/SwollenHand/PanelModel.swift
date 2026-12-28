@@ -21,7 +21,7 @@ final class PanelModel: ObservableObject {
     /// Opens the guide, with a name for the place filled in.
     var onCalibrate: (String) -> Void = { _ in }
     var onAskPermission: () -> Void = {}
-    var onChooseSound: () -> Void = {}
+    var onChooseSound: (SlapSounds.Moment) -> Void = { _ in }
     var onQuit: () -> Void = {}
     private let defaults: UserDefaults
 

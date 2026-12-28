@@ -3,7 +3,7 @@
 <p align="center">
   <a href="#run-it">Run it</a> &nbsp;·&nbsp;
   <a href="#can-your-mac-feel-it">Can your Mac feel it?</a> &nbsp;·&nbsp;
-  <a href="#four-ways-to-scare-your-colleagues">Sounds</a> &nbsp;·&nbsp;
+  <a href="#you-slap-it-whispers">Sounds</a> &nbsp;·&nbsp;
   <a href="#swollen-hand">Is your hand OK?</a> &nbsp;·&nbsp;
   <a href="README.zh-CN.md">中文</a>
 </p>
@@ -41,13 +41,15 @@ Put a cup down on a sofa and the Mac shakes harder than when you slap a stone ta
 | **Skydive** | ⌃Space | Not yet |
 | **Anything else** | Record your own | |
 
-## Four ways to scare your colleagues
+## You slap, it whispers
 
-| [<img src="docs/sound-scifi.svg" width="190" alt="Waveform of the reactor sound">](Resources/Sounds/scifi.wav) | [<img src="docs/sound-duck.svg" width="190" alt="Waveform of the duck sound">](Resources/Sounds/duck.wav) | [<img src="docs/sound-gong.svg" width="190" alt="Waveform of the gong sound">](Resources/Sounds/gong.wav) | [<img src="docs/sound-cat.svg" width="190" alt="Waveform of the cat sound">](Resources/Sounds/cat.wav) |
-|:---:|:---:|:---:|:---:|
-| **Reactor**<br>You are the captain now | **Rubber duck**<br>Debugging, but out loud | **Gong**<br>The meeting is over | **Upset cat**<br>It was asleep |
+Soft felt on wood, there the moment you slap, and an echo that opens behind it. **Up means talk, down means done,** so you never have to look.
 
-Click one to get the file. You can also use a sound of your own, or none.
+| <img src="docs/sound-touch.svg" width="150" alt="Waveforms of Light touch: the start and the end"> | <img src="docs/sound-open.svg" width="150" alt="Waveforms of Open air: the start and the end"> | <img src="docs/sound-night.svg" width="150" alt="Waveforms of Night: the start and the end"> | <img src="docs/sound-quick.svg" width="150" alt="Waveforms of Quick two: the start and the end"> | <img src="docs/sound-far.svg" width="150" alt="Waveforms of Far away: the start and the end"> |
+|:---:|:---:|:---:|:---:|:---:|
+| **Light touch**<br>Here and gone<br>[start](Resources/Sounds/touch-start.wav) · [end](Resources/Sounds/touch-end.wav) | **Open air**<br>Room to breathe<br>[start](Resources/Sounds/open-start.wav) · [end](Resources/Sounds/open-end.wav) | **Night**<br>A little wistful<br>[start](Resources/Sounds/night-start.wav) · [end](Resources/Sounds/night-end.wav) | **Quick two**<br>Crisp, then quiet<br>[start](Resources/Sounds/quick-start.wav) · [end](Resources/Sounds/quick-end.wav) | **Far away**<br>Mostly echo<br>[start](Resources/Sounds/far-start.wav) · [end](Resources/Sounds/far-end.wav) |
+
+Or bring your own: one file for the start, one for the end, or silence.
 
 It counts calories, too. About 285 slaps burn off one peanut.
 
@@ -96,7 +98,7 @@ Reports: [spank](https://github.com/taigrr/spank), [apple-silicon-accelerometer]
 
 ## Privacy
 
-Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, a copy of your own sound file if you choose one, and nothing else. It makes no network connections.
+Desk vibrations can give away what you type, so raw motion is never saved. The app keeps your settings, the slap and calorie count for each day, copies of your own sound files if you choose any, and nothing else. To tell a start from an end, it asks macOS whether the app is recording; it never opens the microphone itself. It makes no network connections.
 
 ## Swollen hand?
 
@@ -152,12 +154,11 @@ That lays out the files, checks everything below and runs the tests. It needs Sw
 Text is written in English in the code, and `Resources/zh-Hans.lproj` holds the Chinese. A test fails if either is missing.
 
 <details>
-<summary><b>Where the pictures and sounds come from</b></summary>
+<summary><b>Where the pictures come from</b></summary>
 
 | Command | Makes |
 |---|---|
 | `python3 design/make_assets.py design/hand.png` | The app icon, the menu bar icon and the mark in the windows, from one picture |
-| `python3 design/make_sounds.py` | The four sounds |
 | `python3 design/make_hero.py` | The moving title of this page |
 | `python3 design/make_pictures.py` | The chart, the sound pictures and the wristband |
 

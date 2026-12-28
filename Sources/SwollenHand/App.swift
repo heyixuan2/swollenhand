@@ -88,11 +88,11 @@ final class SwollenHandApp: NSObject, NSApplicationDelegate {
         if onlyTrying(windowOpen: guide, inFront: NSApp.isActive, calibrating: calibration.step != .confirm) {
             return calibration.feed(a, at: time)
         }
-        guard let force = meter.feed(a, at: time).slap, time >= busyUntil, !sounds.isPlaying,
+        guard let force = meter.feed(a, at: time).slap, time >= busyUntil, !sounds.isLoud,
             !isOwnInput(secondsSinceInput: secondsSinceInput())
         else { return }
         if panel != nil {
-            if force >= model.line { sounds.play() }
+            if force >= model.line { sounds.play(.start) }
             return model.tried(force)
         }
         guard !model.paused else { return }
