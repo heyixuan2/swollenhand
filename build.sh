@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds Swollen Hand.app next to this script, or in the folder given as $1.
+# Builds Swollen Hand.app next to this script, or in the folder given as $1. Needs Swift 6.2: Xcode 26, or only its
+# Command Line Tools (xcode-select --install).
 #
 # Without SIGN_AS the app is signed only for this Mac, and macOS asks for Accessibility again after
 # every rebuild. With SIGN_AS="Apple Development: ..." the permission stays. Do not hand out a build
@@ -26,9 +27,10 @@ cat > "$new/Contents/Info.plist" <<P
 <key>LSUIElement</key><true/>
 </dict></plist>
 P
-swift test --quiet
-swift build -c release --product SwollenHand
-cp "$(swift build -c release --show-bin-path)/SwollenHand" "$new/Contents/MacOS/SwollenHand"
+# Calls the compiler itself, with what Package.swift says: the package manager does not run in the sandbox of a coding
+# agent. For the same reason the module cache is in this folder.
+find Sources -name "*.swift" -exec swiftc -O -swift-version 5 -target arm64-apple-macos15.0 \
+    -module-name SwollenHand -module-cache-path .build/modules -o "$new/Contents/MacOS/SwollenHand" {} +
 codesign --force --sign "${SIGN_AS:--}" "$new"
 rm -rf "$out"
 mv "$new" "$out"

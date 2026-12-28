@@ -8,7 +8,7 @@ macOS version. For anything bigger than a fix, please open an issue first. The a
 ## Check your change
 
 ```bash
-brew install swiftlint ruff
+brew install swiftlint ruff  # the tests need the whole of Xcode as well
 ./check.sh --fix
 ```
 
@@ -46,7 +46,8 @@ Folders that become part of the app start with a capital, as Swift packages do. 
 
 ## Text
 
-The code has the English text, `Resources/zh-Hans.lproj` the Chinese. A test fails if either is missing.
+The code has the English text, `Resources/zh-Hans.lproj` the Chinese. A test fails if either is missing. The README has both
+as well, one after the other.
 
 ## Pictures
 
@@ -55,8 +56,9 @@ Run these from the top folder.
 | Command | Makes |
 |---|---|
 | `python3 design/make_assets.py design/hand.png` | The app icon, the menu bar icon and the hand in the windows |
-| `python3 design/make_hero.py` | The moving title |
+| `python3 design/make_hero.py` | The moving titles |
+| `python3 design/make_switch.py` | The language switch |
 | `python3 design/make_chart.py` | The chart of forces |
 | `python3 design/make_hospital.py` | The hospital cards, the bill and the sick note |
 
-The last three need the open fonts Inter and Noto Sans SC; `design/lettering.py` says where to put them.
+The last four need the open fonts Inter and Noto Sans SC; `design/lettering.py` says where to put them.

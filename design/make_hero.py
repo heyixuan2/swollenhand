@@ -19,7 +19,10 @@ HAND = (1048, 196, 292)  # middle and size
 RAISED = 1.3  # how much bigger the hand is before it comes down; it has to stay inside the picture
 RED = "#e23122"
 THEMES = {"light": {"ink": "#17181a", "soft": "#6a6d73"}, "dark": {"ink": "#f4f5f6", "soft": "#9a9ea6"}}
-WORDS = ("Slap your desk.", "Talk to your AI.", "Fix the login bug. No, the other one.")
+WORDS = {
+    "en": ("Slap your desk. ", "Talk to your AI.", "Fix the login bug. No, the other one."),
+    "zh": ("拍一下桌子，", "开始跟 AI 说话。", "修一下登录的 bug。不对，另一个。"),
+}
 OUT, IN, BOTH, EVEN = ".2 .7 .4 1", ".6 0 .9 .5", ".4 0 .4 1", "0 0 1 1"
 
 
@@ -193,12 +196,12 @@ def hand():
     )
 
 
-def words(theme):
+def words(language, theme):
     """The promise on the left lights up as it happens; what is said appears on the right and is sent off."""
-    first, second, said = WORDS
+    first, second, said = WORDS[language]
     a, b = SLAPS
     size, y = 32, DESK + 60
-    ends = letters(first + " ", size, 800, x=36, tracking=-0.015)[1]
+    ends = letters(first, size, 800, x=36, tracking=-0.015)[1]
     lit = [(0, 1), (a, 1), (a + 0.9, 1), (a + 1.2, 0.3), (b, 0.3), (b + 0.1, 1), (LOOP, 1)]
     also = [(0, 1), (a - 0.1, 1), (a, 0.3), (a + 0.9, 0.3), (a + 1.2, 1), (LOOP, 1)]
     out = [
@@ -214,10 +217,10 @@ def words(theme):
     return "".join(out)
 
 
-def draw(theme):
+def draw(language, theme):
     still = "@media (prefers-reduced-motion:reduce){.moving{display:none}.still{display:inline}}"
     colors = THEMES[theme]
-    moving = f"{hand()}{burst()}<g>{title()}</g>{desk()}{words(colors)}"
+    moving = f"{hand()}{burst()}<g>{title()}</g>{desk()}{words(language, colors)}"
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" fill="{colors["ink"]}">'
         f'<defs><radialGradient id="sore"><stop offset=".35" stop-color="{RED}" stop-opacity=".34"/>'
@@ -231,7 +234,7 @@ def without_motion(picture):
     return re.sub(r"<animate(Transform)? [^>]*/>", "", picture)
 
 
-for theme in THEMES:
-    path = f"docs/hero-{theme}.svg"
-    with open(path, "w", encoding="utf-8") as file:
-        file.write(draw(theme))
+for language in WORDS:
+    for theme in THEMES:
+        with open(f"docs/hero-{language}-{theme}.svg", "w", encoding="utf-8") as file:
+            file.write(draw(language, theme))

@@ -4,7 +4,7 @@ import SwiftUI
 struct Hand: View {
     var redness = 0.0, beat = 0, size = 150.0
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var hit = false
+    @Kept private var hit = false
 
     var body: some View {
         Image(nsImage: .hand).resizable().scaledToFit()

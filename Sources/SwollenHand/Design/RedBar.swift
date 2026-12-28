@@ -7,7 +7,7 @@ struct RedBar<Marks: View>: View {
     var onRelease: () -> Void = {}
     /// What lies on the bar, told whether it is drawn for the red part, where it has to be white.
     @ViewBuilder var marks: (_ onRed: Bool) -> Marks
-    @State private var grabbed: Double?  // where the red ended when the drag began, 0...1
+    @Kept private var grabbed: Double?  // where the red ended when the drag began, 0...1
 
     /// How far the red goes. Its handle always stays in reach.
     static func filled(_ line: Double, of width: Double) -> Double { max(width * ForceScale.position(line), 22) }

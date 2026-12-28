@@ -1,6 +1,6 @@
 """Draws the chart of the README: README_FONTS=<folder> python3 design/make_chart.py
 
-The solid marks were measured. The faded ones are simulated from them, and the chart says so.
+The solid marks were measured. The faded ones are simulated from them, and the legend says so.
 """
 
 import math
@@ -25,20 +25,18 @@ CHART_WORDS = {
         "hardest key",
         "cup or phone put down",
         "slap",
-        "that desk's own setting",
-        "One setting for every desk, {:.2f} g: {} of {} measured cups count as slaps",
-        "Solid: measured. Faded: {} points simulated from the measured spread, seed {}.",
+        "trigger line",
+        "simulated",
     ),
     "zh": (
         "打字最重",
         "放下杯子或手机",
         "拍桌子",
-        "这张桌子自己的线",
-        "所有桌子共用一条线（{0:.2f} g）：实测 {2} 次放杯子，{1} 次被当成拍桌子",
-        "实心：实测。浅色：按实测的波动模拟的 {} 个点，seed {}。",
+        "触发线",
+        "模拟",
     ),
 }
-LEFT, RIGHT, TOP, ROW = 236, 1226, 138, 112
+LEFT, RIGHT, TOP, ROW = 236, 1226, 92, 112
 BOTTOM = TOP + ROW * len(SURFACES)
 SEED, SIMULATED = 2026, 40  # points of each kind on each surface
 
@@ -87,17 +85,6 @@ def grid(c):
     return out
 
 
-def one_for_all(c, words):
-    """One setting for all desks has to be low enough for the lightest slap of them all."""
-    shared = min(g for surface in SURFACES for g in surface[SLAPS])
-    cups = [g for surface in SURFACES for g in surface[CUPS]]
-    x, wrong = at(shared), sum(g >= shared for g in cups)
-    return [
-        f'<path d="M{x:.1f} {TOP - 28}V{BOTTOM}" stroke="{c["ink"]}" stroke-width="3" stroke-dasharray="4 8"/>',
-        text(words[4].format(shared, wrong, len(cups)), 23, 600, x + 14, TOP - 18, c["ink"]),
-    ]
-
-
 def simulated(values, kind, y, color, opacity, dice):
     dots = [(dice.lognormvariate(middle(values), SPREAD[kind]), dice.uniform(-36, 36)) for _ in range(SIMULATED)]
     assert all(g < 2.6 for g, _ in dots)
@@ -119,33 +106,34 @@ def measured(typing, cups, slaps, y, c):
     return out
 
 
-def legend(c, words):
-    out, x = [], LEFT
-    for i, word in enumerate(words[:4]):
+def legend(c, words, opacity):
+    out, x = [], 36
+    for i, word in enumerate(words):
         mark = (
             f'<rect x="{x}" y="29" width="14" height="14" rx="3" fill="{c["soft"]}"/>',
             f'<circle cx="{x + 9}" cy="36" r="7.5" fill="none" stroke="{c["soft"]}" stroke-width="4"/>',
             f'<circle cx="{x + 10}" cy="36" r="10" fill="{RED}"/>',
             f'<rect x="{x + 6}" y="22" width="6" height="28" rx="3" fill="{c["ink"]}"/>',
+            f'<g opacity="{opacity}"><circle cx="{x + 4}" cy="36" r="5" fill="{c["soft"]}"/>'
+            f'<circle cx="{x + 17}" cy="36" r="5" fill="{RED}"/></g>',
         )[i]
         out += [mark, text(word, 23, 600, x + 30, 44, c["ink"])]
-        x += letters(word, 23, 600, tracking=-0.01)[1] + 72
+        x += letters(word, 23, 600, tracking=-0.01)[1] + 64
     return out
 
 
 def chart(language, theme):
     c, words, dice = THEMES[theme], CHART_WORDS[language], random.Random(SEED)
     opacity = 0.3 if theme == "light" else 0.5
-    out = grid(c) + one_for_all(c, words)
+    out = grid(c)
     for i, (names, typing, cups, slaps) in enumerate(SURFACES):
         y = TOP + ROW * i + ROW / 2
         out.append(text(names[language == "zh"], 27, 700, 36, y + 9, c["ink"]))
         out.append(simulated(cups, CUPS, y, c["soft"], opacity, dice))
         out.append(simulated(slaps, SLAPS, y, RED, opacity, dice))
         out += measured(typing, cups, slaps, y, c)
-    note = words[5].format(SIMULATED * 2 * len(SURFACES), SEED)
-    out += [*legend(c, words), text(note, 21, 500, LEFT, BOTTOM + 78, c["soft"])]
-    save(f"force-{language}-{theme}", 1280, BOTTOM + 98, "".join(out))
+    out += legend(c, words, opacity)
+    save(f"force-{language}-{theme}", 1280, BOTTOM + 54, "".join(out))
 
 
 for language in CHART_WORDS:
