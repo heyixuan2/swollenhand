@@ -15,6 +15,8 @@ final class MotionSensor {
     private var device: IOHIDDevice?
     /// What the drivers were set to before, to be put back in the end.
     private var saved: [(driver: io_registry_entry_t, key: String, value: CFTypeRef?)] = []
+    private var samples = 0
+    private var watch: Timer?
     private let report = UnsafeMutablePointer<UInt8>.allocate(capacity: reportSize)
 
     /// False if this Mac has no such sensor.
@@ -30,15 +32,24 @@ final class MotionSensor {
         else { return false }
         device = found
         listen(to: found)
+        watch = .scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in self?.wakeIfSilent() }
         return true
     }
 
     func stop() {
+        watch?.invalidate()
+        watch = nil
         if let device { IOHIDDeviceClose(device, 0) }
         for (driver, key, value) in saved {
             IORegistryEntrySetCFProperty(driver, key as CFString, value ?? (0 as CFNumber))
         }
         saved = []
+    }
+
+    /// All apps share the one sensor, and any of them can put it to sleep, for example when it quits.
+    func wakeIfSilent() {
+        if samples == 0 { wake() }
+        samples = 0
     }
 
     /// The sensor sleeps until its driver is told to report, here every 5 ms.
@@ -47,6 +58,7 @@ final class MotionSensor {
         var drivers: io_iterator_t = 0
         IOServiceGetMatchingServices(kIOMainPortDefault, IOServiceMatching("AppleSPUHIDDriver"), &drivers)
         defer { IOObjectRelease(drivers) }
+        let isFirstTime = saved.isEmpty
         while case let driver = IOIteratorNext(drivers), driver != 0 {
             func property(_ key: String) -> CFTypeRef? {
                 IORegistryEntryCreateCFProperty(driver, key as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue()
@@ -57,7 +69,7 @@ final class MotionSensor {
                 continue
             }
             for (key, value) in settings {
-                saved.append((driver, key, property(key)))
+                if isFirstTime { saved.append((driver, key, property(key))) }
                 IORegistryEntrySetCFProperty(driver, key as CFString, value as CFNumber)
             }
         }
@@ -69,7 +81,9 @@ final class MotionSensor {
             device, report, Self.reportSize,
             { me, _, _, _, _, report, length in
                 guard let me, let sample = MotionSensor.sample(in: report, length: length) else { return }
-                Unmanaged<MotionSensor>.fromOpaque(me).takeUnretainedValue().onSample?(sample)
+                let sensor = Unmanaged<MotionSensor>.fromOpaque(me).takeUnretainedValue()
+                sensor.samples += 1
+                sensor.onSample?(sample)
             }, me)
         IOHIDDeviceScheduleWithRunLoop(device, CFRunLoopGetCurrent(), CFRunLoopMode.defaultMode.rawValue)
     }
