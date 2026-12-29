@@ -42,6 +42,8 @@ final class Presser: ObservableObject {
             return refuse(say("Felt %@, but that app is not installed.", felt))
         }
         if !ends { sounds.play(.start) }
+        // Opening an app that is in front already would only cost time.
+        if front == app { return press(shortcut, for: action, ends: ends, triesLeft: 30) }
         let config = NSWorkspace.OpenConfiguration()
         config.activates = true
         NSWorkspace.shared.openApplication(at: url, configuration: config) { _, _ in

@@ -82,7 +82,7 @@ final class Sender {
 
     private func repeatedly(_ look: @escaping (Double) -> Void) {
         cancel()
-        timer = .scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+        timer = .scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
             look(ProcessInfo.processInfo.systemUptime)
         }
     }

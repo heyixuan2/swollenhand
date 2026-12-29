@@ -37,9 +37,16 @@ struct ArrivalTests {
     /// Claude's box could not be read when dictation began, and all 66 characters were there when it ended.
     @Test func sendsWhatAnAppWroteWhileItListenedEvenIfTheStartWasNotSeen() throws {
         let sent = try #require(sentAt(before: nil, writesWhileListening: true, recordingUntil: 0.2) { _ in "Hello" })
-        #expect(sent > 1.5 && sent < 2)
+        #expect(sent > 0.7 && sent < 1)
         #expect(sentAt(before: "A draft", writesWhileListening: true) { _ in "A draft" } == nil)
         #expect(sentAt(before: nil, writesWhileListening: true) { _ in "\n" } == nil)
+    }
+
+    /// Measured in Claude: the microphone stopped 0.1 s after the slap, and the last word changed 0.21 s later.
+    @Test func sendsSoonAfterTheLastCorrectionInClaude() throws {
+        let box = { (time: Double) in time < 0.3 ? "Hello their" : "Hello there" }
+        let sent = try #require(sentAt(before: "", writesWhileListening: true, recordingUntil: 0.1, box))
+        #expect(sent > 0.5 && sent < 0.8)
     }
 
     /// Otherwise the next slap would be taken for a change of mind instead of a new start.

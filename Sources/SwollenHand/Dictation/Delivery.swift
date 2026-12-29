@@ -2,8 +2,8 @@
 struct Delivery {
     enum Verdict { case press, wait, sent, refused }
 
-    static let gap = 1.0
-    static let mostPresses = 5
+    static let gap = 0.5
+    static let mostPresses = 8
 
     private var text: String
     private var presses = 0

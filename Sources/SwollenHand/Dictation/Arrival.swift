@@ -6,7 +6,11 @@ struct Arrival {
     /// How long to wait for words, and how long after the microphone stopped if the app writes while it listens.
     static let patience = (atMost: 20.0, writesWhileListening: 4.0)
     /// How long the box must rest. Words that were there before the microphone stopped may still be corrected.
-    static let rest = (afterNewWords: 0.8, otherwise: 1.5)
+    struct Rest { var afterNewWords: Double, otherwise: Double }
+    static let rest = Rest(afterNewWords: 0.8, otherwise: 1.5)
+    /// An app that writes while it listens has little left to do: Claude's last correction came within 0.21 s,
+    /// and this leaves 0.4 s to spare.
+    static let restIfWritesWhileListening = Rest(afterNewWords: 0.4, otherwise: 0.65)
 
     /// What the box held when dictation began, or nil if that was not seen.
     let before: String?
@@ -39,7 +43,8 @@ struct Arrival {
         }
         let isNew = before.map { $0 != text } ?? (moved || writesWhileListening)
         guard !text.isBlank, isNew else { return .wait }
-        return time - since >= (moved ? Self.rest.afterNewWords : Self.rest.otherwise) ? .send : .wait
+        let rest = writesWhileListening ? Self.restIfWritesWhileListening : Self.rest
+        return time - since >= (moved ? rest.afterNewWords : rest.otherwise) ? .send : .wait
     }
 }
 
